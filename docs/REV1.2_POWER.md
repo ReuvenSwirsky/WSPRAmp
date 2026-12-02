@@ -1,5 +1,34 @@
 # WSPRAmp rev 1.2 - power / bias rework (branch `rev-1.2-power`)
 
+## 10 m FINAL parts (buildable, premade inductors) - supersedes the 10 m filter table below
+
+| Ref | Value | Part (through-hole) | Notes |
+|---|---|---|---|
+| L2, L3 | **0.39 uH** | Bourns/JW Miller **8230-10-RC** (DigiKey M8164-ND; phenolic core, axial 3.05 x 7.62 mm, +/-10 %, Q >= 30 @ 25 MHz, SRF >= 380 MHz, DCR 0.30 ohm max, 640 mA) | Fits the existing L2/L3 footprint (2 mm pads, 0.8 mm drill, 15.24 mm pitch; 0.51 mm leads; bend leads away from the body). Phenolic is an air-like core so L holds at 28 MHz (the FT37-43 ferrite did not). RF current at 1 W into 50 ohm is 0.14 A rms, well under 640 mA. |
+| C4, C6 | **120 pF** C0G/NP0 (E12) | Kemet C317 series radial C0G 100 V, e.g. C317C121J1G5TA | stock NOT checked |
+| C5 | **180 pF** C0G/NP0 (E12) | Kemet C317C181J1G5TA | stock NOT checked |
+| C7 | 4.7 nF C0G | radial C0G | DC block, 1.2 ohm at 28 MHz |
+| C2 | 10 nF | radial C0G or X7R (bypass only) | |
+| C1 | 220 pF (U3) / 1 nF (U6) | C0G or X7R | |
+
+Alternatives: 0.33 uH Bourns 78FR33K-RC (Q 40 @ 25 MHz, SRF 335 MHz, 1.11 A, Mouser 542-78FR33K-RC about 10.8 k in stock) with 120/220/120 pF: nominal -0.26 dB, H2 -31.9 dB, worst case (L +/-10 %, C +/-5 %) -0.47 dB / H2 -29.3 dB. 0.47 uH (TDK B78108E1471M009) with 100/150/100 pF: -0.63 dB, H2 -30.7 dB, but its Q and SRF were not looked up. Fastron MICC-R33K-01 has 0 stock at Mouser (4000 MOQ). Fallback: 11 turns on T37-6 (0.363 uH).
+
+Response (50 ohm ladder, inductor Q = 40; 0 dB = matched maximum), 0.39 uH with 120/180/120 pF: loss at 28.1246 MHz -0.68 dB, H2 (56.2 MHz) -31.3 dB, H3 -50.9 dB. Worst case over L +/-10 % and C +/-5 %: loss -0.74 dB, H2 -27.3 dB, H3 -47.4 dB. The -3 dB corner is 34.0 MHz nominal and 31.6 to 36.9 MHz over tolerance, so 28.1 MHz stays in the passband. The old design had its -3 dB point AT 27.8 MHz; the real FT37-43 coil (about 0.30 uH, not 0.46) moved it to about 36 MHz, which is why Robert's v1.1 peaked high. Neighbours (nominal loss / H2 / worst-case H2): 100/180/100 -0.52 / -28.5 / -24.6; 120/220/120 -0.85 / -33.6 / -29.7 (worst loss -1.96 dB); 150/220/150 -0.83 / -37.3 / -33.4 (worst loss -2.1 dB).
+
+SPICE at 28.1246 MHz, 0.39 uH / 120 / 180 filter, inductor Rser 2.3 ohm (Q30 worst case). Scripts `sim/final3.py`, results `sim/results/final10m_390nH.json`, `final3.log`. 30 ohm = ideal drive, 100 ohm = realistic.
+| FET | rail | Vb | 30R Pout | Pd | Isup (idle) | Vds pk | H2 | 100R Pout / H2 |
+|---|---|---|---|---|---|---|---|---|
+| U3 Toshiba-class | 5 V | 1.9 | 137 mW | 0.42 W | 102 mA (5) | 6.9 V | -43.2 | 66 mW / -41.1 |
+| U3 Toshiba-class | 9 V | 1.9 | 198 mW | 1.04 W (too hot) | 124 mA | 11.3 V | -43.8 | 99 mW / -41.4 |
+| U3 as 2N7000 (generic model) | 5 V | 1.9 | 109 mW | 0.44 W | 100 mA (0) | 6.7 V | -50 | 58 mW / -42.8 |
+| U3 2N7000 | 5 V | 2.2 | 214 mW | 0.58 W | 145 mA (2) | 7.4 V | -54 | 116 mW / -45.4 |
+| U3 2N7000 | 5 V | 2.5 | 364 mW | 0.68 W | 199 mA (34) | 8.1 V | -57 | 197 mW / -48.7 |
+| U3 2N7000 | 7 V | 2.2 | 256 mW | 0.94 W | 155 mA (2) | 9.6 V | -52 | 150 mW / -44.1 |
+| U3 2N7000 | 9 V | 2.2 | 263 mW | 1.30 W | 156 mA (2) | 11.6 V | -52 | 163 mW / -43.5 |
+| U6 IRL510-class | 5 V | 1.9 | 530 mW | 0.64 W | 234 mA (92) | 8.6 V | -47.0 | 107 mW / -47.5 |
+| U6 | 9 V | 1.9 | 837 mW | 1.72 W (heatsink) | 275 mA (92) | 13.5 V | -44.0 | 121 mW / -46.1 |
+Notes: the generic 2N7000 model has a higher threshold (2.1 V), so it needs Vb 2.2-2.5 V and then gives more power and lower H2 than the Toshiba-class part; at the same Vb it gives about 40 % of the power. A TO-92 2N7000 (about 0.35-0.4 W) is limited to roughly 5 V and about 200 mW. It is S-G-D, so rotate it 180 deg compared with a D-G-S part (board silk note). Vb up to 2.5 V must be reachable from the PA_EN divider (R4/RV1); not re-checked. Q30 inductors cost about 20 % of Pout versus the earlier low-loss run. 2N7000 and IRL510 models are generic guesses, not vendor models.
+
 ## 10 m ONLY revision (28.1246 MHz, Technician) - supersedes all 160-20 m content below
 
 Board is now 10 m WSPR only (dial 28.1246 MHz, signal ~28.1246-28.1260 MHz). Everything below that discusses 160/80/40/30/20 m is historical.
