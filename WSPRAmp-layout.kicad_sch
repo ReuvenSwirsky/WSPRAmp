@@ -2749,6 +2749,320 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_FET:IRLZ44N"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "IRLZ44N"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "N-Channel HEXFET MOSFET Logic-Level"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?220*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "IRLZ44N_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "IRLZ44N_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:D_Schottky"
 			(pin_numbers
 				(hide yes)
@@ -7352,7 +7666,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "04bed1f6-36be-4c6a-aa54-8f0ce81694fa")
+		(uuid "73d65ab2-e7bf-4a47-991c-bc3ad26edfe1")
 		(property "Reference" "J3"
 			(at 150 24 0)
 			(show_name no)
@@ -7364,7 +7678,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "EXT PWR 5-12V"
+		(property "Value" "EXT PWR 5-9V"
 			(at 150 26.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7397,7 +7711,7 @@
 				)
 			)
 		)
-		(property "Description" "External power input header: pin 1 = +V (5 to 12 V DC), pin 2 = GND (square pad = +V)"
+		(property "Description" "External power input header: pin 1 = +V (5 to 9 V DC), pin 2 = GND (square pad = +V)"
 			(at 149.86 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -7409,10 +7723,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "274f7770-416d-495a-bd88-70862d0c5b9e")
+			(uuid "3d881bf2-be49-4cb2-963f-a4bc86be2a06")
 		)
 		(pin "2"
-			(uuid "469f8c62-8183-4a78-adb0-c32610e96090")
+			(uuid "8deb39f4-a150-4e27-a957-50ce688332ec")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -7431,7 +7745,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "78c2d2ca-570b-4f77-aa2b-75d22f2f82d4")
+		(uuid "c31fbead-8540-4b37-ab32-9492304f003d")
 	)
 	(label "VEXT"
 		(at 142.24 30.48 180)
@@ -7441,7 +7755,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a274c70a-8294-4f10-a114-1c08d94b6701")
+		(uuid "bfebd48c-5abe-46e5-a0bc-8f2e64fe7112")
 	)
 	(wire
 		(pts
@@ -7451,7 +7765,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "669c55d6-e606-43f9-8594-f5fc299851f7")
+		(uuid "51e38774-10f6-460f-b7ab-93466c53b943")
 	)
 	(wire
 		(pts
@@ -7461,7 +7775,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64ba889d-74b6-478a-90a0-e0f304b86c26")
+		(uuid "4e9b4b39-c91f-46d8-a7f6-42f2ebeb66e2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7473,7 +7787,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "34ec2778-47d2-4430-be69-1b7c22cfde09")
+		(uuid "1dc4e779-2a3a-4a3b-9cd2-72acb8821e61")
 		(property "Reference" "#PWR06"
 			(at 142.24 35.56 0)
 			(hide yes)
@@ -7532,7 +7846,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a8a5dd8-6e80-43ef-a4ab-13f17cf4283f")
+			(uuid "7155d615-bbe5-4857-a4ea-8fa316667c53")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -7553,7 +7867,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5a17276d-7df8-491d-a61e-49e32e0b35a7")
+		(uuid "b287dca2-1774-4973-9e6e-d0e809cf9a6b")
 		(property "Reference" "F1"
 			(at 171.14 28.98 0)
 			(show_name no)
@@ -7621,10 +7935,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9818d530-6939-4791-ab72-89b4a81d7b99")
+			(uuid "a2a454f1-3248-487b-a5b7-d55ce3480654")
 		)
 		(pin "2"
-			(uuid "188f0670-afc0-4c20-b23c-785eb6e9e090")
+			(uuid "20f45613-c502-4a8e-8a31-59f340c81c9f")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -7643,7 +7957,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c319dd68-9613-45c8-88ce-cb7ca8da0be9")
+		(uuid "f9e8d007-951a-47e9-914e-208b68d2bbe8")
 	)
 	(label "VEXT"
 		(at 167.64 24.13 90)
@@ -7653,7 +7967,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "11539b44-9b99-4c53-b11c-a8abe28418fd")
+		(uuid "46648c5e-26e7-45d5-8017-0db831e572da")
 	)
 	(wire
 		(pts
@@ -7663,7 +7977,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c08f3ee6-c09d-4f84-b837-0b89f2c70c0b")
+		(uuid "bc087e28-857b-42be-a5fc-842fe1bc1a37")
 	)
 	(label "VFUSE"
 		(at 167.64 36.83 270)
@@ -7673,7 +7987,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0b81cc6c-ee41-450d-8a28-cdecdf298a07")
+		(uuid "05bbd6a4-b272-45fa-a681-a75d209972b8")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -7685,7 +7999,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1e93b484-7821-4fab-9308-2a8d8e95078f")
+		(uuid "fb8a47c0-e01c-4fc3-adfc-445d3af93350")
 		(property "Reference" "D1"
 			(at 183 25 0)
 			(show_name no)
@@ -7753,10 +8067,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5fc51e98-fa3c-4dd0-9b06-a28e71b9d6ee")
+			(uuid "ef6e4dee-1632-4f99-8ffb-4440373e4d39")
 		)
 		(pin "2"
-			(uuid "6d0cd6f1-92df-484b-90de-06b9e8cd222a")
+			(uuid "bea70285-6c45-4b0b-8fd4-e87c8e047734")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -7775,7 +8089,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "981bffd2-b2ba-43cf-98f7-58e418f76b67")
+		(uuid "1ec77bb3-9be9-4d92-ba2b-0669cd0abd77")
 	)
 	(label "VFUSE"
 		(at 179.07 30.48 180)
@@ -7785,7 +8099,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0e8bdc41-2abd-4917-a2d9-e2cf8f9f5d0a")
+		(uuid "1fed2e2a-1ef1-4cac-9972-446096a78c7e")
 	)
 	(wire
 		(pts
@@ -7795,7 +8109,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61926e7e-f4c6-4a73-97d0-6e0e0016e58c")
+		(uuid "172cfbc2-aeae-4340-ad43-6dee1c417924")
 	)
 	(label "VIN"
 		(at 191.77 30.48 0)
@@ -7805,7 +8119,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d41a7057-faa4-40cd-90ab-f0a1110f16f3")
+		(uuid "2d54e4ac-33ac-4cf9-8c56-0345f30ff002")
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
@@ -7817,7 +8131,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d699a2f4-aa63-48de-bc89-6b513bd69560")
+		(uuid "163dbb58-e648-4f95-9f54-c7310ba4b57a")
 		(property "Reference" "D3"
 			(at 205 33 0)
 			(show_name no)
@@ -7829,7 +8143,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "P6KE18A"
+		(property "Value" "P6KE12A"
 			(at 205 35.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7873,7 +8187,7 @@
 				)
 			)
 		)
-		(property "MPN" "P6KE18A (600 W TVS, 15.3 V standoff, DO-15)"
+		(property "MPN" "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)"
 			(at 201.93 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -7885,10 +8199,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6b5cb90-7de5-4fbc-b056-c5f0ea00270e")
+			(uuid "e39bb2bb-febb-4fd6-8b8d-af9015554dfb")
 		)
 		(pin "2"
-			(uuid "248831e3-8490-469f-9e94-7b5160ac401b")
+			(uuid "524d143f-ef60-4f5d-826e-b241fe61ae5d")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -7907,7 +8221,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d2fcc962-daba-4f22-9a57-9ea53083f822")
+		(uuid "344cd4d6-adeb-4389-b273-f2cbc092ecae")
 	)
 	(label "VIN"
 		(at 201.93 27.94 90)
@@ -7917,7 +8231,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ec0d32b9-51b5-4ac0-b1d1-86e9d73b15c1")
+		(uuid "33f81611-60bb-4c79-a39e-332811bdfdd3")
 	)
 	(wire
 		(pts
@@ -7927,7 +8241,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e9cea043-2ea5-4f23-8331-a048c48f218e")
+		(uuid "c7976204-2e0f-4ff9-b59a-adae089ae85b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7939,7 +8253,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4347d09c-3cb0-4538-943e-cea18222e30f")
+		(uuid "9fd79351-a0dd-42b6-83b3-5267c7e59a2d")
 		(property "Reference" "#PWR07"
 			(at 201.93 40.64 0)
 			(hide yes)
@@ -7998,7 +8312,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "93a61557-193f-4993-83f0-738bab3e64ea")
+			(uuid "c10f9c18-6373-4c93-897f-d64389229206")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8019,7 +8333,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "569b3594-3e27-410a-90f3-085a8d61e861")
+		(uuid "135b95b6-4285-43d5-93d3-3a48696e5233")
 		(property "Reference" "C8"
 			(at 217 33 0)
 			(show_name no)
@@ -8087,10 +8401,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4cb4685e-1c8d-40ef-b8fc-a05634840279")
+			(uuid "6d1e69d0-5a36-4fb7-9501-953b9bf8e3af")
 		)
 		(pin "2"
-			(uuid "870efa59-7249-45f7-a256-0bd86822ca0a")
+			(uuid "72ff6cf7-a478-4f25-8a38-f0d900222c8e")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8109,7 +8423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8d12c5c7-4c5d-4016-8bfc-5ad79070f1cb")
+		(uuid "41136946-1ae3-4058-b9ed-26ba92313370")
 	)
 	(label "VIN"
 		(at 214.63 27.94 90)
@@ -8119,7 +8433,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b966756b-c29e-406b-b5e5-311cad1e3fb7")
+		(uuid "812c8612-dfd5-4a0a-bf47-89ace78711f6")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -8131,7 +8445,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fbff9359-3f45-48df-9a49-78a8876c2980")
+		(uuid "5af191ee-7597-45c2-be7b-906ade4fb3be")
 		(property "Reference" "#FLG01"
 			(at 214.63 27.94 0)
 			(hide yes)
@@ -8190,7 +8504,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f93f8768-ef57-4f73-9bbc-fcd289030b6f")
+			(uuid "f2bdd31c-e291-44ad-a612-16b13ecfec00")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8209,7 +8523,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7ce53f7d-7bc4-4315-a4bf-b544c6b29c89")
+		(uuid "c5022917-20f0-4985-9583-af4a74d6ee3a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8221,7 +8535,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "09809d8b-36b2-4cbd-a24f-fe450037c006")
+		(uuid "30cfd8af-af9a-469f-8ae1-17b8841ffdd1")
 		(property "Reference" "#PWR08"
 			(at 214.63 40.64 0)
 			(hide yes)
@@ -8280,7 +8594,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c15e4cc-6b66-4e02-a53e-f90b68cf1afe")
+			(uuid "70b63f8d-ba3a-4e65-a5fe-f4819df129c6")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8301,7 +8615,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8f4e001f-75ce-49fa-933a-f55a0c940210")
+		(uuid "0ec78c6f-9a82-4610-b4f9-99e9bf3ba126")
 		(property "Reference" "C9"
 			(at 229 33 0)
 			(show_name no)
@@ -8369,10 +8683,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0640e351-ea40-4ddb-a45e-e7b812b287e3")
+			(uuid "c3b79d88-215a-432e-9d4f-c499bb9feb38")
 		)
 		(pin "2"
-			(uuid "17eca9c7-8d94-42a7-92a7-f7601a184198")
+			(uuid "bdcd2892-7cd9-4328-af6f-24f6f96e621d")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8391,7 +8705,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fac680aa-b2be-4547-8af2-e7e176df3e96")
+		(uuid "be1def6d-7d8b-4710-876c-cd62a561ecd0")
 	)
 	(label "VIN"
 		(at 226.06 27.94 90)
@@ -8401,7 +8715,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "861b1903-01f6-4c93-94be-d23258ed1879")
+		(uuid "6a8ee0ec-3fae-455c-ab2c-fef559991d91")
 	)
 	(wire
 		(pts
@@ -8411,7 +8725,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "72a8d6e6-a58d-40dd-ac59-08f20aba5ab4")
+		(uuid "e5e053ec-7639-46d9-8158-ac93df71684f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8423,7 +8737,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "eb83a253-6053-4399-a2fa-ff4deb64cc2a")
+		(uuid "7b4f49b7-fa6f-4553-a7e3-42f7ccf39305")
 		(property "Reference" "#PWR09"
 			(at 226.06 40.64 0)
 			(hide yes)
@@ -8482,7 +8796,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "58afe0f8-f7eb-4536-aeb9-8dc18a2ccc69")
+			(uuid "f6fe355f-1f83-480c-8880-3e97a3188c94")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8503,7 +8817,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3fe6a240-8d21-462f-ae6e-c42983a87719")
+		(uuid "73c30a05-0b15-4bfa-b295-23d678a7a21f")
 		(property "Reference" "U5"
 			(at 240 23 0)
 			(show_name no)
@@ -8582,13 +8896,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "1aeef4a0-ad21-4bc3-b115-783b41c289b5")
+			(uuid "c6ba0d6e-a7d4-436a-a097-a58cafddcd95")
 		)
 		(pin "2"
-			(uuid "c1aa4d72-37c1-4f9e-9c7f-79ec735c7ff8")
+			(uuid "681b92b1-e4f0-4587-a162-915be4f665ff")
 		)
 		(pin "3"
-			(uuid "605a02de-7a97-42a1-a99e-7e5158c170ab")
+			(uuid "73d9d152-110d-4ead-91f2-d6248c652c07")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8607,7 +8921,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "78a30a84-47e5-4b03-b130-bdd9cba29bbe")
+		(uuid "ee2e0f5e-76d3-449e-9287-f405b7f127ed")
 	)
 	(label "VIN"
 		(at 237.49 30.48 180)
@@ -8617,7 +8931,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "513f3ae7-694b-4fbc-83ff-6e9c6cacf2db")
+		(uuid "9876418d-1d9f-43f9-9674-8e1f8b17e9c0")
 	)
 	(wire
 		(pts
@@ -8627,7 +8941,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b0e1fa33-b1eb-4f6d-8c51-43cb9cdb1161")
+		(uuid "8a510556-15ad-4a81-a0a3-c10b09db0125")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8639,7 +8953,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "700d3e40-a083-41f7-9e56-22b4df0351f6")
+		(uuid "bd3e7970-4c5c-4090-bd16-f5a89f778f65")
 		(property "Reference" "#PWR10"
 			(at 247.65 40.64 0)
 			(hide yes)
@@ -8698,7 +9012,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f26f2915-00f0-4e91-96c0-f4e3ca16797e")
+			(uuid "88b3d532-4e55-4492-a946-ee3d13b93888")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8717,7 +9031,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7c14341e-122b-4bd3-8598-c4891410dab1")
+		(uuid "b4ddc093-35c3-4626-a825-b4c8ab71d178")
 	)
 	(label "+5V_REG"
 		(at 257.81 30.48 0)
@@ -8727,7 +9041,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4fd1ae99-c60a-47a4-a90a-dc30faf64a55")
+		(uuid "ac50a5ab-7a67-48e8-af3f-cb9761455258")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -8739,7 +9053,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c190f11e-ddeb-45ca-ae5f-6b753fe3bf66")
+		(uuid "e5473eaa-059e-4422-a842-784e1358d6cb")
 		(property "Reference" "C10"
 			(at 265 35 0)
 			(show_name no)
@@ -8807,10 +9121,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4293c2e5-67de-457a-a301-a3e01df971c3")
+			(uuid "bcae0ad8-87f2-46f2-a183-1099b69b1cb6")
 		)
 		(pin "2"
-			(uuid "679b8fcf-376a-4874-b127-1f4ffd585cc6")
+			(uuid "d157a452-3388-4a7b-8e39-73b0d9bf8ef6")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8829,7 +9143,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "db942fc5-ec0d-4342-8a89-cd1057f75809")
+		(uuid "0d25fcca-193e-4987-ad8c-a74547ab6bb5")
 	)
 	(label "+5V_REG"
 		(at 261.62 29.21 90)
@@ -8839,7 +9153,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9fae6b6e-8537-44a9-b7b5-d4831668ca08")
+		(uuid "538095d9-421e-4437-ae16-df3facf64a75")
 	)
 	(wire
 		(pts
@@ -8849,7 +9163,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8d13002-d6ae-4311-8adb-5c6dcf164716")
+		(uuid "0937e8bb-9652-4521-8fbb-4971b3661bbb")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8861,7 +9175,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "13eae73c-1f1e-4de0-a197-a667dd740c38")
+		(uuid "855b8a2b-8617-4ba8-b716-67ae790a8d1f")
 		(property "Reference" "#PWR11"
 			(at 261.62 41.91 0)
 			(hide yes)
@@ -8920,7 +9234,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "179b6f6b-2a82-40bd-9537-33281be824a4")
+			(uuid "25843b5d-79cd-4f4b-b22f-2c8486d9265c")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -8941,7 +9255,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8acc6b6c-6a57-4de1-8b7f-1b0d21540774")
+		(uuid "49601cb5-e911-4881-992f-4cf35a11c719")
 		(property "Reference" "C11"
 			(at 277 35 0)
 			(show_name no)
@@ -9009,10 +9323,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2f3c0add-30c9-4da5-b061-c08bd578a957")
+			(uuid "de46e708-e8c7-4b84-b58f-6ba59654e558")
 		)
 		(pin "2"
-			(uuid "998504c9-aa9a-4596-a738-5a176ea8ec67")
+			(uuid "7c28100b-d3ab-4770-84f4-35cddf50d84d")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9031,7 +9345,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f778031-e6ce-4f20-849c-fe632f30ef87")
+		(uuid "4ce384c3-aef0-456d-8905-9133de27568e")
 	)
 	(label "+5V_REG"
 		(at 274.32 29.21 90)
@@ -9041,7 +9355,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7057b7bd-897c-40a2-b8cc-fe658ec0df0f")
+		(uuid "de8b3c88-7f86-41e6-a205-0c222fad86f7")
 	)
 	(wire
 		(pts
@@ -9051,7 +9365,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2d791501-29a4-4762-9833-b7997982a970")
+		(uuid "a6b7751b-b2d4-49df-8ce8-c0a774f6261c")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9063,7 +9377,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "eeaab130-d5f1-4c8c-a656-99e716faf526")
+		(uuid "1116de26-deca-4d34-a572-345e33c1203d")
 		(property "Reference" "#PWR12"
 			(at 274.32 41.91 0)
 			(hide yes)
@@ -9122,7 +9436,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "45a69737-b89d-4b01-8f8b-df987dddaccf")
+			(uuid "f96ec62c-58f3-4b9c-a460-2b118704ad0b")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9143,7 +9457,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2c192575-e863-4363-b4e3-1b1d75553b6b")
+		(uuid "fa0675d0-45c8-4bb8-ae1c-8bc82239fa96")
 		(property "Reference" "D2"
 			(at 147 53 0)
 			(show_name no)
@@ -9211,10 +9525,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d0791afc-033a-466d-a7be-2b96b408a3fc")
+			(uuid "9e29770c-931a-483d-a0d1-0b20eeccad33")
 		)
 		(pin "2"
-			(uuid "6e518d31-8128-465b-be79-e6f98fcc158a")
+			(uuid "96e8a001-5916-449b-ac98-fd01d0e031dd")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9233,7 +9547,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a6e2becc-1e69-47fc-b1a0-926469a0a964")
+		(uuid "3561f3bd-9b47-44c0-89a5-d789554c5ab5")
 	)
 	(label "+5V_REG"
 		(at 156.21 58.42 0)
@@ -9243,7 +9557,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0bc3e796-1ada-4d4c-a91c-392b313c2207")
+		(uuid "e34f78a3-d668-42d3-b72b-6b5842d60298")
 	)
 	(wire
 		(pts
@@ -9253,7 +9567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3934a554-43d2-4746-97d4-4b92eb435647")
+		(uuid "1f1864bc-45c3-4f51-bb0b-86afaf67732a")
 	)
 	(label "5V_EXT"
 		(at 143.51 58.42 180)
@@ -9263,7 +9577,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1d96629f-3c0d-424a-bd7d-e029e4832264")
+		(uuid "3040251b-dc23-4f6c-aaad-b5fdbb5741a2")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -9275,7 +9589,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c66e447e-99a9-445a-a3fe-c3303ece4e84")
+		(uuid "b05d2b3b-6438-44f1-b6d0-2f2c947c167d")
 		(property "Reference" "JP2"
 			(at 172 52 0)
 			(show_name no)
@@ -9332,10 +9646,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "242fe78a-883c-49d3-af0c-a699dc12a22f")
+			(uuid "068ccd0e-37dd-4baf-a07b-5373930b6dc0")
 		)
 		(pin "2"
-			(uuid "7bac9539-0376-4205-9a20-18adcd90ba36")
+			(uuid "3cbd5546-d70c-4d92-97dd-16d615a35961")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9354,7 +9668,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15085407-9d6f-4196-a7e6-027ed56cf852")
+		(uuid "c14a3683-53ba-4a33-970e-cc349c0d8bcc")
 	)
 	(label "5V_EXT"
 		(at 163.83 58.42 180)
@@ -9364,7 +9678,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0a95168a-7bc2-4214-8e13-f1d7524f9739")
+		(uuid "3305d945-2d6f-437b-98a2-c0cdabe02961")
 	)
 	(wire
 		(pts
@@ -9374,7 +9688,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d2dbd7a-7335-4d15-913e-15dc5462d1b6")
+		(uuid "9ef3cec2-b3be-4c71-b208-5d566b5efd6d")
 	)
 	(label "+5V"
 		(at 163.83 60.96 180)
@@ -9384,7 +9698,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "11d0ea38-4b05-441d-bdc7-8ab3fd74bbd9")
+		(uuid "d9b9d43e-80c4-49c2-8da9-d298277d6c50")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -9396,7 +9710,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a2a1f35b-bfdf-46b1-988c-cdfee41a60e4")
+		(uuid "d11239bc-1f63-4948-b98c-cf64589a03fb")
 		(property "Reference" "JP1"
 			(at 192 51 0)
 			(show_name no)
@@ -9453,13 +9767,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "470531ac-ccea-4dbc-acc1-dfc2410c9f6c")
+			(uuid "b6a28140-03c8-4d90-ae57-cf4c8958b727")
 		)
 		(pin "2"
-			(uuid "5d14acb3-e613-4c2f-8c15-63fba1298c98")
+			(uuid "e9aefa0a-efb0-4dc2-86c2-76e48e271f01")
 		)
 		(pin "3"
-			(uuid "cd27066c-25e0-4d52-a30f-45af20d733a8")
+			(uuid "7421034d-ae8e-4ce1-aebd-95568c042f56")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9478,7 +9792,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d4c977a-f3b7-4493-a13f-6e1a6a9e2c04")
+		(uuid "5285a3d8-6815-49a3-ab62-eda8ac6ec8e7")
 	)
 	(label "VIN"
 		(at 184.15 55.88 180)
@@ -9488,7 +9802,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e60b4153-bbaf-4134-a568-5fe94395c4e8")
+		(uuid "6d84709b-67fc-4b08-a8f2-d7038ec46704")
 	)
 	(wire
 		(pts
@@ -9498,7 +9812,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5777852e-3dd4-4b04-bf3e-26c641c79da4")
+		(uuid "11c4bc22-2396-4659-bf9a-af621fbc8cee")
 	)
 	(label "VAMP"
 		(at 184.15 58.42 180)
@@ -9508,7 +9822,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "76e9317d-091a-46e1-9bb3-e3e8dc8e1be4")
+		(uuid "3747b2f8-d79a-4545-ad97-8cd21ba37588")
 	)
 	(wire
 		(pts
@@ -9518,7 +9832,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7532fc9-50af-4b35-a5f9-8b35064ca314")
+		(uuid "d5ed9be7-f60e-470e-92de-950451214612")
 	)
 	(label "+5V"
 		(at 184.15 60.96 180)
@@ -9528,7 +9842,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "97bc2fda-dc87-46fd-8d25-b7316b4081f5")
+		(uuid "d26d4e70-19f9-4e5b-8203-596905a11695")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -9540,7 +9854,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7bd6029c-aa43-40c5-972d-9e7301164614")
+		(uuid "7f9cb835-31be-4604-a298-866602cdfa5e")
 		(property "Reference" "#FLG02"
 			(at 184.15 60.96 0)
 			(hide yes)
@@ -9599,7 +9913,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c149c3c-464e-4cba-aa84-2a3c50ee54d6")
+			(uuid "c7b70701-2adf-4d50-9209-0d6ae7a154ab")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9620,7 +9934,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c6e0b836-7def-4b0c-a5d5-e869f5cc3d8f")
+		(uuid "4ea7cad6-a979-4b92-bba9-f96b571a2489")
 		(property "Reference" "C12"
 			(at 213 59 0)
 			(show_name no)
@@ -9688,10 +10002,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b6eabed8-c7ec-474e-a0d5-40b08dc36419")
+			(uuid "0dcdffcf-951c-4a45-a533-0b5a3859bd9e")
 		)
 		(pin "2"
-			(uuid "133225d3-ff8d-4905-92a5-9991ca7b14fb")
+			(uuid "956c3bcd-11f8-490a-a0a3-61a2f6891f56")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9710,7 +10024,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b4b25a2-54a4-46bb-9274-ae219e568817")
+		(uuid "bd662abd-1070-418d-9bf2-eca6ada46ca8")
 	)
 	(label "+5V"
 		(at 209.55 53.34 90)
@@ -9720,7 +10034,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e5643ba7-947a-47b1-af1a-b48bfc9086e9")
+		(uuid "16a1a771-a120-489a-b197-279770a2162a")
 	)
 	(wire
 		(pts
@@ -9730,7 +10044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f9bbaa5-7507-43f3-be90-1128bb7ef761")
+		(uuid "3b75077e-3b2d-43b4-bd5a-19e7f10d6cb7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9742,7 +10056,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7dd644f0-6627-416d-b7ac-e3d0c3614e5b")
+		(uuid "4971aedc-4474-4e70-92ff-139c9f371e90")
 		(property "Reference" "#PWR13"
 			(at 209.55 66.04 0)
 			(hide yes)
@@ -9801,7 +10115,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6a4fa75-01af-4df7-ba58-b60ac8ffae93")
+			(uuid "21fcdeac-bc6a-42a6-93d5-8102da418042")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9822,7 +10136,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b4543e15-8f03-45a0-918b-bb9f0bade653")
+		(uuid "2070bbe8-b0bf-4080-92d0-312ad90a5eb3")
 		(property "Reference" "C13"
 			(at 225 59 0)
 			(show_name no)
@@ -9890,10 +10204,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "839d4704-01b1-4268-80a7-2be0738d0622")
+			(uuid "a1a540a6-a098-435d-be74-10a0daa3cb03")
 		)
 		(pin "2"
-			(uuid "c21a54e3-e963-4f82-8fa6-881f0f6e551e")
+			(uuid "62ba0d6d-6957-46b5-8aad-8691d57ace04")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -9912,7 +10226,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da521341-ba6a-4204-8095-e27cc03b5162")
+		(uuid "8767c343-73a6-4ff3-9c5a-2dab0a883d10")
 	)
 	(label "+5V"
 		(at 222.25 53.34 90)
@@ -9922,7 +10236,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e6903f4b-6568-4a64-99de-b6112571e00d")
+		(uuid "f7c67434-8ee8-4e9a-9679-9ae932f7df2b")
 	)
 	(wire
 		(pts
@@ -9932,7 +10246,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dd63841a-1443-40d7-bb46-76295b6b0a6e")
+		(uuid "69528826-2525-44ee-ac96-10343ad86e35")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9944,7 +10258,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c384aa86-a8ab-4e8a-b0f7-b61be245d0cd")
+		(uuid "ba8c3214-99ee-47ab-9699-6fda841bd557")
 		(property "Reference" "#PWR14"
 			(at 222.25 66.04 0)
 			(hide yes)
@@ -10003,12 +10317,257 @@
 			)
 		)
 		(pin "1"
-			(uuid "63866297-98b9-417b-ace7-e2170573adcc")
+			(uuid "41a8b791-46e7-4459-9770-d8b68d74e982")
 		)
 		(instances
 			(project "WSPRAmp"
 				(path "/f0cb9e4c-1cad-4668-82e9-b419c247f91d"
 					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "FET_G"
+		(at 132.08 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "44909995-a84f-4bcb-9e12-51ac88003266")
+	)
+	(label "FET_D"
+		(at 138.43 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b735e0fb-e9f1-4567-8fc4-d2419b8e2262")
+	)
+	(symbol
+		(lib_id "Transistor_FET:IRLZ44N")
+		(at 149.86 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6bf5e64f-f4d1-40b6-af24-6a3bd631e3a5")
+		(property "Reference" "U6"
+			(at 155 78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IRL510 (opt.)"
+			(at 155 80.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+			(at 149.86 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ALTERNATE power FET, footprint in parallel with U3: populate U3 (TO-92) OR U6 (TO-220), never both. Tab = drain"
+			(at 149.86 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Vishay IRL510PBF (100 V, 5.6 A, logic level, TO-220: 1 = G, 2 = D (tab), 3 = S); alternates IRLZ44N, IRLB8721"
+			(at 149.86 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d40674bd-1315-49b5-8852-66af784dc49e")
+		)
+		(pin "2"
+			(uuid "4601c98b-ac64-404a-abe8-d569800fe8f7")
+		)
+		(pin "3"
+			(uuid "3be8ea30-88ae-4d90-8b6b-787bcfd4c2e1")
+		)
+		(instances
+			(project "WSPRAmp"
+				(path "/f0cb9e4c-1cad-4668-82e9-b419c247f91d"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 144.78 80.01) (xy 142.24 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31e80362-2783-4a2b-b718-caf8f3a157c2")
+	)
+	(label "FET_G"
+		(at 142.24 80.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3c3dd694-dba8-4ccd-817f-9cd249d784a1")
+	)
+	(wire
+		(pts
+			(xy 152.4 74.93) (xy 152.4 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d67fb98-4425-4e2e-8b67-ea4f07ea99fa")
+	)
+	(label "FET_D"
+		(at 152.4 72.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30fc6048-f439-40c5-a238-595a9e0deca3")
+	)
+	(wire
+		(pts
+			(xy 152.4 85.09) (xy 152.4 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1eaa008-0178-42c9-baff-50182f85631a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 87.63 0)
+		(unit 1)
+		(body_style 0)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "99ebd258-4672-4668-980a-494bc2bd4599")
+		(property "Reference" "#PWR15"
+			(at 152.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "108a682b-dd99-49b1-aca0-fddf84aa97e0")
+		)
+		(instances
+			(project "WSPRAmp"
+				(path "/f0cb9e4c-1cad-4668-82e9-b419c247f91d"
+					(reference "#PWR15")
 					(unit 1)
 				)
 			)
@@ -10024,7 +10583,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "615dc48d-c797-4d0d-afb5-d4ef805da978")
+		(uuid "ec7a908e-b72f-4225-87a8-39bf503369bd")
 		(property "Reference" "C14"
 			(at 237 59 0)
 			(show_name no)
@@ -10092,10 +10651,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f2c6dd35-9e11-4689-ad94-9ce20e79a75b")
+			(uuid "bf067a06-1ed2-43e0-a2a2-d62267e09d9b")
 		)
 		(pin "2"
-			(uuid "7e304175-0fa8-4f0e-be68-6e8dc726c75f")
+			(uuid "8fa0480a-9cf5-4369-8f9c-ddd40a73db00")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -10114,7 +10673,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2df457eb-43fa-4b33-88c2-3f0664ba74bf")
+		(uuid "5980f7d3-523a-4941-8cb3-1ef5fe1856b1")
 	)
 	(label "VAMP"
 		(at 233.68 53.34 90)
@@ -10124,7 +10683,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7a335ef4-07e6-4555-b6d7-b15f3ca5e44b")
+		(uuid "af2509d6-cf25-42eb-ad32-37e140aae307")
 	)
 	(wire
 		(pts
@@ -10134,7 +10693,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "845fc3e7-88ae-41f4-a909-5be6b3ab02dc")
+		(uuid "337974fd-5854-42b4-8d74-21af3158ce32")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10146,8 +10705,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "274daa64-f761-4eba-8e1d-ba4575d59a67")
-		(property "Reference" "#PWR15"
+		(uuid "520fccb6-4db4-4f61-b889-81979408fd9a")
+		(property "Reference" "#PWR16"
 			(at 233.68 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10205,12 +10764,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90745adf-85a7-436e-a6e4-6321e4e329b3")
+			(uuid "116106f3-eead-4d72-9da3-94f9dc543a72")
 		)
 		(instances
 			(project "WSPRAmp"
 				(path "/f0cb9e4c-1cad-4668-82e9-b419c247f91d"
-					(reference "#PWR15")
+					(reference "#PWR16")
 					(unit 1)
 				)
 			)
@@ -10226,7 +10785,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5e2c5768-24f0-438d-9c41-c4f918597962")
+		(uuid "c38cc63b-4af1-4704-84de-81de6a2b0262")
 		(property "Reference" "C15"
 			(at 249 59 0)
 			(show_name no)
@@ -10294,10 +10853,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d01f7c07-4580-4cc4-884e-6251ea406261")
+			(uuid "bf575364-d76b-42af-9e4f-7e12ffac8e8f")
 		)
 		(pin "2"
-			(uuid "7d2d00ed-30d1-4925-ace1-f9028f0d5f7e")
+			(uuid "621eb918-fcbd-4ec5-bbb6-abf27e31452e")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -10316,7 +10875,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b3bddf7c-c9af-47ae-a9fd-dc6ba055c39a")
+		(uuid "8789ccb8-6fbc-46fb-b134-227e06ec18f5")
 	)
 	(label "VAMP"
 		(at 246.38 53.34 90)
@@ -10326,7 +10885,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9c91157b-1388-4ebe-b947-0f99fcd2a552")
+		(uuid "dde64eb5-ab67-46ba-82bf-7436d8b38ce8")
 	)
 	(wire
 		(pts
@@ -10336,7 +10895,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6fb8707a-6bf5-454a-a62d-7567318e01be")
+		(uuid "78233a45-0d15-42e5-999a-baebf9c12319")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10348,8 +10907,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "250ff0c5-5708-492d-9240-d3f44b2decb6")
-		(property "Reference" "#PWR16"
+		(uuid "03d484dd-49e2-46b5-9f8a-34ff48c0d11f")
+		(property "Reference" "#PWR17"
 			(at 246.38 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10407,12 +10966,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3395d8a3-dc79-43a3-963e-fc1ce7736a21")
+			(uuid "f38e2643-c2ab-4d57-8b0b-3ef7f5986528")
 		)
 		(instances
 			(project "WSPRAmp"
 				(path "/f0cb9e4c-1cad-4668-82e9-b419c247f91d"
-					(reference "#PWR16")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -10428,7 +10987,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be673270-ff96-41e9-ac4b-f5ee483c5c64")
+		(uuid "ce9444d1-5d24-4d4e-8ba9-740052deae9e")
 		(property "Reference" "R4"
 			(at 77 114.5 0)
 			(show_name no)
@@ -10496,10 +11055,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f011cf5-a645-45c8-98c2-e34f77327807")
+			(uuid "d6d9a74b-6e83-400b-99c5-ababc490d9a1")
 		)
 		(pin "2"
-			(uuid "57e26fa8-e005-4b23-a2e5-1795e6eee226")
+			(uuid "ed4c61d0-be08-446e-8328-2ec672bee1b3")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -10518,7 +11077,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4c67e137-5c76-4525-853a-f00b8aaa6e33")
+		(uuid "f2d4f755-989c-46ba-957c-88e4a918966e")
 	)
 	(label "PA_EN"
 		(at 73.66 118.11 180)
@@ -10528,7 +11087,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d5a90805-378d-401b-a347-e16f4b5aa900")
+		(uuid "48988bab-3f23-421d-a74c-30da5cb306b5")
 	)
 	(wire
 		(pts
@@ -10538,7 +11097,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c405eb92-3b1c-48f1-ba21-9cd78fa86382")
+		(uuid "77bcb3ba-d312-4fc7-987c-e5e068272ef8")
 	)
 	(wire
 		(pts
@@ -10548,7 +11107,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1d393b89-20f0-4502-8c85-462a2fd7057b")
+		(uuid "a542385b-5d9d-42bf-8613-5b5ff04e88e7")
 	)
 	(label "BIAS_TOP"
 		(at 85.09 118.11 0)
@@ -10558,7 +11117,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6ec010eb-3159-44c9-b4d7-c9068c6213cf")
+		(uuid "578c7115-7dc7-4547-aee3-dcdfdcd3cbd7")
 	)
 	(wire
 		(pts
@@ -10568,7 +11127,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "136e9cba-03b8-436e-913d-adb10d2a4374")
+		(uuid "25e650b1-5ab4-4df5-b146-299a27d525b7")
 	)
 	(label "VAMP"
 		(at 125.73 72.39 90)
@@ -10578,7 +11137,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d788631b-5d09-4614-a0e2-9a3172e4e6a6")
+		(uuid "01119710-9a1d-4e24-9b11-2d1e53acf66a")
 	)
 	(wire
 		(pts
@@ -10588,7 +11147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e740c7bc-d9f2-4b79-86a2-6ac5614f5e39")
+		(uuid "268fe3c9-1f21-4403-b57e-516ab9d60f47")
 	)
 	(label "PA_EN"
 		(at 50.8 104.14 0)
@@ -10598,7 +11157,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f23866ef-0c4c-4210-b437-40cd04848849")
+		(uuid "35451271-5a61-4682-925a-1c7a59e24293")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -10610,7 +11169,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1b0e6000-f098-429d-9da4-b43c99a5c8bd")
+		(uuid "fbebccda-d746-443a-84cc-2f23cfd65827")
 		(property "Reference" "#FLG03"
 			(at 34.29 74.93 0)
 			(hide yes)
@@ -10669,7 +11228,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4eb95454-d140-4953-92a3-2578d2abffe1")
+			(uuid "42b67ecc-70ad-4a4d-ae4d-5e0f643ce42e")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -10690,7 +11249,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a0b1c84b-3212-4de1-b4a5-d321aebffd5b")
+		(uuid "29b195a4-51a6-4756-b620-99331c16d34e")
 		(property "Reference" "#FLG04"
 			(at 113.03 147.32 0)
 			(hide yes)
@@ -10749,7 +11308,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "21e86d50-040b-45ef-bdf9-826b1b24abf1")
+			(uuid "43671916-8b31-48ef-9a31-d5d6535f7f3f")
 		)
 		(instances
 			(project "WSPRAmp"
@@ -10769,7 +11328,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a0edb91c-4618-43e0-a29c-2239a62c87d5")
+		(uuid "6adcfd7b-b18e-417c-bfce-f586194059cb")
 	)
 	(text "MODE JUMPERS  (JP1 = amp supply, JP2 = Pico from regulator)\n (a) all from USB      : JP1 2-3, JP2 open, J3 empty.  Amp limited to USB 5 V\n (b) Pico+GPS USB, amp external : JP1 1-2, JP2 open, J3 = 5..12 V   <- programming-friendly\n (c) all external      : JP1 1-2, JP2 closed, J3 = 7..12 V, USB UNPLUGGED (U5 -> D2 -> Pico 5V)\n GPS (J2) always runs from the Pico 3V3 pin.  GP15 = PA_EN: low/floating = amp bias off, high = bias on."
 		(exclude_from_sim yes)
@@ -10780,7 +11339,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a60ce647-a5a7-4fdb-b3ee-2113a2878b02")
+		(uuid "b9110192-010a-4d34-a544-e21bf0b9ce87")
 	)
 	(text "PA_EN (GP15): drive LOW (output) at boot, HIGH only while transmitting. Bias comes from 3.3 V via R4/RV1, so idle current does not track VAMP."
 		(exclude_from_sim yes)
@@ -10791,7 +11350,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "99ac3dcd-fe2f-47c4-8064-2c3efe5bdddf")
+		(uuid "490f57e0-e2f4-47f0-99cc-e6565ed8fccc")
 	)
 	(sheet_instances
 		(path "/"
