@@ -18,11 +18,12 @@ def _hidden():
         si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0  # SW_HIDE
         kw = dict(startupinfo=si, creationflags=0x08000000 | 0x00004000)  # CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS
     return kw
-DEF = dict(VR=5.0, F=14.0956e6, C7=100e-9, C2=100e-9, CPA=100e-9, CBULK=100e-6, RP=10e3, ALPHA=None, VB=None,
+DEF = dict(RDRV=30, C1=220e-12, VR=5.0, F=14.0956e6, C7=100e-9, C2=100e-9, CPA=100e-9, CBULK=100e-6, RP=10e3, ALPHA=None, VB=None,
            BIAS='direct',  # direct: Vb source (5k) | v3v3: 3.3 V -> R4 -> RV1(RP) | rail: legacy RV1 from L1 output
            R4=6.8e3, AMP=1.0, FILT=(70.26e-12,0.46e-6,227.36e-12,0.46e-6,70.26e-12), NCYC=60, MODEL='tosh', RLOAD=50.0, MEAS=True, FOUR=True, RSUPPLY=0.05, tag='case')
 
 MODELS = {
+ 'big': ('.model MBIG VDMOS(Vto=1.5 Kp=1.2 Rd=0.25 Rs=0.08 Rg=5 Cgdmax=45p Cgdmin=12p Cgs=210p Cjo=80p Rb=0.4 mfg=generic-IRL510-class)', 'M1 nd g 0 0 MBIG'),
  'tosh': ('.lib Contrib/Toshiba/LVMOS/T2N7002AK_G0_00_enc.lib', 'XU3 nd g 0 T2N7002AK_G0_00'),
  # generic 2N7000-class level-1 (datasheet-ish: Vth~2.1 V typ, ~0.5 A @ Vgs=4.5 V); used only as a cross-check
  '2n7000': ('.model M7000 VDMOS(Vto=2.1 Kp=0.45 Rd=1.0 Rs=0.3 Rg=10 Cgdmax=20p Cgdmin=4p Cgs=30p Cjo=25p Rb=1 mfg=generic)', 'M1 nd g 0 0 M7000'),
@@ -58,7 +59,7 @@ def netlist(**kw):
     a(f'Rload out 0 {p["RLOAD"]}')
     # gate drive: 1.65 V mean, ramps to a 3.3 V p-p square after 1 us (avoids the C1 charge-up transient)
     a(f'Bdrv drv 0 V=1.65+{1.65*p["AMP"]}*min(1,time/{ramp})*limit(-1,1,20*sin(2*pi*{{F}}*time))')
-    a('Rdrv drv drvr 30'); a('C1 drvr g 220p'); a('R1 g w 100k')
+    a(f'Rdrv drv drvr {p[chr(82)+chr(68)+chr(82)+chr(86)]}'); a(f'C1 drvr g {p[chr(67)+chr(49)]}'); a('R1 g w 100k')
     if p['BIAS'] == 'direct':
         a(f'Vb wb 0 {p["VB"]}'); a('Rwb wb w 5k')
     elif p['BIAS'] == 'v3v3':
@@ -85,6 +86,7 @@ def netlist(**kw):
         a(f'.meas tran vg_min MIN V(g) FROM={t1:.9g} TO={t2:.9g}')
         a(f'.meas tran vrail_pp PP V(n5) FROM={t1:.9g} TO={t2:.9g}')
         a(f'.meas tran vc7_dc AVG V(n7)-V(n7a) FROM={t1:.9g} TO={t2:.9g}')
+        a(f'.meas tran i_drv_pk MAX abs(I(Rdrv)) FROM={t1:.9g} TO={t2:.9g}')
         a(f'.meas tran vout_dc AVG V(out) FROM={t1:.9g} TO={t2:.9g}')
         a(f'.meas tran ic7_rms RMS I(C7) FROM={t1:.9g} TO={t2:.9g}')
     if p['FOUR'] and p['AMP'] > 0:
@@ -173,5 +175,8 @@ def run_ac(name, **kw):
     r = read_raw(CASES / f'{name}.raw')
     f = np.real(r['frequency']); v = r['V(out)']
     return f, 20 * np.log10(np.abs(2 * v) + 1e-30)
+
+
+
 
 

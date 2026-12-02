@@ -1,0 +1,8 @@
+C1=220p 80m Pout=692mW Pd=0.47W Isup=219mA Vg=0.93..2.50 Idrv_pk=60mA H2=-21.2 H3=-9.9 idle=5.9mA
+C1=220p 20m Pout=303mW Pd=0.49W Isup=156mA Vg=0.79..2.41 Idrv_pk=82mA H2=-9.4 H3=-27.0 idle=5.9mA
+C1=470p 80m Pout=1150mW Pd=0.32W Isup=280mA Vg=0.51..2.70 Idrv_pk=71mA H2=-19.0 H3=-9.8 idle=5.9mA
+C1=470p 20m Pout=506mW Pd=0.48W Isup=192mA Vg=0.40..2.60 Idrv_pk=87mA H2=-7.2 H3=-25.6 idle=5.9mA
+C1=1000p 80m Pout=1243mW Pd=0.28W Isup=291mA Vg=0.18..2.93 Idrv_pk=74mA H2=-18.6 H3=-9.8 idle=5.9mA
+C1=1000p 20m Pout=558mW Pd=0.49W Isup=200mA Vg=0.17..2.84 Idrv_pk=86mA H2=-7.2 H3=-25.5 idle=5.9mA
+C1=2200p 80m Pout=1278mW Pd=0.27W Isup=294mA Vg=-0.03..3.09 Idrv_pk=75mA H2=-18.4 H3=-9.8 idle=5.9mA
+C1=2200p 20m Pout=579mW Pd=0.49W Isup=204mA Vg=0.02..3.00 Idrv_pk=86mA H2=-7.3 H3=-25.5 idle=5.9mA
