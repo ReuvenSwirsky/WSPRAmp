@@ -18,9 +18,9 @@ def _hidden():
         si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0  # SW_HIDE
         kw = dict(startupinfo=si, creationflags=0x08000000 | 0x00004000)  # CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS
     return kw
-DEF = dict(RDRV=30, C1=220e-12, VR=5.0, F=14.0956e6, C7=100e-9, C2=100e-9, CPA=100e-9, CBULK=100e-6, RP=10e3, ALPHA=None, VB=None,
+DEF = dict(RDRV=30, C1=220e-12, VR=5.0, F=28.1246e6, C7=4.7e-9, C2=10e-9, CPA=100e-9, CBULK=100e-6, RP=10e3, ALPHA=None, VB=None,
            BIAS='direct',  # direct: Vb source (5k) | v3v3: 3.3 V -> R4 -> RV1(RP) | rail: legacy RV1 from L1 output
-           R4=6.8e3, AMP=1.0, FILT=(70.26e-12,0.46e-6,227.36e-12,0.46e-6,70.26e-12), NCYC=60, MODEL='tosh', RLOAD=50.0, MEAS=True, FOUR=True, RSUPPLY=0.05, tag='case')
+           R4=6.8e3, AMP=1.0, FILT=(120e-12,0.36e-6,200e-12,0.36e-6,120e-12), NCYC=60, MODEL='tosh', RLOAD=50.0, MEAS=True, FOUR=True, RSUPPLY=0.05, tag='case')
 
 MODELS = {
  'big': ('.model MBIG VDMOS(Vto=1.5 Kp=1.2 Rd=0.25 Rs=0.08 Rg=5 Cgdmax=45p Cgdmin=12p Cgs=210p Cjo=80p Rb=0.4 mfg=generic-IRL510-class)', 'M1 nd g 0 0 MBIG'),
