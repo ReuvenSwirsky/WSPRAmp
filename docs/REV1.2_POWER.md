@@ -1,5 +1,18 @@
 # WSPRAmp rev 1.2 - power / bias rework (branch `rev-1.2-power`)
 
+## Which FET fits where (verified against the PCB pad-to-net map)
+Existing footprints kept unchanged (no crossed leads or bridges). Fit ONE of U3 / U6.
+| Device | Position | Pins on the board | How to insert |
+|---|---|---|---|
+| BS170 (D-G-S) | U3 TO-92 | pad 1 = /FET_D, pad 2 = /FET_G, pad 3 = GND (source) | native orientation, flat side as drawn |
+| 2N7002-class TO-92 (T2N7002AK, D-G-S per silk) | U3 | same | native; check the datasheet pinout of the exact part first |
+| 2N7000 (S-G-D) | U3 | gate is the middle pin in both, so only D and S swap | turn the part 180 deg (flat side opposite); kink the middle lead toward the middle pad; nothing crossed |
+| IRL510 / IRLZ44N / other logic-level TO-220 (G-D-S, tab = D) | U6 TO-220-3 vertical | pad 1 = /FET_G, pad 2 = /FET_D, pad 3 = GND (source) | native; tab is drain, so keep it insulated or isolated from other metal; clip-on heatsink at 9 V |
+C1 must follow the FET: 220 pF with U3 (TO-92), 1 nF with U6 (TO-220). This is noted on the board silk ("C1 220p/U3  1n/U6") and in this document; no solder-pad option added (a part swap is simple). DRC is clean aside from baseline, no shorts.
+
+### Gate bias range (changed R4, RV1 value)
+Vb_max = 3.3 V x RV1 / (R4 + RV1) (wiper at the top; 3.3 V = PA_EN high). RV1 was unspecified in the BOM; now **RV1 = 10 k trimmer** and **R4 changed 6.8 k -> 2.2 k**, so Vb reaches 0 to ~2.7 V (was 0 to 1.96 V, which could not reach what the 2N7000 needs). PA_EN current 0.27 mA. Needs: 2N7002-class 1.5-1.9 V, IRL510 ~1.9 V, 2N7000 2.2-2.5 V. Not bench-verified; the wiper is loaded by R1 100 k so the real max is a few percent lower (about 2.6 V). Set Vb with the amp keyed and a current meter on the rail, starting at 0 V.
+
 ## 10 m FINAL parts (buildable, premade inductors) - supersedes the 10 m filter table below
 
 | Ref | Value | Part (through-hole) | Notes |
