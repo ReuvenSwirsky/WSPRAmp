@@ -20,7 +20,7 @@ def _hidden():
     return kw
 DEF = dict(RDRV=30, C1=220e-12, VR=5.0, F=28.1246e6, C7=4.7e-9, C2=10e-9, CPA=100e-9, CBULK=100e-6, RP=10e3, ALPHA=None, VB=None,
            BIAS='direct',  # direct: Vb source (5k) | v3v3: 3.3 V -> R4 -> RV1(RP) | rail: legacy RV1 from L1 output
-           R4=6.8e3, AMP=1.0, FILT=(120e-12,0.36e-6,200e-12,0.36e-6,120e-12), NCYC=60, MODEL='tosh', RLOAD=50.0, MEAS=True, FOUR=True, RSUPPLY=0.05, tag='case')
+           R4=6.8e3, AMP=1.0, FILT=(120e-12,0.39e-6,180e-12,0.39e-6,120e-12), NCYC=60, MODEL='tosh', RLOAD=50.0, MEAS=True, FOUR=True, RSUPPLY=0.05, tag='case')
 
 MODELS = {
  'big': ('.model MBIG VDMOS(Vto=1.5 Kp=1.2 Rd=0.25 Rs=0.08 Rg=5 Cgdmax=45p Cgdmin=12p Cgs=210p Cjo=80p Rb=0.4 mfg=generic-IRL510-class)', 'M1 nd g 0 0 MBIG'),
@@ -55,7 +55,7 @@ def netlist(**kw):
     else:
         a('Rshort n7 n7a 1m')
     c4, l2, c5, l3, c6 = p['FILT']
-    a(f'C4 n7a 0 {c4:.6g}'); a(f'L2 n7a n8 {l2:.6g} Rser=0.03'); a(f'C5 n8 0 {c5:.6g}'); a(f'L3 n8 out {l3:.6g} Rser=0.03'); a(f'C6 out 0 {c6:.6g}')
+    a(f'C4 n7a 0 {c4:.6g}'); a(f'L2 n7a n8 {l2:.6g} Rser=2.3'); a(f'C5 n8 0 {c5:.6g}'); a(f'L3 n8 out {l3:.6g} Rser=2.3'); a(f'C6 out 0 {c6:.6g}')
     a(f'Rload out 0 {p["RLOAD"]}')
     # gate drive: 1.65 V mean, ramps to a 3.3 V p-p square after 1 us (avoids the C1 charge-up transient)
     a(f'Bdrv drv 0 V=1.65+{1.65*p["AMP"]}*min(1,time/{ramp})*limit(-1,1,20*sin(2*pi*{{F}}*time))')
@@ -162,7 +162,7 @@ def ac_netlist(c7=100e-9, filt=None, name='ac'):
          'Vin in 0 AC 1', 'Rs in n7 50']
     if c7: L += [f'C7 n7 n7x {c7}', 'Lc7 n7x n7a 10n']
     else: L += ['Rshort n7 n7a 1m']
-    L += [f'C4 n7a 0 {c4:.6g}', f'L2 n7a n8 {l2:.6g} Rser=0.03', f'C5 n8 0 {c5:.6g}', f'L3 n8 out {l3:.6g} Rser=0.03', f'C6 out 0 {c6:.6g}', 'Rload out 0 50',
+    L += [f'C4 n7a 0 {c4:.6g}', f'L2 n7a n8 {l2:.6g} Rser=2.3', f'C5 n8 0 {c5:.6g}', f'L3 n8 out {l3:.6g} Rser=2.3', f'C6 out 0 {c6:.6g}', 'Rload out 0 50',
           '.ac dec 400 0.3Meg 300Meg', '.end']
     return '\n'.join(L) + '\n'
 
