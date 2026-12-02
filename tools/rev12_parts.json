@@ -1,6 +1,6 @@
 {
  "J3": {
-  "value": "EXT PWR 5-12V",
+  "value": "EXT PWR 5-9V",
   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
   "nets": {
    "1": "VEXT",
@@ -11,8 +11,8 @@
    30.48,
    0
   ],
-  "Description": "External power input header: pin 1 = +V (5 to 12 V DC), pin 2 = GND (square pad = +V)",
-  "uuid": "04bed1f6-36be-4c6a-aa54-8f0ce81694fa"
+  "Description": "External power input header: pin 1 = +V (5 to 9 V DC), pin 2 = GND (square pad = +V)",
+  "uuid": "73d65ab2-e7bf-4a47-991c-bc3ad26edfe1"
  },
  "F1": {
   "value": "MF-R050 0.5A hold",
@@ -28,7 +28,7 @@
   ],
   "MPN": "Bourns MF-R050 (0.5 A hold / 1.0 A trip, 60 V, radial, 5.1 mm lead pitch)",
   "Description": "PTC resettable fuse in the external supply input",
-  "uuid": "5a17276d-7df8-491d-a61e-49e32e0b35a7"
+  "uuid": "b287dca2-1774-4973-9e6e-d0e809cf9a6b"
  },
  "D1": {
   "value": "1N5819",
@@ -44,10 +44,10 @@
   ],
   "MPN": "1N5819 (Schottky 40 V 1 A, DO-41)",
   "Description": "Reverse-polarity protection series diode in the external supply input",
-  "uuid": "1e93b484-7821-4fab-9308-2a8d8e95078f"
+  "uuid": "fb8a47c0-e01c-4fc3-adfc-445d3af93350"
  },
  "D3": {
-  "value": "P6KE18A",
+  "value": "P6KE12A",
   "footprint": "Diode_THT:D_DO-15_P2.54mm_Vertical_CathodeUp",
   "nets": {
    "1": "VIN",
@@ -58,9 +58,9 @@
    34.29,
    270
   ],
-  "MPN": "P6KE18A (600 W TVS, 15.3 V standoff, DO-15)",
+  "MPN": "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)",
   "Description": "Unidirectional TVS across the protected supply rail (cathode to +V)",
-  "uuid": "d699a2f4-aa63-48de-bc89-6b513bd69560"
+  "uuid": "163dbb58-e648-4f95-9f54-c7310ba4b57a"
  },
  "C8": {
   "value": "100uF 25V",
@@ -76,7 +76,7 @@
   ],
   "MPN": "Panasonic EEU-FR1E101 or equivalent, 100 uF 25 V low-ESR radial, 6.3 mm",
   "Description": "Input bulk capacitor",
-  "uuid": "569b3594-3e27-410a-90f3-085a8d61e861"
+  "uuid": "135b95b6-4285-43d5-93d3-3a48696e5233"
  },
  "C9": {
   "value": "100nF",
@@ -92,7 +92,7 @@
   ],
   "MPN": "X7R 100 nF 50 V 0805",
   "Description": "Input decoupling",
-  "uuid": "8f4e001f-75ce-49fa-933a-f55a0c940210"
+  "uuid": "0ec78c6f-9a82-4610-b4f9-99e9bf3ba126"
  },
  "U5": {
   "value": "OKI-78SR-5/1.5-W36-C",
@@ -110,7 +110,7 @@
   "MPN": "Murata OKI-78SR-5/1.5-W36-C (DigiKey 811-2196-5-ND); alternates: Traco TSR 1-2450, Recom R-78E5.0-0.5 / R-78B5.0-1.0",
   "Description": "5 V 1.5 A switching regulator, 7805 pin-compatible SIP-3, 7-36 V input",
   "Datasheet": "https://power.murata.com/data/power/oki-78sr.pdf",
-  "uuid": "3fe6a240-8d21-462f-ae6e-c42983a87719"
+  "uuid": "73c30a05-0b15-4bfa-b295-23d678a7a21f"
  },
  "C10": {
   "value": "10uF 16V",
@@ -126,7 +126,7 @@
   ],
   "MPN": "X7R 10 uF 16 V 1206",
   "Description": "Regulator output capacitor",
-  "uuid": "c190f11e-ddeb-45ca-ae5f-6b753fe3bf66"
+  "uuid": "e5473eaa-059e-4422-a842-784e1358d6cb"
  },
  "C11": {
   "value": "100nF",
@@ -142,7 +142,7 @@
   ],
   "MPN": "X7R 100 nF 50 V 0805",
   "Description": "Regulator output decoupling",
-  "uuid": "8acc6b6c-6a57-4de1-8b7f-1b0d21540774"
+  "uuid": "49601cb5-e911-4881-992f-4cf35a11c719"
  },
  "D2": {
   "value": "1N5819",
@@ -158,7 +158,7 @@
   ],
   "MPN": "1N5819 (Schottky 40 V 1 A, DO-41)",
   "Description": "Isolates regulator output from the Pico 5V/VBUS node (no back-feed into regulator from USB)",
-  "uuid": "2c192575-e863-4363-b4e3-1b1d75553b6b"
+  "uuid": "fa0675d0-45c8-4bb8-ae1c-8bc82239fa96"
  },
  "JP2": {
   "value": "JP2 PICO<-EXT",
@@ -173,7 +173,7 @@
    0
   ],
   "Description": "Closed: regulator (from external supply) powers the Pico 5V pin. Open: Pico powered from USB only",
-  "uuid": "c66e447e-99a9-445a-a3fe-c3303ece4e84"
+  "uuid": "b05d2b3b-6438-44f1-b6d0-2f2c947c167d"
  },
  "JP1": {
   "value": "JP1 AMP SRC",
@@ -189,7 +189,7 @@
    0
   ],
   "Description": "Amp supply select: 1-2 = external (VIN); 2-3 = Pico 5V (USB)",
-  "uuid": "a2a1f35b-bfdf-46b1-988c-cdfee41a60e4"
+  "uuid": "d11239bc-1f63-4948-b98c-cf64589a03fb"
  },
  "C12": {
   "value": "10uF 16V",
@@ -205,7 +205,7 @@
   ],
   "MPN": "X7R 10 uF 16 V 1206",
   "Description": "Pico 5V filter / bulk (place at RZ1 5V pad)",
-  "uuid": "c6e0b836-7def-4b0c-a5d5-e869f5cc3d8f"
+  "uuid": "4ea7cad6-a979-4b92-bba9-f96b571a2489"
  },
  "C13": {
   "value": "100nF",
@@ -221,7 +221,24 @@
   ],
   "MPN": "X7R 100 nF 50 V 0805",
   "Description": "Pico 5V HF decoupling (place at RZ1 5V pad)",
-  "uuid": "b4543e15-8f03-45a0-918b-bb9f0bade653"
+  "uuid": "2070bbe8-b0bf-4080-92d0-312ad90a5eb3"
+ },
+ "U6": {
+  "value": "IRL510 (opt.)",
+  "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "nets": {
+   "1": "FET_G",
+   "2": "FET_D",
+   "3": "GND"
+  },
+  "at": [
+   149.86,
+   80.01,
+   0
+  ],
+  "MPN": "Vishay IRL510PBF (100 V, 5.6 A, logic level, TO-220: 1 = G, 2 = D (tab), 3 = S); alternates IRLZ44N, IRLB8721",
+  "Description": "ALTERNATE power FET, footprint in parallel with U3: populate U3 (TO-92) OR U6 (TO-220), never both. Tab = drain",
+  "uuid": "6bf5e64f-f4d1-40b6-af24-6a3bd631e3a5"
  },
  "C14": {
   "value": "10uF 25V",
@@ -237,7 +254,7 @@
   ],
   "MPN": "X7R 10 uF 25 V 1206",
   "Description": "Amp rail bulk at L1 pin 1",
-  "uuid": "615dc48d-c797-4d0d-afb5-d4ef805da978"
+  "uuid": "ec7a908e-b72f-4225-87a8-39bf503369bd"
  },
  "C15": {
   "value": "100nF",
@@ -253,7 +270,7 @@
   ],
   "MPN": "X7R 100 nF 50 V 0805",
   "Description": "Amp rail HF decoupling at L1 pin 1",
-  "uuid": "5e2c5768-24f0-438d-9c41-c4f918597962"
+  "uuid": "c38cc63b-4af1-4704-84de-81de6a2b0262"
  },
  "R4": {
   "value": "6.8k",
@@ -269,6 +286,6 @@
   ],
   "MPN": "6.8 kohm 1/4 W",
   "Description": "Bias source resistor: PA_EN (3.3 V GPIO) -> R4 -> RV1 -> GND. Vb_max = 3.3 * RV1/(R4+RV1)",
-  "uuid": "be673270-ff96-41e9-ac4b-f5ee483c5c64"
+  "uuid": "ce9444d1-5d24-4d4e-8ba9-740052deae9e"
  }
 }

@@ -7,3 +7,4 @@ Copy-Item "$t\out\parts.json" tools\rev12_parts.json -Force
 & 'C:\Program Files\KiCad\10.0\bin\python.exe' tools\rev12_pcb.py "$env:TEMP\pcb_base.kicad_pcb" WSPRAmp-layout.kicad_pcb tools\rev12_parts.json > sim\apply.log 2>&1; Get-Content sim\apply.log | ? { $_ -notmatch 'jenkins|assert' } | Select -Last 40
 
 
+

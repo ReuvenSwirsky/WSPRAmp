@@ -16,7 +16,9 @@ parts = json.load(open(PARTS, encoding='utf-8'))
 P = lambda x, y: VECTOR2I(mmi(x), mmi(y))
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
 
+NETREG = {}
 def get_net(name):
+    if name in NETREG: return NETREG[name]
     n = board.FindNet(name)
     if n is None:
         n = pcbnew.NETINFO_ITEM(board, name); board.Add(n)
@@ -40,6 +42,17 @@ for t in _kill: board.Remove(t)
 n_removed = len(_kill)
 print('removed old track segments:', n_removed)
 
+# U3's gate and drain nets get names so the alternate TO-220 FET (U6) can share them
+_members = {}
+for _fp in board.GetFootprints():
+    for _pad in _fp.Pads(): _members.setdefault(_pad.GetNetname(), set()).add(_fp.GetReference())
+U3_ROLES = {}
+for _pad in board.FindFootprintByReference('U3').Pads():
+    _nn = _pad.GetNetname(); _mem = _members[_nn]
+    if _nn == 'GND': U3_ROLES[_pad.GetNumber()] = 'S'
+    elif 'LP1' in _mem: U3_ROLES[_pad.GetNumber()] = 'D'; _pad.GetNet().SetNetname('/FET_D'); NETREG['/FET_D'] = _pad.GetNet()
+    else: U3_ROLES[_pad.GetNumber()] = 'G'; _pad.GetNet().SetNetname('/FET_G'); NETREG['/FET_G'] = _pad.GetNet()
+print('U3 pad roles (TO-92 footprint pad -> function):', U3_ROLES)
 # ---------------------------------------------------------------- 2. new footprints
 LIBDIR = {'Connector_PinHeader_2.54mm': 1, 'Fuse': 1, 'Diode_THT': 1, 'Capacitor_THT': 1, 'Capacitor_SMD': 1, 'Converter_DCDC': 1, 'Resistor_THT': 1}
 # ref: (x, y, rotation)  -- origin is pad 1 for through-hole parts, the centre for chip capacitors
@@ -49,7 +62,7 @@ PLACE = {
  'C10': (126.5, 91.0, 0), 'C11': (126.5, 94.5, 0),
  'JP1': (91.5, 94.6, 90), 'JP2': (100.5, 94.6, 90), 'D2': (107.5, 94.6, 0),
  'C12': (50.0, 88.0, 0), 'C13': (50.0, 91.0, 0), 'C14': (58.0, 93.0, 90), 'C15': (55.0, 93.0, 90),
- 'R4': (89.5, 84.3, 0),
+ 'R4': (89.5, 84.3, 0), 'U6': (66.0, 41.0, 0),
 }
 new_fps = {}
 for ref, info in parts.items():
@@ -104,28 +117,38 @@ def silk(text, x, y, layer=pcbnew.F_SilkS, size=0.9, mirror=False, just=None, ro
     if just: t.SetHorizJustify(just)
     board.Add(t); return t
 EXTRA_SILK = []
+J2_LABEL_DY = 2.4
 def build_labels():
     L = pcbnew.GR_TEXT_H_ALIGN_LEFT
-    silk('EXT 5-12V', 127.2, 87.4, just=L, size=0.8)
+    silk('EXT 5-9V', 127.2, 87.4, just=L, size=0.8)
     silk('+', 133.2, 81.5, size=1.0); silk('-', 133.2, 84.04, size=1.0)
     silk('JP1 AMP SRC', 90.3, 92.3, just=L, size=0.8)
     silk('EXT', 91.5, 97.0, size=0.8); silk('AMP', 94.04, 97.0, size=0.8); silk('USB', 96.58, 97.0, size=0.8)
     silk('JP2 PICO', 100.0, 92.3, just=L, size=0.8)
     silk('REG', 100.5, 97.0, size=0.8); silk('5V', 103.04, 97.0, size=0.8)
 build_labels()
+_j2 = board.FindFootprintByReference('J2')
+_names = {'1': 'VCC', '2': 'GND', '3': 'TX', '4': 'RX', '5': 'PPS'}
+_xs = [mm(q.GetPosition().x) for q in _j2.Pads()]; _ys = [mm(q.GetPosition().y) for q in _j2.Pads()]
+print('J2 pad positions', [(q.GetNumber(), round(mm(q.GetPosition().x), 2), round(mm(q.GetPosition().y), 2)) for q in _j2.Pads()])
+for q in _j2.Pads():
+    silk(_names[q.GetNumber()], mm(q.GetPosition().x), mm(q.GetPosition().y) - J2_LABEL_DY, size=0.8)
+silk('U3 (TO-92) or U6 (TO-220): fit ONE', 56.5, 36.0, just=pcbnew.GR_TEXT_H_ALIGN_LEFT, size=0.8)
 # mode table on the back (bottom) silkscreen, readable from the back
 B_S = pcbnew.B_SilkS
 table = ('POWER MODES   JP1 / JP2 / J3\n'
          'a) all USB: 2-3 / open / none\n'
-         'b) amp EXT, Pico+GPS USB: 1-2 / open / 5-12V\n'
-         'c) all EXT, USB UNPLUGGED: 1-2 / closed / 7-12V')
+         'b) amp EXT, Pico+GPS USB: 1-2 / open / 5-9V\n'
+         'c) all EXT, USB UNPLUGGED: 1-2 / closed / 8-9V')
 _t = silk(table, 98.0, 76.7, layer=B_S, size=0.8, mirror=True, just=pcbnew.GR_TEXT_H_ALIGN_LEFT)
 _t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP); _t.SetTextThickness(mmi(0.12))
+_t2 = silk('U3 TO-92 pads 1-3 = D G S (BS170)\n2N7000 is S-G-D: turn part 180 deg\nU6 TO-220 pins 1-3 = G D S, tab = D', 82.0, 35.3, layer=B_S, size=0.8, mirror=True, just=pcbnew.GR_TEXT_H_ALIGN_LEFT)
+_t2.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP); _t2.SetTextThickness(mmi(0.12))
 # reference text positions (avoid silk overlaps)
 REFPOS = {'C12': (3.6, 0), 'C13': (3.6, 0), 'C14': (0, 2.9), 'C15': (0, 2.9), 'C10': (3.6, 0), 'C11': (3.6, 0)}
 for r_, (dx_, dy_) in REFPOS.items():
     ref_t = new_fps[r_].Reference(); x_, y_, _ = PLACE[r_]; ref_t.SetPosition(P(x_ + dx_, y_ + dy_)); ref_t.SetTextAngleDegrees(0)
-for r_ in ('JP1','JP2'): new_fps[r_].Reference().SetVisible(False)
+for r_ in ('JP1','JP2','U6'): new_fps[r_].Reference().SetVisible(False)
 board.FindFootprintByReference('C5').Reference().SetPosition(P(117.0, 63.0))
 
 # ---------------------------------------------------------------- 4. router
@@ -259,12 +282,15 @@ def pad_cells(pad):
     return [(i, j, l) for l in (F, B) if pad.IsOnLayer(l)]
 
 R_ = Router()
-NET_W = {'/VEXT': 0.6, '/VFUSE': 0.6, '/VIN': 0.6, '/VAMP': 0.6, '+5V': 0.6, '/+5V_REG': 0.6, '/5V_EXT': 0.6, '/PA_EN': 0.35, '/BIAS_TOP': 0.35}
-ROUTE_ORDER = ['/PA_EN', '/BIAS_TOP', '/VEXT', '/VFUSE', '/5V_EXT', '/+5V_REG', '/VAMP', '/VIN', '+5V']
+NET_W = {'/VEXT': 0.6, '/VFUSE': 0.6, '/VIN': 0.6, '/VAMP': 0.6, '+5V': 0.6, '/+5V_REG': 0.6, '/5V_EXT': 0.6, '/PA_EN': 0.35, '/BIAS_TOP': 0.35, '/FET_G': 0.35, '/FET_D': 0.6}
+SPUR = ('/FET_G', '/FET_D')
+ROUTE_ORDER = ['/FET_D', '/FET_G', '/PA_EN', '/BIAS_TOP', '/VEXT', '/VFUSE', '/5V_EXT', '/+5V_REG', '/VAMP', '/VIN', '+5V']
 unrouted = []
 for nname in ROUTE_ORDER:
-    net = board.FindNet(nname); code = net.GetNetCode(); w = NET_W[nname]; vd = 0.8 if w > 0.4 else 0.6; vdr = 0.4 if w > 0.4 else 0.3
+    net = get_net(nname); code = net.GetNetCode(); w = NET_W[nname]; vd = 0.8 if w > 0.4 else 0.6; vdr = 0.4 if w > 0.4 else 0.3
     pads = [p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode() == code]
+    if nname in SPUR:
+        pads = sorted([q for q in pads if q.GetParentFootprint().GetReference() in ('U3', 'U6')], key=lambda q: q.GetParentFootprint().GetReference() != 'U3')
     # skip pads already joined by remaining copper (+5V: Zero pad 23 has no copper any more)
     R_.build(code, w, vd)
     tree = set(pad_cells(pads[0])); R_.tree_pads = {id(pads[0])}
@@ -278,7 +304,7 @@ for nname in ROUTE_ORDER:
         remaining.sort(key=dist); p = remaining.pop(0)
         path = R_.route(pad_cells(p), tree)
         if path is None:
-            unrouted.append((nname, p.GetParentAsString() if hasattr(p, 'GetParentAsString') else '', p.GetNumber())); print('UNROUTED', nname, p.GetParent().GetReference(), p.GetNumber()); continue
+            unrouted.append((nname, p.GetParentAsString() if hasattr(p, 'GetParentAsString') else '', p.GetNumber())); print('UNROUTED', nname, p.GetParentFootprint().GetReference(), p.GetNumber()); continue
         for s_ in path: tree.add(s_)
         segs.append(path)
         # register routed copper as obstacle for later nets (and as own-net targets)
