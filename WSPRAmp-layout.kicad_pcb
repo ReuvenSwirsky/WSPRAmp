@@ -476,7 +476,7 @@
 				)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "180pF"
 			(at 2.5 3.75 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -535,7 +535,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=200pF"
+		(property "Sim.Params" "C=180pF"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2293,7 +2293,7 @@
 				)
 			)
 		)
-		(property "Value" "0.36uH"
+		(property "Value" "0.39uH"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8173,7 +8173,7 @@
 				)
 			)
 		)
-		(property "Value" "0.36uH"
+		(property "Value" "0.39uH"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)

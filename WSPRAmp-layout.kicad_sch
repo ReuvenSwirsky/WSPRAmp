@@ -6513,7 +6513,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "0.36uH"
+		(property "Value" "0.39uH"
 			(at 202.565 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6841,7 +6841,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "180pF"
 			(at 200.025 114.935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7261,7 +7261,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "0.36uH"
+		(property "Value" "0.39uH"
 			(at 194.945 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
