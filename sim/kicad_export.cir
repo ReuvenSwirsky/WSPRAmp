@@ -1,0 +1,37 @@
+.title KiCad schematic
+.include "Contrib/Toshiba/LVMOS/T2N7002AK_G0_00_enc.lib"
+.model VN66AF NMOS (LEVEL=1
++ VTO=2.0         ; threshold voltage ~2 V
++ KP=0.8          ; transconductance parameter (A/V^2), adjust for current
++ RD=0.2 RS=0.2   ; small series resistances
++ LAMBDA=0.02     ; channel-length modulation
++ IS=1e-12 N=1
++ CGSO=200p CGDO=50p)  ; gate-source/drain caps approx
+.tran 0 0.2m 0.1m
+*.step param ALPHA 0.1 0.9 0.1
+.meas tran VMAX MAX V(out)
+.meas tran VMIN MIN V(out)
+.meas tran VPP PARAM VMAX-VMIN
+.param RV 500k
+.param ALPHA=0.5
+K1 LP LS 0.998
+J1 __J1
+C5 Net-_C5-Pad1_ GND 227.36pF
+L3 /out Net-_C5-Pad1_ .46µH
+LS1 Net-_U3-3_ Net-_C7-Pad1_ 2.5µH
+LP1 Net-_C2-Pad1_ Net-_U3-3_ 2.5µH
+C6 /out GND 70.26pF
+L2 Net-_C5-Pad1_ Net-_C4-Pad1_ .46µH
+C4 Net-_C4-Pad1_ GND 70.26pF
+C7 Net-_C7-Pad1_ Net-_C4-Pad1_ 10nF
+RV1 Net-_C2-Pad1_ Net-_R1-Pad2_ GND R_Potentiometer_US
+RZ1 __RZ1
+J2 __J2
+XU3 CONTRIB/TOSHIBA/LVMOS/T2N7002AK_G0_00
+R3 Net-_C3-Pad2_ Net-_U3-3_ 100
+C3 Net-_C2-Pad1_ Net-_C3-Pad2_ 32pF
+C2 Net-_C2-Pad1_ GND 10nf
+C1 /PiGPIO4in Net-_U3-1_ 220pf
+L1 +5V Net-_C2-Pad1_ 1µH
+R1 Net-_U3-1_ Net-_R1-Pad2_ 100k
+.end

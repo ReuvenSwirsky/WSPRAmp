@@ -1,0 +1,33 @@
+LTspice 26.0.2 for Windows
+Circuit: D:\repos\WSPRAmp-rev12\sim\cases\idle.cir
+Start Time: Wed Dec  2 11:10:47 2026
+Options:plotwinsize=0 numdgt=7 gmin=1e-12
+solver = Normal
+Maximum thread count: 48
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.165 seconds.
+
+Files loaded:
+D:\repos\WSPRAmp-rev12\sim\cases\idle.cir
+C:\Users\rober\AppData\Local\LTspice\lib\sub\Contrib\Toshiba\LVMOS\T2N7002AK_G0_00_enc.lib
+
+pout: AVG(V(out)*V(out)/50.0 )=3.62492911538e-24 FROM 4.93583813e-06 TO 6e-06
+vout_pk: MAX(V(out) )=2.09124505496e-12 FROM 4.93583813e-06 TO 6e-06
+vd_max: MAX(V(nd) )=11.9966891113 FROM 4.93583813e-06 TO 6e-06
+vd_min: MIN(V(nd) )=11.9966891112 FROM 4.93583813e-06 TO 6e-06
+id_pk: MAX(I(LP1)-I(LS1) )=0.0220725918489 FROM 4.93583813e-06 TO 6e-06
+id_avg: AVG(I(LP1)-I(LS1) )=0.0220725918475 FROM 4.93583813e-06 TO 6e-06
+pd_u3: AVG(V(nd)*(I(LP1)-I(LS1)) )=0.264798022275 FROM 4.93583813e-06 TO 6e-06
+i_sup: AVG(-I(Vsup) )=0.0220725923296 FROM 4.93583813e-06 TO 6e-06
+i_sup_pk: MAX(-I(Vsup) )=0.0220725923296 FROM 4.93583813e-06 TO 6e-06
+p_sup: AVG(-I(Vsup)*V(vin) )=0.264871107956 FROM 4.93583813e-06 TO 6e-06
+vg_avg: AVG(V(g) )=1.99982119116 FROM 4.93583813e-06 TO 6e-06
+vg_max: MAX(V(g) )=1.99982119116 FROM 4.93583813e-06 TO 6e-06
+vg_min: MIN(V(g) )=1.99982119116 FROM 4.93583813e-06 TO 6e-06
+vrail_pp: PP(V(n5) )=2.31246133353e-11 FROM 4.93583813e-06 TO 6e-06
+vc7_dc: AVG(V(n7)-V(n7a) )=11.9966891113 FROM 4.93583813e-06 TO 6e-06
+vout_dc: AVG(V(out) )=-1.02247195116e-11 FROM 4.93583813e-06 TO 6e-06
+ic7_rms: RMS(I(C7) )=7.43227176804e-13 FROM 4.93583813e-06 TO 6e-06

@@ -1,0 +1,30 @@
+rail VR=   5 bias=rail      Pout=  124.9mW Isup=  83.1mA Pin=0.42W eff=  30% U3 Pd=0.34W Vd=1.8..7.7V Idpk=289mA | H2=-8.4 H3=-28.4 H5=-64.9 | idle 1.0mA 3mW Vg_avg=1.60
+3v3 VR=   5 bias=3v3       Pout=  126.9mW Isup=  83.3mA Pin=0.42W eff=  30% U3 Pd=0.34W Vd=1.8..7.8V Idpk=292mA | H2=-8.4 H3=-28.3 H5=-64.5 | idle 0.5mA 3mW Vg_avg=1.60
+rail VR=   9 bias=rail      Pout= 1495.0mW Isup= 399.2mA Pin=3.59W eff=  42% U3 Pd=2.19W Vd=1.9..17.8V Idpk=936mA | H2=-16.9 H3=-27.1 H5=-57.4 | idle 284.3mA 2538mW Vg_avg=2.87
+3v3 VR=   9 bias=3v3       Pout=  192.9mW Isup= 103.2mA Pin=0.93W eff=  21% U3 Pd=0.85W Vd=5.1..12.4V Idpk=360mA | H2=-8.5 H3=-28.3 H5=-64.3 | idle 0.9mA 8mW Vg_avg=1.60
+rail VR=  12 bias=rail      Pout= 2705.1mW Isup= 886.6mA Pin=10.64W eff=  25% U3 Pd=7.28W Vd=4.2..21.1V Idpk=1500mA | H2=-23.5 H3=-32.3 H5=-59.7 | idle 1212.2mA 14312mW Vg_avg=3.81
+3v3 VR=  12 bias=3v3       Pout=  247.7mW Isup= 117.3mA Pin=1.41W eff=  18% U3 Pd=1.34W Vd=7.7..15.9V Idpk=408mA | H2=-8.5 H3=-28.2 H5=-63.5 | idle 1.2mA 14mW Vg_avg=1.60
+160m C2=10n (v1.1) VR=   5 C2=10n (v1.1)  Pout=   75.8mW Isup= 123.1mA Pin=0.62W eff=  12% U3 Pd=0.55W Vd=2.1..8.5V Idpk=322mA | H2=-12.1 H3=-4.3 H5=-9.1 rail_pp=9.70V
+160m C2=100n VR=   5 C2=100n        Pout=  165.6mW Isup= 117.8mA Pin=0.59W eff=  28% U3 Pd=0.44W Vd=2.5..8.9V Idpk=263mA | H2=-22.6 H3=-9.2 H5=-13.9 rail_pp=0.20V
+160m C2=1u VR=   5 C2=1u          Pout=  167.4mW Isup= 117.6mA Pin=0.59W eff=  28% U3 Pd=0.43W Vd=2.4..9.0V Idpk=262mA | H2=-22.7 H3=-9.2 H5=-14.0 rail_pp=0.03V
+160m C2=100n,no bulk VR=   5 C2=100n,no bulk Pout=  165.6mW Isup= 121.1mA Pin=0.61W eff=  27% U3 Pd=0.44W Vd=2.5..8.9V Idpk=263mA | H2=-22.6 H3=-9.2 H5=-13.9 rail_pp=0.20V
+80m C2=10n (v1.1) VR=   5 C2=10n (v1.1)  Pout=  167.5mW Isup= 109.5mA Pin=0.55W eff=  31% U3 Pd=0.41W Vd=2.8..8.3V Idpk=279mA | H2=-19.8 H3=-9.8 H5=-15.6 rail_pp=1.08V
+80m C2=100n VR=   5 C2=100n        Pout=  173.4mW Isup= 109.1mA Pin=0.55W eff=  32% U3 Pd=0.40W Vd=2.6..8.5V Idpk=274mA | H2=-19.9 H3=-9.9 H5=-15.8 rail_pp=0.10V
+80m C2=1u VR=   5 C2=1u          Pout=  173.5mW Isup= 111.2mA Pin=0.56W eff=  31% U3 Pd=0.40W Vd=2.6..8.6V Idpk=274mA | H2=-20.0 H3=-9.9 H5=-15.7 rail_pp=0.05V
+80m C2=100n,no bulk VR=   5 C2=100n,no bulk Pout=  173.3mW Isup= 116.0mA Pin=0.58W eff=  30% U3 Pd=0.40W Vd=2.6..8.5V Idpk=274mA | H2=-20.0 H3=-9.9 H5=-15.7 rail_pp=0.09V
+20m C2=10n (v1.1) VR=   5 C2=10n (v1.1)  Pout=  125.4mW Isup=  82.8mA Pin=0.41W eff=  30% U3 Pd=0.34W Vd=1.8..7.7V Idpk=290mA | H2=-8.4 H3=-28.4 H5=-64.8 rail_pp=0.22V
+20m C2=100n VR=   5 C2=100n        Pout=  125.4mW Isup=  97.3mA Pin=0.49W eff=  26% U3 Pd=0.34W Vd=1.8..7.8V Idpk=292mA | H2=-8.4 H3=-28.4 H5=-65.1 rail_pp=0.21V
+20m C2=1u VR=   5 C2=1u          Pout=  127.3mW Isup=  76.3mA Pin=0.38W eff=  33% U3 Pd=0.35W Vd=1.9..7.8V Idpk=292mA | H2=-8.4 H3=-28.3 H5=-64.2 rail_pp=0.02V
+20m C2=100n,no bulk VR=   5 C2=100n,no bulk Pout=  125.4mW Isup= 111.2mA Pin=0.56W eff=  23% U3 Pd=0.34W Vd=1.8..7.8V Idpk=292mA | H2=-8.4 H3=-28.4 H5=-65.3 rail_pp=0.21V
+160m C2=10n (v1.1) VR=  12 C2=10n (v1.1)  Pout=  148.3mW Isup= 172.3mA Pin=2.07W eff=   7% U3 Pd=1.96W Vd=8.0..16.8V Idpk=451mA | H2=-12.3 H3=-4.3 H5=-9.0 rail_pp=13.56V
+160m C2=100n VR=  12 C2=100n        Pout=  324.2mW Isup= 165.2mA Pin=1.98W eff=  16% U3 Pd=1.71W Vd=8.5..17.5V Idpk=369mA | H2=-23.0 H3=-9.1 H5=-13.9 rail_pp=0.29V
+160m C2=1u VR=  12 C2=1u          Pout=  329.5mW Isup= 165.3mA Pin=1.98W eff=  17% U3 Pd=1.70W Vd=8.5..17.6V Idpk=368mA | H2=-23.0 H3=-9.2 H5=-13.9 rail_pp=0.04V
+160m C2=100n,no bulk VR=  12 C2=100n,no bulk Pout=  325.0mW Isup= 170.0mA Pin=2.04W eff=  16% U3 Pd=1.71W Vd=8.5..17.5V Idpk=370mA | H2=-23.0 H3=-9.1 H5=-13.9 rail_pp=0.29V
+80m C2=10n (v1.1) VR=  12 C2=10n (v1.1)  Pout=  329.5mW Isup= 153.9mA Pin=1.85W eff=  18% U3 Pd=1.63W Vd=8.9..16.6V Idpk=393mA | H2=-20.1 H3=-9.8 H5=-15.5 rail_pp=1.51V
+80m C2=100n VR=  12 C2=100n        Pout=  342.5mW Isup= 153.7mA Pin=1.84W eff=  19% U3 Pd=1.61W Vd=8.6..17.0V Idpk=387mA | H2=-20.3 H3=-9.9 H5=-15.7 rail_pp=0.13V
+80m C2=1u VR=  12 C2=1u          Pout=  343.9mW Isup= 156.9mA Pin=1.88W eff=  18% U3 Pd=1.61W Vd=8.6..17.0V Idpk=387mA | H2=-20.3 H3=-9.9 H5=-15.7 rail_pp=0.07V
+80m C2=100n,no bulk VR=  12 C2=100n,no bulk Pout=  342.4mW Isup= 163.4mA Pin=1.96W eff=  17% U3 Pd=1.61W Vd=8.6..17.0V Idpk=387mA | H2=-20.3 H3=-9.9 H5=-15.7 rail_pp=0.13V
+20m C2=10n (v1.1) VR=  12 C2=10n (v1.1)  Pout=  245.2mW Isup= 116.6mA Pin=1.40W eff=  18% U3 Pd=1.33W Vd=7.7..15.9V Idpk=406mA | H2=-8.5 H3=-28.2 H5=-64.5 rail_pp=0.31V
+20m C2=100n VR=  12 C2=100n        Pout=  245.5mW Isup= 136.6mA Pin=1.64W eff=  15% U3 Pd=1.33W Vd=7.6..16.0V Idpk=409mA | H2=-8.5 H3=-28.2 H5=-63.3 rail_pp=0.29V
+20m C2=1u VR=  12 C2=1u          Pout=  248.9mW Isup= 105.3mA Pin=1.26W eff=  20% U3 Pd=1.35W Vd=7.7..16.0V Idpk=409mA | H2=-8.5 H3=-28.1 H5=-62.5 rail_pp=0.02V
+20m C2=100n,no bulk VR=  12 C2=100n,no bulk Pout=  245.6mW Isup= 155.9mA Pin=1.87W eff=  13% U3 Pd=1.33W Vd=7.6..16.0V Idpk=409mA | H2=-8.5 H3=-28.2 H5=-64.2 rail_pp=0.29V

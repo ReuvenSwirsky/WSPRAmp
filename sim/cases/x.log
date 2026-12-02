@@ -1,0 +1,56 @@
+LTspice 26.0.2 for Windows
+Circuit: D:\repos\WSPRAmp-rev12\sim\cases\x.cir
+Start Time: Wed Dec  2 11:06:05 2026
+Options:plotwinsize=0 numdgt=7 gmin=1e-12
+solver = Normal
+Maximum thread count: 48
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.206 seconds.
+
+Files loaded:
+D:\repos\WSPRAmp-rev12\sim\cases\x.cir
+
+Fourier components of V(out)
+N-Period=1
+DC component:0.0368977
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.410e+07	 2.523e+00	 1.000e+00	   16.93°	    0.00°
+    2   	 2.819e+07	 4.932e-01	 1.955e-01	 -132.12°	 -149.04°
+    3   	 4.229e+07	 9.305e-02	 3.688e-02	  -57.48°	  -74.40°
+    4   	 5.638e+07	 5.148e-03	 2.041e-03	   71.98°	   55.06°
+    5   	 7.048e+07	 2.282e-03	 9.046e-04	  -13.41°	  -30.33°
+    6   	 8.457e+07	 3.568e-04	 1.414e-04	   73.47°	   56.55°
+    7   	 9.867e+07	 4.656e-04	 1.846e-04	   29.50°	   12.57°
+    8   	 1.128e+08	 2.769e-04	 1.098e-04	  109.41°	   92.49°
+    9   	 1.269e+08	 1.566e-04	 6.208e-05	  154.69°	  137.76°
+   10   	 1.410e+08	 1.643e-04	 6.511e-05	 -128.18°	 -145.10°
+   11   	 1.551e+08	 1.447e-04	 5.734e-05	  -42.87°	  -59.80°
+   12   	 1.691e+08	 1.198e-04	 4.750e-05	   16.02°	   -0.91°
+   13   	 1.832e+08	 1.386e-04	 5.495e-05	   79.90°	   62.98°
+   14   	 1.973e+08	 1.164e-04	 4.615e-05	  160.66°	  143.74°
+   15   	 2.114e+08	 8.970e-05	 3.556e-05	 -138.23°	 -155.16°
+Partial Harmonic Distortion: 19.894282%
+Total Harmonic Distortion:   19.894294%
+
+pout: AVG(V(out)*V(out)/50.0 )=0.0659645119443 FROM 5.1924856e-06 TO 6.25664746e-06
+vout_pk: MAX(V(out) )=2.19198896306 FROM 5.1924856e-06 TO 6.25664746e-06
+vd_max: MAX(V(nd) )=13.487484747 FROM 5.1924856e-06 TO 6.25664746e-06
+vd_min: MIN(V(nd) )=9.75012214422 FROM 5.1924856e-06 TO 6.25664746e-06
+id_pk: MAX(I(LP1)-I(LS1) )=0.188527024866 FROM 5.1924856e-06 TO 6.25664746e-06
+id_avg: AVG(I(LP1)-I(LS1) )=0.0755363228642 FROM 5.1924856e-06 TO 6.25664746e-06
+pd_u3: AVG(V(nd)*(I(LP1)-I(LS1)) )=0.839233527526 FROM 5.1924856e-06 TO 6.25664746e-06
+i_sup: AVG(-I(Vsup) )=0.067007171034 FROM 5.1924856e-06 TO 6.25664746e-06
+i_sup_pk: MAX(-I(Vsup) )=0.0697887231107 FROM 5.1924856e-06 TO 6.25664746e-06
+p_sup: AVG(-I(Vsup)*V(vin) )=0.804086052408 FROM 5.1924856e-06 TO 6.25664746e-06
+vg_avg: AVG(V(g) )=1.6043741959 FROM 5.1924856e-06 TO 6.25664746e-06
+vg_max: MAX(V(g) )=3.04267317544 FROM 5.1924856e-06 TO 6.25664746e-06
+vg_min: MIN(V(g) )=0.182259113515 FROM 5.1924856e-06 TO 6.25664746e-06
+vrail_pp: PP(V(n5) )=0.208510887133 FROM 5.1924856e-06 TO 6.25664746e-06
+vc7_dc: AVG(V(n7)-V(n7a) )=11.9575626621 FROM 5.1924856e-06 TO 6.25664746e-06
+vout_dc: AVG(V(out) )=0.0308515401912 FROM 5.1924856e-06 TO 6.25664746e-06
+ic7_rms: RMS(I(C7) )=0.0398574935843 FROM 5.1924856e-06 TO 6.25664746e-06

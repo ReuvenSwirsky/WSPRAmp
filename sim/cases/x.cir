@@ -1,0 +1,51 @@
+* WSPRAmp amp stage  x
+.param VR=12 F=14095600.0 
+Vsup vin 0 {VR}
+Rsup vin vin2 0.05
+Cbulk vin2 bx 0.0001
+Rbulk bx 0 0.3
+Cpa vin2 0 1e-07
+L1 vin2 n5 1u Rser=0.05
+C2 n5 0 1e-08
+LP1 n5 nd 2.5u Rser=0.05
+LS1 nd n7 2.5u Rser=0.05
+K1 LP1 LS1 0.998
+R3 c3b nd 100
+C3 n5 c3b 32p
+C7 n7 n7x 1e-07
+Lc7 n7x n7a 10n
+C4 n7a 0 7.026e-11
+L2 n7a n8 4.6e-07 Rser=0.03
+C5 n8 0 2.2736e-10
+L3 n8 out 4.6e-07 Rser=0.03
+C6 out 0 7.026e-11
+Rload out 0 50.0
+Bdrv drv 0 V=1.65+1.65*min(1,time/1e-06)*limit(-1,1,20*sin(2*pi*{F}*time))
+Rdrv drv drvr 30
+C1 drvr g 220p
+R1 g w 100k
+Vb wb 0 1.6
+Rwb wb w 5k
+.model M7000 VDMOS(Vto=2.1 Kp=0.45 Rd=1.0 Rs=0.3 Rg=10 Cgdmax=20p Cgdmin=4p Cgs=30p Cjo=25p Rb=1 mfg=generic)
+M1 nd g 0 0 M7000
+.options plotwinsize=0 numdgt=7 gmin=1e-12
+.tran 0 6.25664746e-06 0 4.72961e-10
+.meas tran pout AVG V(out)*V(out)/50.0 FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vout_pk MAX V(out) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vd_max MAX V(nd) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vd_min MIN V(nd) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran id_pk MAX I(LP1)-I(LS1) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran id_avg AVG I(LP1)-I(LS1) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran pd_u3 AVG V(nd)*(I(LP1)-I(LS1)) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran i_sup AVG -I(Vsup) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran i_sup_pk MAX -I(Vsup) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran p_sup AVG -I(Vsup)*V(vin) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vg_avg AVG V(g) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vg_max MAX V(g) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vg_min MIN V(g) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vrail_pp PP V(n5) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vc7_dc AVG V(n7)-V(n7a) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran vout_dc AVG V(out) FROM=5.1924856e-06 TO=6.25664746e-06
+.meas tran ic7_rms RMS I(C7) FROM=5.1924856e-06 TO=6.25664746e-06
+.four 14095600 15 V(out)
+.end

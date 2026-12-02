@@ -1,0 +1,52 @@
+160m done
+80m done
+40m done
+30m done
+20m done
+Vb that keeps U3 Pd <= 0.40 W on every band: {5: 1.52, 9: 1.01, 12: 0.85}
+160m pd_limited VR=   5 Vb=1.52        Pout=  128.4mW Isup= 103.6mA Pin=0.52W eff=  25% U3 Pd=0.40W Vd=2.7..8.5V Idpk=232mA | H2=-22.6 H3=-9.2 H5=-13.9 | idle 0.3mA 1mW
+160m vb2.0 VR=   5 Vb=2.00        Pout=  492.4mW Isup= 203.9mA Pin=1.02W eff=  48% U3 Pd=0.55W Vd=1.4..11.9V Idpk=476mA | H2=-20.2 H3=-9.3 H5=-14.0 | idle 10.8mA 54mW
+80m pd_limited VR=   5 Vb=1.52        Pout=  134.7mW Isup=  95.9mA Pin=0.48W eff=  28% U3 Pd=0.37W Vd=2.9..8.1V Idpk=241mA | H2=-19.7 H3=-9.9 H5=-15.8 | idle 0.3mA 1mW
+80m vb2.0 VR=   5 Vb=2.00        Pout=  500.2mW Isup= 186.8mA Pin=0.93W eff=  54% U3 Pd=0.48W Vd=1.3..11.2V Idpk=470mA | H2=-20.4 H3=-9.8 H5=-15.1 | idle 10.8mA 54mW
+40m pd_limited VR=   5 Vb=1.52        Pout=  125.4mW Isup=  82.8mA Pin=0.41W eff=  30% U3 Pd=0.35W Vd=2.3..7.7V Idpk=255mA | H2=-14.9 H3=-12.4 H5=-21.2 | idle 0.3mA 1mW
+40m vb2.0 VR=   5 Vb=2.00        Pout=  444.2mW Isup= 160.1mA Pin=0.80W eff=  55% U3 Pd=0.45W Vd=0.7..10.6V Idpk=491mA | H2=-15.1 H3=-13.0 H5=-19.7 | idle 10.8mA 54mW
+30m pd_limited VR=   5 Vb=1.52        Pout=  119.1mW Isup=  77.4mA Pin=0.39W eff=  31% U3 Pd=0.32W Vd=2.8..8.3V Idpk=243mA | H2=-12.5 H3=-10.1 H5=-48.5 | idle 0.3mA 1mW
+30m vb2.0 VR=   5 Vb=2.00        Pout=  439.2mW Isup= 156.4mA Pin=0.78W eff=  56% U3 Pd=0.42W Vd=1.4..10.7V Idpk=494mA | H2=-12.3 H3=-11.8 H5=-47.2 | idle 10.8mA 54mW
+20m pd_limited VR=   5 Vb=1.52        Pout=   97.9mW Isup=  85.7mA Pin=0.43W eff=  23% U3 Pd=0.31W Vd=2.1..7.4V Idpk=257mA | H2=-8.3 H3=-28.8 H5=-65.6 | idle 0.3mA 1mW
+20m vb2.0 VR=   5 Vb=2.00        Pout=  309.0mW Isup= 153.3mA Pin=0.77W eff=  40% U3 Pd=0.47W Vd=0.7..9.9V Idpk=476mA | H2=-8.7 H3=-25.4 H5=-60.0 | idle 10.8mA 54mW
+160m pd_limited VR=   9 Vb=1.01        Pout=   25.2mW Isup=  45.5mA Pin=0.41W eff=   6% U3 Pd=0.40W Vd=7.9..10.5V Idpk=104mA | H2=-21.5 H3=-9.2 H5=-14.1 | idle 0.0mA 0mW
+160m vb2.0 VR=   9 Vb=2.00        Pout=  768.3mW Isup= 255.6mA Pin=2.30W eff=  33% U3 Pd=1.58W Vd=4.2..17.4V Idpk=575mA | H2=-22.5 H3=-9.2 H5=-13.9 | idle 17.2mA 155mW
+80m pd_limited VR=   9 Vb=1.01        Pout=   26.3mW Isup=  41.9mA Pin=0.38W eff=   7% U3 Pd=0.37W Vd=8.0..10.3V Idpk=104mA | H2=-18.0 H3=-10.2 H5=-16.5 | idle 0.0mA 0mW
+80m vb2.0 VR=   9 Vb=2.00        Pout=  799.6mW Isup= 236.8mA Pin=2.13W eff=  38% U3 Pd=1.44W Vd=4.2..16.7V Idpk=595mA | H2=-20.6 H3=-9.9 H5=-15.5 | idle 17.2mA 155mW
+40m pd_limited VR=   9 Vb=1.01        Pout=   25.1mW Isup=  36.1mA Pin=0.32W eff=   8% U3 Pd=0.35W Vd=7.8..10.1V Idpk=111mA | H2=-13.5 H3=-12.8 H5=-22.8 | idle 0.0mA 0mW
+40m vb2.0 VR=   9 Vb=2.00        Pout=  748.1mW Isup= 207.8mA Pin=1.87W eff=  40% U3 Pd=1.35W Vd=3.2..16.0V Idpk=638mA | H2=-15.7 H3=-12.4 H5=-20.5 | idle 17.2mA 155mW
+30m pd_limited VR=   9 Vb=1.01        Pout=   22.8mW Isup=  31.9mA Pin=0.29W eff=   8% U3 Pd=0.32W Vd=8.0..10.4V Idpk=101mA | H2=-11.6 H3=-10.6 H5=-52.0 | idle 0.0mA 0mW
+30m vb2.0 VR=   9 Vb=2.00        Pout=  715.7mW Isup= 198.0mA Pin=1.78W eff=  40% U3 Pd=1.25W Vd=4.3..16.7V Idpk=623mA | H2=-12.6 H3=-10.9 H5=-47.8 | idle 17.2mA 155mW
+20m pd_limited VR=   9 Vb=1.01        Pout=   19.7mW Isup=  36.4mA Pin=0.33W eff=   6% U3 Pd=0.29W Vd=7.6..10.1V Idpk=112mA | H2=-6.9 H3=-31.8 H5=-63.7 | idle 0.0mA 0mW
+20m vb2.0 VR=   9 Vb=2.00        Pout=  559.3mW Isup= 208.0mA Pin=1.87W eff=  30% U3 Pd=1.29W Vd=3.0..15.4V Idpk=630mA | H2=-8.7 H3=-26.8 H5=-61.2 | idle 17.2mA 155mW
+160m pd_limited VR=  12 Vb=0.85        Pout=   13.4mW Isup=  33.1mA Pin=0.40W eff=   3% U3 Pd=0.39W Vd=11.2..13.1V Idpk=77mA | H2=-21.0 H3=-9.2 H5=-14.2 | idle 0.0mA 0mW
+160m vb2.0 VR=  12 Vb=2.00        Pout=  934.1mW Isup= 282.2mA Pin=3.39W eff=  28% U3 Pd=2.52W Vd=6.7..21.2V Idpk=634mA | H2=-22.7 H3=-9.2 H5=-13.9 | idle 22.1mA 265mW
+80m pd_limited VR=  12 Vb=0.85        Pout=   14.0mW Isup=  30.3mA Pin=0.36W eff=   4% U3 Pd=0.37W Vd=11.3..13.0V Idpk=75mA | H2=-17.5 H3=-10.2 H5=-16.8 | idle 0.0mA 0mW
+80m vb2.0 VR=  12 Vb=2.00        Pout=  971.6mW Isup= 261.5mA Pin=3.14W eff=  31% U3 Pd=2.33W Vd=6.8..20.4V Idpk=657mA | H2=-20.7 H3=-9.9 H5=-15.5 | idle 22.1mA 265mW
+40m pd_limited VR=  12 Vb=0.85        Pout=   13.1mW Isup=  25.8mA Pin=0.31W eff=   4% U3 Pd=0.34W Vd=11.1..12.8V Idpk=79mA | H2=-13.0 H3=-13.1 H5=-23.8 | idle 0.0mA 0mW
+40m vb2.0 VR=  12 Vb=2.00        Pout=  916.2mW Isup= 230.7mA Pin=2.77W eff=  33% U3 Pd=2.18W Vd=5.7..19.7V Idpk=707mA | H2=-15.9 H3=-12.3 H5=-20.5 | idle 22.1mA 265mW
+30m pd_limited VR=  12 Vb=0.85        Pout=   12.0mW Isup=  22.7mA Pin=0.27W eff=   4% U3 Pd=0.32W Vd=11.3..13.0V Idpk=72mA | H2=-11.2 H3=-11.1 H5=-53.6 | idle 0.0mA 0mW
+30m vb2.0 VR=  12 Vb=2.00        Pout=  876.1mW Isup= 219.9mA Pin=2.64W eff=  33% U3 Pd=2.03W Vd=6.7..20.5V Idpk=691mA | H2=-12.6 H3=-10.9 H5=-47.7 | idle 22.1mA 265mW
+20m pd_limited VR=  12 Vb=0.85        Pout=   10.4mW Isup=  25.9mA Pin=0.31W eff=   3% U3 Pd=0.28W Vd=11.0..12.8V Idpk=81mA | H2=-6.4 H3=-33.1 H5=-61.9 | idle 0.0mA 0mW
+20m vb2.0 VR=  12 Vb=2.00        Pout=  684.6mW Isup= 231.3mA Pin=2.78W eff=  25% U3 Pd=2.06W Vd=5.4..19.0V Idpk=696mA | H2=-8.8 H3=-26.8 H5=-60.5 | idle 22.1mA 265mW
+rail VR=   5 bias=rail      Pout=  124.8mW Isup=  97.6mA Pin=0.49W eff=  26% U3 Pd=0.34W Vd=1.8..7.8V Idpk=291mA | H2=-8.4 H3=-28.4 H5=-65.0 | idle 1.0mA 3mW Vg_avg=1.60
+3v3 VR=   5 bias=3v3       Pout=  126.9mW Isup=  97.9mA Pin=0.49W eff=  26% U3 Pd=0.34W Vd=1.7..7.8V Idpk=294mA | H2=-8.4 H3=-28.4 H5=-65.1 | idle 0.5mA 3mW Vg_avg=1.60
+rail VR=   9 bias=rail      Pout= 1499.1mW Isup= 406.0mA Pin=3.65W eff=  41% U3 Pd=2.20W Vd=1.9..18.0V Idpk=941mA | H2=-16.7 H3=-27.1 H5=-57.2 | idle 284.3mA 2538mW Vg_avg=2.87
+3v3 VR=   9 bias=3v3       Pout=  193.2mW Isup= 121.2mA Pin=1.09W eff=  18% U3 Pd=0.85W Vd=5.0..12.5V Idpk=362mA | H2=-8.5 H3=-28.3 H5=-63.8 | idle 0.9mA 8mW Vg_avg=1.60
+rail VR=  12 bias=rail      Pout= 2700.4mW Isup= 873.6mA Pin=10.48W eff=  26% U3 Pd=7.25W Vd=4.1..21.4V Idpk=1507mA | H2=-23.3 H3=-32.3 H5=-59.7 | idle 1212.2mA 14312mW Vg_avg=3.81
+3v3 VR=  12 bias=3v3       Pout=  248.1mW Isup= 137.4mA Pin=1.65W eff=  15% U3 Pd=1.33W Vd=7.5..16.0V Idpk=411mA | H2=-8.5 H3=-28.2 H5=-64.0 | idle 1.2mA 14mW Vg_avg=1.60
+{'band': '160m', 'k': 1.3, 'fc_mhz': 2.38758, 'C4_pF': 823.9570284460119, 'L2_uH': 5.392868703682218, 'C5_pF': 2666.3809060537506, 'il_db': -0.29674059004087905, 'H2_att': -18.782209407210036, 'H3_att': -36.31416856005516, 'pout_mw': 89.0214637511, 'h2': -32.35965914850263, 'h3': -45.71172815425758, 'h5': -74.22160788676547}
+{'band': '160m', 'k': 1.5, 'fc_mhz': 2.7549, 'C4_pF': 714.0960913198769, 'L2_uH': 4.6738195431912555, 'C5_pF': 2310.8634519132506, 'il_db': -0.07616051323024087, 'H2_att': -12.742915026512039, 'H3_att': -30.102847149156386, 'pout_mw': 107.167203829, 'h2': -22.033176685449813, 'h3': -38.2941884353987, 'h5': -68.40204260793793}
+{'band': '80m', 'k': 1.3, 'fc_mhz': 4.63918, 'C4_pF': 424.0541048153184, 'L2_uH': 2.775470117464205, 'C5_pF': 1372.267884340727, 'il_db': -0.3076078318128623, 'H2_att': -18.75350153186578, 'H3_att': -36.27420685539127, 'pout_mw': 105.616112183, 'h2': -33.54734576615553, 'h3': -47.464982926332134, 'h5': -76.67732059389782}
+{'band': '80m', 'k': 1.5, 'fc_mhz': 5.3529, 'C4_pF': 367.51355750660923, 'L2_uH': 2.4054074351356443, 'C5_pF': 1189.2988330952967, 'il_db': -0.07998102125913607, 'H2_att': -12.726924618806537, 'H3_att': -30.06277686483255, 'pout_mw': 119.97353467, 'h2': -23.823631498157518, 'h3': -40.41631932651163, 'h5': -71.62072338592755}
+{'band': '40m', 'k': 1.3, 'fc_mhz': 9.15018, 'C4_pF': 214.99722650014849, 'L2_uH': 1.4071751003300033, 'C5_pF': 695.7456272637055, 'il_db': -0.3168205467901617, 'H2_att': -18.71690051833858, 'H3_att': -36.211815695544225, 'pout_mw': 110.82279499100001, 'h2': -31.353444154767914, 'h3': -50.29693300192696, 'h5': -75.62928989566944}
+{'band': '40m', 'k': 1.5, 'fc_mhz': 10.5579, 'C4_pF': 186.33092963346203, 'L2_uH': 1.2195517536193363, 'C5_pF': 602.9795436285449, 'il_db': -0.08336332491091651, 'H2_att': -12.706381326572613, 'H3_att': -29.99982705769823, 'pout_mw': 119.333093007, 'h2': -22.077194971159606, 'h3': -42.31882705812123, 'h5': -76.44350056270636}
+{'band': '30m', 'k': 1.3, 'fc_mhz': 13.18031, 'C4_pF': 149.25774294968244, 'L2_uH': 0.9769045993256297, 'C5_pF': 483.00819356113874, 'il_db': -0.3225054397718375, 'H2_att': -18.688389600824287, 'H3_att': -36.15959563075599, 'pout_mw': 107.560571626, 'h2': -29.38320442766959, 'h3': -52.490385707628555, 'h5': -66.10789602132863}
+{'band': '30m', 'k': 1.5, 'fc_mhz': 15.20805, 'C4_pF': 129.35671055639145, 'L2_uH': 0.846650652748879, 'C5_pF': 418.6071010863203, 'il_db': -0.08550971475822247, 'H2_att': -12.690543283333778, 'H3_att': -29.947150565044982, 'pout_mw': 112.586124363, 'h2': -20.438216538877146, 'h3': -43.76984040109346, 'h5': -63.80207506795122}
+{'band': '20m', 'k': 1.3, 'fc_mhz': 18.32428, 'C4_pF': 107.35828758222036, 'L2_uH': 0.7026691067554955, 'C5_pF': 347.4187102399556, 'il_db': -0.3288187952359476, 'H2_att': -18.653221570800106, 'H3_att': -36.09460348010203, 'pout_mw': 100.099505311, 'h2': -27.86377706162073, 'h3': -52.79570773409296, 'h5': -73.56389032284922}
+{'band': '20m', 'k': 1.5, 'fc_mhz': 21.1434, 'C4_pF': 93.04384923792432, 'L2_uH': 0.6089798925214294, 'C5_pF': 301.09621554129484, 'il_db': -0.08795233010986055, 'H2_att': -12.670937353043504, 'H3_att': -29.881240504958683, 'pout_mw': 101.838398516, 'h2': -18.976949551052375, 'h3': -44.64056557236763, 'h5': -73.58046645314353}

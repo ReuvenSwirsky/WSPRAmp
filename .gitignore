@@ -10,3 +10,7 @@
 __pycache__/
 *.py[cod]
 *.zip
+
+# rev 1.2 simulation scratch
+sim/cases/*.raw
+sim/cases/*.op.raw

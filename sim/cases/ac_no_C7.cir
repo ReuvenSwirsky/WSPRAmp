@@ -1,0 +1,12 @@
+* filter response (50 ohm source/load) ac_no_C7
+Vin in 0 AC 1
+Rs in n7 50
+Rshort n7 n7a 1m
+C4 n7a 0 7.026e-11
+L2 n7a n8 4.6e-07 Rser=0.03
+C5 n8 0 2.2736e-10
+L3 n8 out 4.6e-07 Rser=0.03
+C6 out 0 7.026e-11
+Rload out 0 50
+.ac dec 400 0.3Meg 300Meg
+.end

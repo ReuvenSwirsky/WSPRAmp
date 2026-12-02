@@ -1,0 +1,578 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T11:07:18",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/f0cb9e4c-1cad-4668-82e9-b419c247f91d",
+            "violations": [
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 1 [GP0, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 0.9398
+                            },
+                            "uuid": "7df2f2ba-4e8b-49f1-a50a-d68063558de0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 4 [GP3, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.016
+                            },
+                            "uuid": "2cfd34cd-35a2-4f58-844a-56dfaf505c77"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 5 [GP4, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.0414
+                            },
+                            "uuid": "c58c60af-7fd6-4c9d-b543-0448a69f7fa6"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 6 [GP5, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.0668
+                            },
+                            "uuid": "a398ad7b-3606-45a1-b3b8-e8e7b1d198a8"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 8 [GP7, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.1176
+                            },
+                            "uuid": "883a4497-dc08-4083-af81-bfef934857d0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 9 [GP8, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.143
+                            },
+                            "uuid": "1de25f28-e083-4438-bb57-f858cc3d89db"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 10 [GP9, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.1905,
+                                "y": 1.1684
+                            },
+                            "uuid": "2dfa4523-6f1b-4735-bc3e-0319402efe2e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J2 Pin 4 [Pin_4, Passive, Line]",
+                            "pos": {
+                                "x": 0.2667,
+                                "y": 0.5969
+                            },
+                            "uuid": "e5879599-0e99-46f0-bfc7-71082a1a5e4a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 20 [GP29, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 0.9398
+                            },
+                            "uuid": "27583f3d-0e60-4816-b45e-afd03b2bdf53"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 19 [GP28, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 0.9652
+                            },
+                            "uuid": "319422d5-3d70-439c-9407-176247991235"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 18 [GP27, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 0.9906
+                            },
+                            "uuid": "c52df5b7-983f-441a-895d-c36de809d034"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 17 [GP26, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.016
+                            },
+                            "uuid": "1f10ff24-c32a-48bb-804e-266263bd0a63"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 15 [GP14, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.0668
+                            },
+                            "uuid": "d04a6f60-e778-4573-b61c-0223a8c31416"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 14 [GP13, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.0922
+                            },
+                            "uuid": "56bda9b7-b513-41b2-89b3-de3e11765fb7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 13 [GP12, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.1176
+                            },
+                            "uuid": "4f791755-b977-418a-9dcf-d2113150be5f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 12 [GP11, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.143
+                            },
+                            "uuid": "efdf5907-0571-4127-a7a3-d168f857b6d2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RZ1 Pin 11 [GP10, Bidirectional, Line]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.1684
+                            },
+                            "uuid": "45711c66-96f2-42b3-b9ec-1fec74f6e38e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Hierarchical label 'PiGPIO4in' in root sheet cannot be connected to non-existent parent sheet",
+                    "items": [
+                        {
+                            "description": "Hierarchical Label 'PiGPIO4in'",
+                            "pos": {
+                                "x": 0.8382,
+                                "y": 1.1049
+                            },
+                            "uuid": "5c2d1546-3c2a-438f-a01f-d91d1d4d39f7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Hierarchical label 'out' in root sheet cannot be connected to non-existent parent sheet",
+                    "items": [
+                        {
+                            "description": "Hierarchical Label 'out'",
+                            "pos": {
+                                "x": 2.1717,
+                                "y": 1.0541
+                            },
+                            "uuid": "0c119097-f86b-4a99-8d5c-7b7b14e46f37"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 0.0127 mm",
+                            "pos": {
+                                "x": 0.9398,
+                                "y": 1.27
+                            },
+                            "uuid": "59c0169a-e521-48eb-bff7-06d8899652e0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C1 [cap]",
+                            "pos": {
+                                "x": 0.9906,
+                                "y": 1.1049
+                            },
+                            "uuid": "5afb7dd3-7c64-4c12-87e9-8737ad819046"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol R1 [res]",
+                            "pos": {
+                                "x": 1.016,
+                                "y": 1.2446
+                            },
+                            "uuid": "26d51c17-aae7-40d7-85a7-99aab954b668"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C2 [cap]",
+                            "pos": {
+                                "x": 1.1303,
+                                "y": 0.8382
+                            },
+                            "uuid": "2139429f-35cd-4977-bbde-554f075c760f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol L1 [ind]",
+                            "pos": {
+                                "x": 1.2446,
+                                "y": 0.762
+                            },
+                            "uuid": "cfc90a77-c5cf-43d0-82d3-ff9d6f34fe39"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [Contrib/Toshiba/lvmos/T2N7002AK_G0...]",
+                            "pos": {
+                                "x": 1.3462,
+                                "y": 1.2954
+                            },
+                            "uuid": "76a7ee51-6310-4b3e-9ae0-e9d269fbc33c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C3 [cap]",
+                            "pos": {
+                                "x": 1.4097,
+                                "y": 1.0033
+                            },
+                            "uuid": "c39e819d-e6d1-46be-8495-5c8875c51475"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol R3 [res]",
+                            "pos": {
+                                "x": 1.4097,
+                                "y": 1.0414
+                            },
+                            "uuid": "34edb5b2-7f14-4a82-9647-f19000c3714d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol LP1 [ind]",
+                            "pos": {
+                                "x": 1.4986,
+                                "y": 1.0287
+                            },
+                            "uuid": "f6733d36-820f-4589-b52d-cbd724551a0a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol LS1 [ind]",
+                            "pos": {
+                                "x": 1.6002,
+                                "y": 1.0287
+                            },
+                            "uuid": "ed08ec18-257d-40db-8c16-6b393f9e0a4e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C7 [cap]",
+                            "pos": {
+                                "x": 1.8161,
+                                "y": 1.1176
+                            },
+                            "uuid": "e3885852-4f83-4c93-8468-2d8ef2965bac"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C4 [cap]",
+                            "pos": {
+                                "x": 1.905,
+                                "y": 1.1049
+                            },
+                            "uuid": "93eee333-8342-471e-8108-b91ded880029"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C5 [cap]",
+                            "pos": {
+                                "x": 1.9812,
+                                "y": 1.1049
+                            },
+                            "uuid": "c99ee936-d278-49f6-b618-203c205f5af1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol L2 [ind]",
+                            "pos": {
+                                "x": 1.9939,
+                                "y": 1.0922
+                            },
+                            "uuid": "ed1a153d-44e1-4164-b836-b5047aaa3f60"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol C6 [cap]",
+                            "pos": {
+                                "x": 2.0574,
+                                "y": 1.1049
+                            },
+                            "uuid": "852e2ed5-3c5f-40ec-acd8-55a3b5ab3ce5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'ltspice'",
+                    "items": [
+                        {
+                            "description": "Symbol L3 [ind]",
+                            "pos": {
+                                "x": 2.0701,
+                                "y": 1.0922
+                            },
+                            "uuid": "b396414c-5641-48f4-8112-e0b598501e71"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 0.0127 mm",
+                            "pos": {
+                                "x": 2.2098,
+                                "y": 1.1811
+                            },
+                            "uuid": "4e2da656-f4e0-4107-b8b1-99c0f6a22749"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                }
+            ]
+        }
+    ],
+    "source": "WSPRAmp-layout.kicad_sch"
+}
