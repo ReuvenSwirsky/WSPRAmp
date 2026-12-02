@@ -1512,7 +1512,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Potentiometer_US"
+		(property "Value" "10k"
 			(at 0 8.555 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3185,7 +3185,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "2.2k"
 			(at 1.27 2.37 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9946,7 +9946,7 @@
 		(layer "Edge.Cuts")
 		(uuid "353224d7-8c14-4222-ac0b-55e88453cb14")
 	)
-	(gr_text "U3 (TO-92) or U6 (TO-220): fit ONE"
+	(gr_text "U3 (TO-92) or U6 (TO-220): fit ONE\nC1 220p/U3  1n/U6"
 		(at 56.5 36 0)
 		(layer "F.SilkS")
 		(uuid "532872c7-8af7-477a-a73a-ce2f90c4706b")

@@ -5431,7 +5431,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "R_Potentiometer_US"
+		(property "Value" "10k"
 			(at 83.82 125.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10999,7 +10999,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "2.2k"
 			(at 77 112 0)
 			(show_name no)
 			(do_not_autoplace no)
