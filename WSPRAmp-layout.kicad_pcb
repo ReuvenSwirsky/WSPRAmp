@@ -476,7 +476,7 @@
 				)
 			)
 		)
-		(property "Value" "227.36pF"
+		(property "Value" "200pF"
 			(at 2.5 3.75 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -535,7 +535,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=227.36pF"
+		(property "Sim.Params" "C=200pF"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -838,7 +838,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 2.5 3.75 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -897,7 +897,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=100nF"
+		(property "Sim.Params" "C=10nF"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2091,7 +2091,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "4.7nF"
 			(at 2.5 3.75 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2150,7 +2150,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=100nF"
+		(property "Sim.Params" "C=4.7nF"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2293,7 +2293,7 @@
 				)
 			)
 		)
-		(property "Value" ".46µH"
+		(property "Value" "0.36uH"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3785,7 +3785,7 @@
 		(layer "F.Cu")
 		(uuid "79b93d8d-9260-4063-a23b-df8e12285b2c")
 		(at 123 81.5 180)
-		(descr "PTC Resettable Fuse, Ihold = 0.5A, Itrip=0.92A, http://www.bourns.com/docs/product-datasheets/mfrht.pdf")
+		(descr "PTC Resettable Fuse (fits MF-R090: Ihold = 0.9A, Itrip=1.8A; footprint pitch 5.1 mm), http://www.bourns.com/docs/product-datasheets/mfrht.pdf")
 		(tags "ptc resettable fuse polyfuse THT")
 		(property "Reference" "F1"
 			(at 2.55 -1.9 180)
@@ -3798,7 +3798,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-R050 0.5A hold"
+		(property "Value" "MF-R090 0.9A hold"
 			(at 2.55 3.1 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3844,7 +3844,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns MF-R050 (0.5 A hold / 1.0 A trip, 60 V, radial, 5.1 mm lead pitch)"
+		(property "MPN" "Bourns MF-R090 (0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch)"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4608,7 +4608,7 @@
 				)
 			)
 		)
-		(property "Value" "70.26pF"
+		(property "Value" "120pF"
 			(at 2.5 3.75 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4667,7 +4667,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=70.26pF"
+		(property "Sim.Params" "C=120pF"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7746,7 +7746,7 @@
 				)
 			)
 		)
-		(property "Value" "70.26pF"
+		(property "Value" "120pF"
 			(at 2.5 3.75 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7805,7 +7805,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=70.26pF"
+		(property "Sim.Params" "C=120pF"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8173,7 +8173,7 @@
 				)
 			)
 		)
-		(property "Value" ".46µH"
+		(property "Value" "0.36uH"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10126,7 +10126,7 @@
 			)
 		)
 	)
-	(gr_text "RP2350-Zero\nPico 2 Zero 2350\nWSPR transmitter rev 1.2"
+	(gr_text "RP2350-Zero\nPico 2 Zero 2350\n10 m WSPR 28.1246 MHz"
 		(at 116 72 0)
 		(layer "F.SilkS")
 		(uuid "e4539b1a-0bf6-4b63-96e7-789bce958982")

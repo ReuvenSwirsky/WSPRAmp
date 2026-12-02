@@ -5202,7 +5202,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 114.935 88.265 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5982,7 +5982,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "70.26pF"
+		(property "Value" "120pF"
 			(at 207.645 114.935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6174,7 +6174,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "70.26pF"
+		(property "Value" "120pF"
 			(at 192.405 114.935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6513,7 +6513,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" ".46µH"
+		(property "Value" "0.36uH"
 			(at 202.565 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6841,7 +6841,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "227.36pF"
+		(property "Value" "200pF"
 			(at 200.025 114.935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7261,7 +7261,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" ".46µH"
+		(property "Value" "0.36uH"
 			(at 194.945 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7566,7 +7566,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "4.7nF"
 			(at 184.15 114.55 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7879,7 +7879,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MF-R050 0.5A hold"
+		(property "Value" "MF-R090 0.9A hold"
 			(at 171.14 31.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7923,7 +7923,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns MF-R050 (0.5 A hold / 1.0 A trip, 60 V, radial, 5.1 mm lead pitch)"
+		(property "MPN" "Bourns MF-R090 (0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch)"
 			(at 167.64 30.48 0)
 			(hide yes)
 			(show_name no)
