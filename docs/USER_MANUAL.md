@@ -320,7 +320,7 @@ So the amp is enabled **only while transmitting**.
 
 | Option | What changes | Watch out for |
 |---|---|---|
-| **U3 instead of U6** (small TO-92 FET: T2N7002AK, BS170 or 2N7000) | Fit U3, leave U6 empty. **C1 = 220 pF.** | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic only about -41 to -43 dBc, which is marginal), and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Needs Vb about 2.2-2.5 V; RV1 must be trimmed per part. |
+| **U3 instead of U6** (small TO-92 FET: T2N7002AK, BS170 or 2N7000) | Fit U3, leave U6 empty. **C1 = 220 pF.** | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic about -41 to -43 dBc, which is marginal) and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Trim RV1 per part (about 2.2-2.5 V). |
 | **External 5-9 V (mode b or c)** | Fit the 4b parts. | **Heatsink on U6** at 9 V (SPICE: 1.0-1.7 W in the FET). Mode c: USB **unplugged**. |
 | **0.33 uH inductors** (Bourns 78FR33K-RC) with 120/220/120 pF | Slightly lower loss, similar harmonics (SPICE). | Check the stock and the fit. |
 | **Other power FETs** (IRLZ44N, IRLB8721) | Same TO-220 footprint. | Different bias; re-trim and re-measure. |
@@ -328,7 +328,41 @@ So the amp is enabled **only while transmitting**.
 
 ---
 
-## 13. Ways to make this even easier for beginners (proposals - nothing here has been changed)
+## 13. Tech note: why the filter is a 5th-order Chebyshev (optional reading)
+
+**You do not need this section to build or use the kit.** The recommended parts in Section 4 already include the chosen filter (L2, L3 and C4, C5, C6). Robert has decided to **keep that filter as it is**: no seventh-order stage, and no second-harmonic notch on the board. This note only explains why, and what a later option would involve.
+
+The output filter is a **5th-order 0.1 dB Chebyshev** low-pass: five parts in a ladder (inductor, capacitor, inductor, capacitor, capacitor-and-inductor values 120 pF / 0.39 uH / 180 pF / 0.39 uH / 120 pF). "Chebyshev" just means the design allows a tiny ripple in the passband in return for a sharper roll-off above it, so the second and third harmonics are weaker. "5th-order" means five reactive parts. "0.1 dB" is how much ripple is allowed.
+
+**What the simulation says (SPICE, not measured on a built board; generic part models):**
+
+| What | Number (SPICE) |
+|---|---|
+| Loss at the 10 m WSPR frequency (28.1246 MHz) | **-0.68 dB** (nominal; about 0.74 dB in the worst case of part tolerances) |
+| Second harmonic (H2, about 56 MHz) from the **filter alone** | **-31.3 dB** (about -27 dB worst case) |
+| Third harmonic (H3) from the filter alone | **-50.9 dB** |
+| Frequency where the filter is 3 dB down | **34.0 MHz** |
+| Overall second harmonic **at the SMA connector**, with an IRL510 (U6) or a 2N7000 biased at about 2.2 V or more | about **-44 to -47 dBc** |
+
+"dBc" means decibels below the wanted signal. The usual amateur / WSPR target is **-43 dBc**, so the calculated figure **only just clears it**. That is why the filter parts must not be swapped for "close enough" values, and why the harmonics should be measured on a real board before going on the air.
+
+**Why it is kept as is.** The five-part filter already meets the target in the simulation, with only a small margin. Adding more parts would make the kit harder to build and would take board space, for a gain that has not been proven on the bench.
+
+**An optional second-harmonic notch (not on the board, not needed for the kit).** A small capacitor of about **22 pF, C0G type**, soldered **across each of L2 and L3** would form a notch (a deep dip) near **54 MHz**, close to the second harmonic. In plain words: the capacitor and the 0.39 uH inductor would "ring" together at that frequency and swallow more of the unwanted harmonic. Please note:
+
+- The extra rejection is an **unsimulated estimate of roughly 10 dB or more**. It has not been run through SPICE, and it has not been measured.
+- The notch is only as sharp as the inductor's Q, which is about **30** for the Bourns parts, so it is not a needle-sharp dip.
+- Part tolerances can shift the notch **several MHz**, and it would then miss the harmonic.
+- The passband (the wanted 28 MHz signal) would likely need **retuning** after the capacitors were added.
+- **The board has no pads for these capacitors.** They would have to be soldered by hand across the inductor leads, or the board layout would have to change.
+
+**A seventh-order stage (also not being added).** Adding one more inductor and two more capacitors, and the board space for them, would turn the filter into a 7th-order design. The extra rejection at the second harmonic is an **estimate of roughly 10-15 dB**. Robert has decided against this too.
+
+If a later revision ever adds either option, it should be simulated and then measured on a built board first.
+
+---
+
+## 14. Ways to make this even easier for beginners (proposals - nothing here has been changed)
 
 These are ideas for Robert to approve:
 
@@ -346,7 +380,7 @@ These are ideas for Robert to approve:
 
 ---
 
-## 14. Open items to confirm before this is a finished kit
+## 15. Open items to confirm before this is a finished kit
 
 These are gaps found while writing this guide; none is fixed yet.
 
