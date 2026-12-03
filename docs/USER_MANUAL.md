@@ -2,7 +2,7 @@
 
 **A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons in the 10 m WSPR window (WSPR dial frequency 28.1246 MHz).**
 
-*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `wspramp-pa-en` (amp enable) plus the frequency-hop default, see Section 9.*
+*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `grokbot` (amp enable and frequency-hop default merged), see Section 9.*
 
 *The board's silkscreen says just **"10 m WSPR"**, with no frequency: the firmware **hops** the transmit frequency inside the WSPR window by default, so no single frequency is printed. 28.1246 MHz is simply the standard WSPR dial frequency of the 10 m band.*
 
@@ -246,14 +246,17 @@ The easiest way is the firmware's **CW test mode**, which sends a short message,
 ## 9. Programming the Pico and the GP15 "PA_EN" behaviour
 
 ### The firmware
-Use the **wspramp-pa-en** branch of `pico-WSPR-tx-enhanced` (commit `a274d88`). It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. A ready build sits at
-`D:\repos\pico-WSPR-tx-enhanced\build-wspramp-pa-en\pico-wspr-tx-enhanced.uf2`
-(an untracked build folder - rebuild with the Pico SDK if it is gone).
+Use the **`grokbot`** branch of `pico-WSPR-tx-enhanced` (merge commit `bcfe5fc`, local only, not pushed). It contains both the amplifier-enable change (PA_EN on GP15, originally commit `a274d88` on branch `wspramp-pa-en`) and the frequency-hop-ON default (commit `2b81b1e`). It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. Robert will merge `grokbot` into `main` later, once everything has been tested.
 
-**Without this branch the amplifier has no bias**, because the older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
+A ready UF2 built from `grokbot` is at
+`D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`
+(an untracked build folder - rebuild with the Pico SDK if it is gone). **It was only compile-checked (no warnings); it has not been tested on hardware.** It also works on the old +5 V-bias board, because GP15 is not connected to anything there.
 
-**Frequency hopping (FREQHOP).** The firmware default is now **hop ON** (commit `2b81b1e` on the `grokbot` branch of the same repository). Please note:
-- That commit and the `wspramp-pa-en` commit are on **two different branches** and have not been combined yet. With a build from `wspramp-pa-en` alone, hopping is still OFF until you type `FREQHOP ON` (below). Ask for the two to be combined before making a kit's ready-flashed firmware.
+**Without the PA_EN change the amplifier has no bias** on this board, because older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
+
+**Frequency hopping (FREQHOP).** The firmware default is now **hop ON** (commit `2b81b1e`, included in `grokbot`). Please note:
+
+- Hop-on and PA_EN are both in `grokbot`, so no extra step is needed on a board with no saved settings. A build from the older `wspramp-pa-en` branch alone still has hopping OFF until you type `FREQHOP ON` (below).
 - A board that has **already saved settings keeps its stored FREQHOP value** (including OFF) until you type `FREQHOP ON` in the settings terminal. Only a board with no saved settings (or after `RESET`) gets the new default.
 - With hopping on, the **first transmission after power-up goes out at the centre frequency plus your `OFFSET` setting**; hopping starts with the next transmission.
 
@@ -302,7 +305,7 @@ So the amp is enabled **only while transmitting**.
 | Nothing happens when USB is plugged in | Charge-only USB cable, a short, or a wrong jumper | Try a data cable; check JP1 is on 2-3, JP2 open; recheck the resistance test (Step 9). |
 | Computer does not see the **RP2350** drive | BOOT button not held while plugging in | Unplug, hold **BOOT**, plug in, release. Try another port. |
 | Current at power-up is very high | Solder bridge or a part in backwards | Unplug at once. Check C12-C15, U6's pins, and for a bridge near J1. |
-| **No output power** | Wrong firmware (PA_EN never goes high), bias at 0 V, or RV1 turned to the wrong end | Flash the **wspramp-pa-en** build; set Vb about 1.9 V **during** a transmission (Section 8d). |
+| **No output power** | Wrong firmware (PA_EN never goes high), bias at 0 V, or RV1 turned to the wrong end | Flash the **grokbot** build; set Vb about 1.9 V **during** a transmission (Section 8d). |
 | Output very weak | Bias too low, C1 wrong (must be 1 nF for U6), L2/L3 or filter C values wrong | Re-check part values against the BOM. |
 | U6 gets too hot | Bias too high | Turn RV1 back until the idle current drops. |
 | Frequency is off | Pico crystal error (no GPS correction) | Use GPS (lock gives automatic correction), or adjust the `CALPPM` setting. |
@@ -354,6 +357,6 @@ These are gaps found while writing this guide; none is fixed yet.
 - **Everything performance-related is SPICE only** (bias, current, power, harmonics). The 2N7000 and IRL510 models are generic, not vendor models.
 - **The "hold button at boot" settings entry** uses GPIO 21, which the RP2350-Zero does not expose.
 - **Through-hole capacitors (C9-C15):** the C322 10 uF body is 4.07 mm thick against a 3.2 mm footprint outline. Check fit on the first board.
-- The two firmware commits (PA_EN on `wspramp-pa-en`, hop-on default on `grokbot`) still need to be combined into one branch.
+- The firmware branch `grokbot` (PA_EN plus hop-on default, merge `bcfe5fc`) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
 - `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 4.7 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
 - No ham callsign appears anywhere in this guide on purpose - use your own.
