@@ -10687,7 +10687,7 @@
 				)
 			)
 		)
-		(property "MPN" "6.8 kohm 1/4 W"
+		(property "MPN" "2.2 kohm 1/4 W"
 			(at 80.01 118.11 0)
 			(hide yes)
 			(show_name no)

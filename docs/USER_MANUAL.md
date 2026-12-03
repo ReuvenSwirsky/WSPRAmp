@@ -1,8 +1,10 @@
 # WSPRAmp rev 1.2 - Beginner Build Guide
 
-**A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons on 28.1246 MHz.**
+**A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons in the 10 m WSPR window (WSPR dial frequency 28.1246 MHz).**
 
-*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `wspramp-pa-en`.*
+*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `wspramp-pa-en` (amp enable) plus the frequency-hop default, see Section 9.*
+
+*The board's silkscreen says just **"10 m WSPR"**, with no frequency: the firmware **hops** the transmit frequency inside the WSPR window by default, so no single frequency is printed. 28.1246 MHz is simply the standard WSPR dial frequency of the 10 m band.*
 
 > **Read this first - what is proven and what is not.**
 > Nothing in this guide has been measured on a built board yet. Every power, current, voltage and harmonic number below comes from **SPICE circuit simulation (calculated, with generic part models)**, not from a bench. Treat them as "what you should roughly expect", and trust your meter over this page. Marked **(SPICE)** where it matters. Part-stock notes were checked on the web in late 2026 and can change.
@@ -25,7 +27,7 @@ Output goes to a 50-ohm antenna (or a **dummy load** while testing) through the 
 
 The board also has an optional **external power chain** (J3, F1, D1, D3, C8, U5 ...). You do **not** need it for the recommended build below - the board runs from the USB cable. You can fit it later.
 
-![Rev 1.2 board, front copper and silkscreen](thc_caps/pcb_after.png)
+![Rev 1.2 board, front copper and silkscreen](silk_title/pcb_after_silk_title.png)
 
 *The board, front side. Part names such as C12 or JP1 are printed next to each part.*
 
@@ -67,7 +69,7 @@ Everything else (U3, the other FETs, 9 V external power, other inductors) is in 
 
 ## 4. Bill of materials (BOM)
 
-DigiKey (DK) and Mouser (M) numbers are given where I found them. **"stock?"** means I could not confirm the number or the stock - check before ordering. "(seen)" means a web listing in late 2026 showed it in stock. A kit supplier should re-check every line.
+All capacitors on this board are **through-hole** (hand-solderable; C9-C15, which used to be chip parts, are now the radial KEMET parts C315C104K5R5TA for 100 nF and C322C106K3R5TA for 10 uF listed below). DigiKey (DK) and Mouser (M) numbers are given where I found them. **"stock?"** means I could not confirm the number or the stock - check before ordering. "(seen)" means a web listing in late 2026 showed it in stock. A kit supplier should re-check every line.
 
 ### 4a. Parts for the recommended USB-powered build
 
@@ -223,7 +225,7 @@ See Section 9. You can program with nothing else on the board; keep JP1 2-3 and 
 2. ☐ If it is **far higher** (above about 250 mA) or anything smells or gets warm, **unplug at once** and look for a solder bridge.
 
 ### 8d. Set the bias (how the amplifier is "idled")
-The amplifier's gate gets its bias voltage **only while the firmware is transmitting** (the firmware drives pin GP15 high, "PA_EN"). That is a safety feature: between transmissions the bias drops to zero and the amp draws no idle current. So you set the bias *during* a transmission.
+The amplifier's gate gets its bias voltage **only while the firmware is transmitting** (the firmware drives pin GP15 high, "PA_EN"). The bias divider (R4 and RV1) is fed from the Pico's **3.3 V output pin GP15, not from the amplifier supply**, so the amplifier is **completely off until the firmware switches GP15 on** (also while the Pico is resetting or being programmed). That is a safety feature: between transmissions the bias drops to zero and the amp draws no idle current. So you set the bias *during* a transmission.
 
 The easiest way is the firmware's **CW test mode**, which sends a short message, waits about 30 seconds, and repeats, and does not need GPS (details in Section 9). Each message lasts several seconds, which is enough time to read the meters.
 
@@ -236,7 +238,7 @@ The easiest way is the firmware's **CW test mode**, which sends a short message,
 7. ☐ The most the trimmer can ever give is about 2.6 V.
 
 ### 8e. Look at the output
-- ☐ With a power meter or SDR you should see a signal near **28.1246 MHz** (28.126 MHz is the bottom of the WSPR window).
+- ☐ With a power meter or SDR you should see a signal in the 10 m WSPR window, a little above the 28.1246 MHz dial frequency (the bottom of the window is 28.126 MHz). In normal WSPR mode with hopping the exact spot changes between transmissions; the CW test sits at the `TXFREQ` you set.
 - ☐ **What to expect (SPICE, ideal 5 V, Vb 1.9 V):** around **0.1 W (about +20 dBm)** with a realistic pin drive, up to ~0.5 W with an ideal strong drive. Harmonics: about -47 dBc at 2nd harmonic. For comparison, the usual amateur limit is -43 dBc, so it should pass, but only just - **this is a calculation, so measure the harmonics before going on the air.** Filter loss about 0.7 dB.
 
 ---
@@ -250,6 +252,11 @@ Use the **wspramp-pa-en** branch of `pico-WSPR-tx-enhanced` (commit `a274d88`). 
 
 **Without this branch the amplifier has no bias**, because the older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
 
+**Frequency hopping (FREQHOP).** The firmware default is now **hop ON** (commit `2b81b1e` on the `grokbot` branch of the same repository). Please note:
+- That commit and the `wspramp-pa-en` commit are on **two different branches** and have not been combined yet. With a build from `wspramp-pa-en` alone, hopping is still OFF until you type `FREQHOP ON` (below). Ask for the two to be combined before making a kit's ready-flashed firmware.
+- A board that has **already saved settings keeps its stored FREQHOP value** (including OFF) until you type `FREQHOP ON` in the settings terminal. Only a board with no saved settings (or after `RESET`) gets the new default.
+- With hopping on, the **first transmission after power-up goes out at the centre frequency plus your `OFFSET` setting**; hopping starts with the next transmission.
+
 ### How to load it (about two minutes)
 1. ☐ Make sure **JP2 is open** and JP1 is on 2-3 (mode a).
 2. ☐ On the RP2350-Zero, **hold the BOOT button**, plug in USB, then release. A drive called **RP2350** appears on the computer.
@@ -258,7 +265,7 @@ Use the **wspramp-pa-en** branch of `pico-WSPR-tx-enhanced` (commit `a274d88`). 
 
 ### Setting your callsign and options (serial terminal)
 - ☐ On the **first boot** the firmware has no saved settings, so it asks you for them automatically. Type each setting and press Enter:
-  `CALLSIGN YOURCALL`, `LOCATOR AB12`, `BAND 10`, then `EXIT`.
+  `CALLSIGN YOURCALL`, `LOCATOR AB12`, `BAND 10`, `FREQHOP ON` (the default on new firmware; type it anyway to be sure), then `EXIT`.
 - ☐ For the test mode of Section 8: `MODE CW`, then `TXFREQ 28126000` (in Hz - check what the terminal echoes back), then `EXIT`. CW test mode sends your callsign and locator, then waits 30 seconds, and repeats. It does not wait for GPS. To go back to normal: `MODE WSPR`.
 - ☐ If your GPS module is not fitted yet, `GPS OFF` stops it waiting. (Normal WSPR mode needs a GPS lock; see Troubleshooting.)
 - ☐ Other useful words: `RESET` (clear all settings), `REBOOT`.
@@ -347,5 +354,6 @@ These are gaps found while writing this guide; none is fixed yet.
 - **Everything performance-related is SPICE only** (bias, current, power, harmonics). The 2N7000 and IRL510 models are generic, not vendor models.
 - **The "hold button at boot" settings entry** uses GPIO 21, which the RP2350-Zero does not expose.
 - **Through-hole capacitors (C9-C15):** the C322 10 uF body is 4.07 mm thick against a 3.2 mm footprint outline. Check fit on the first board.
-- Two doc fields are out of date: the R4 MPN note still says "6.8 k" (it is now 2.2 k), and parts of `docs/REV1.2_POWER.md` still show older values (C2/C7 100 nF). The values in this guide follow the **schematic**.
+- The two firmware commits (PA_EN on `wspramp-pa-en`, hop-on default on `grokbot`) still need to be combined into one branch.
+- `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 4.7 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
 - No ham callsign appears anywhere in this guide on purpose - use your own.

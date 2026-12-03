@@ -45,7 +45,7 @@ Notes: the generic 2N7000 model has a higher threshold (2.1 V), so it needs Vb 2
 ## 10 m ONLY revision (28.1246 MHz, Technician) - supersedes all 160-20 m content below
 
 Board is now 10 m WSPR only (dial 28.1246 MHz, signal ~28.1246-28.1260 MHz). Everything below that discusses 160/80/40/30/20 m is historical.
-Silk title now reads "RP2350-Zero / Pico 2 Zero 2350 / 10 m WSPR 28.1246 MHz".
+Silk title now reads "RP2350-Zero / Pico 2 Zero 2350 / 10 m WSPR" (no frequency printed on the board: the firmware defaults to frequency-hop mode; 28.1246 MHz is only the band's WSPR dial frequency).
 
 ### Output filter (L2, C4, C5, C6, L3): 5th-order 0.1 dB Chebyshev, ~30 MHz ripple edge
 | Ref | Old | New | Notes |
@@ -112,11 +112,11 @@ JP1 pins: 1 = VIN (ext), 2 = VAMP (to L1), 3 = +5V. JP2: 1 = 5V_EXT (D2 cathode)
 No diode in the Pico's 5 V pin: D2 only blocks the regulator output; USB VBUS is not diode-dropped.
 
 ## Input protection chain
-J3 -> F1 (Bourns MF-R050 polyfuse) -> D1 (1N5819, reverse-polarity) -> VIN, with D3 (P6KE12A TVS, 10.2 V standoff, 19.9 V clamp) and C8 100 uF / C9 100 nF on VIN.
-Hold current of F1 derates to ~0.41 A at 40 C; worst simulated supply draw with the TO-92 FET is ~0.3 A; with the TO-220 option it reaches 0.55 A at 9 V (F1 must then be upsized, see the U6 section).
+J3 -> F1 (Bourns MF-R090 polyfuse, 0.9 A hold) -> D1 (1N5819, reverse-polarity) -> VIN, with D3 (P6KE12A TVS, 10.2 V standoff, 19.9 V clamp) and C8 100 uF / C9 100 nF on VIN.
+(Superseded: F1 is now MF-R090, 0.9 A hold.) The earlier 0.5 A part derated to ~0.41 A at 40 C against a worst simulated supply draw of ~0.3 A (TO-92 FET) / 0.55 A (TO-220 at 9 V), which is why it was upsized, see the U6 section.
 
 ## PA bias (idle current no longer tracks the rail)
-PA_EN (GP15, 3.3 V) -> R4 6.8 k -> RV1 (top) ; RV1 wiper -> R1 -> gate of U3. Vb_max = 3.3 x RV1/(R4 + RV1) (1.96 V for a 10 k pot), **independent of the amp rail**.
+PA_EN (GP15, 3.3 V) -> R4 2.2 k -> RV1 10 k (top) ; RV1 wiper -> R1 -> gate of U3/U6. Vb_max = 3.3 x RV1/(R4 + RV1) (about 2.7 V; 1.96 V was the old 6.8 k value), **independent of the amp rail**.
 PA_EN low / floating -> gate pulled to ground through R4 + RV1: amp off during reset and programming. Firmware must drive GP15 low as an output at boot and high only to transmit.
 v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **284 mA @ 9 V and 1.2 A @ 12 V** at the same pot setting. v1.2: 0.5 / 0.9 / 1.2 mA at the same wiper voltage.
 
@@ -124,7 +124,7 @@ v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **28
 | Ref | Value | Nets | Part / source |
 |---|---|---|---|
 | J3 | EXT PWR 5-9V, 1x02 2.54 mm | 1 VEXT, 2 GND | generic header |
-| F1 | MF-R050 | VEXT / VFUSE | Bourns MF-R050, DigiKey MF-R050-ND ($0.47, 17.6k stock when checked) |
+| F1 | MF-R090 (was MF-R050) | VEXT / VFUSE | Bourns MF-R090, DigiKey MF-R090-ND (stock not re-checked) |
 | D1 | 1N5819 | A VFUSE, K VIN | onsemi 1N5819G (DigiKey 1N5819GOS-ND, 34k) or Diodes 1N5819-T (1N5819DICT-ND, 23.6k) |
 | D3 | P6KE12A (was P6KE18A) | K VIN, A GND | Littelfuse P6KE12A, 600 W DO-15, 10.2 V standoff / 13.3-14.7 V breakdown / 19.9 V clamp - for a 5-9 V supply (9.9 V worst case). **DigiKey/Mouser stock not checked** |
 | C8 | 100 uF 25 V | VIN / GND | Panasonic EEU-FR1E101, DigiKey P14413-ND ($0.48, 19.5k) |
@@ -136,9 +136,9 @@ v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **28
 | JP1 | 1x03 + shunt | 1 VIN, 2 VAMP, 3 +5V | |
 | C12, C13 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | +5V / GND | Pico +5V filter; C322C106K3R5TA, C315C104K5R5TA |
 | C14, C15 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | VAMP / GND | amp rail bypass; C322C106K3R5TA, C315C104K5R5TA |
-| R4 | 6.8 k | 1 PA_EN, 2 BIAS_TOP | 1/4 W axial |
-| C7 | 100 nF (was 10 nF) C0G | LS1 -> filter | DC block; Kemet C330C104J5G5TA (5.08 mm pitch, C0G, 50 V) fits the existing 5.00 mm disc footprint (7.1 x 4.1 mm body, 5.08 mm leads - 0.08 mm pitch difference); **not a DigiKey stock item - verify** |
-| C2 | 100 nF (was 10 nF) | amp rail RF bypass | SPICE: 10 nF leaves 9.7 Vpp (5 V) / 13.6 Vpp (12 V) of 160 m ripple on the rail; 100 nF gives 0.2-0.3 Vpp |
+| R4 | 2.2 k (was 6.8 k) | 1 PA_EN, 2 BIAS_TOP | 1/4 W axial |
+| C7 | 4.7 nF C0G (final; an earlier row said 100 nF) | LS1 -> filter | DC block, 1.2 ohm at 28 MHz; Kemet C322C472J5G5TA |
+| C2 | 10 nF (final; an earlier row said 100 nF for 160 m) | amp rail RF bypass | 10 m only: 10 nF gives 0.24 V p-p rail ripple in SPICE; Kemet C315C103K5R5TA |
 | RZ1 | value RP2350-Zero | | silk: "RP2350-Zero / Pico 2 Zero 2350" |
 | U6 | IRL510 (option) | 1 G -> FET_G, 2 D -> FET_D, 3 S -> GND | Vishay IRL510PBF, TO-220AB, DigiKey IRL510PBF-ND ($2.65, 3,679 in stock); alternates IRLZ44N (symbol used), IRLB8721 |
 | L1 | unchanged (Fastron MECC 1 uH, 1.8 A DC rated, DCR 0.13 ohm) | VAMP -> autotransformer | |
@@ -216,12 +216,12 @@ Generic NEO-6M breakouts usually have an onboard 3.3 V LDO and accept 3.3-5 V on
 Searched read-only: D:\repos\pico-WSPR-tx-enhanced (branch `grokbot`, clean, HEAD 8cf293b) and D:\repos\pico-wspr-n2gf-10m (no .git), plus D:\repos\pico_tx, learnpico (MicroPython blink demos). **No firmware touches GP15.** The only mentions are pinout docs (`docs/n2gf/BRINGUP_RP2350_ZERO.md:21`).
 Pins used (pico-WSPR-tx-enhanced): RF out = GP6 via PIO DCO (`defines.h:109 RFOUT_PIN 6`, `pico-hf-oscillator/piodco/piodco.c:118-125` gpio_init + pio_gpio_init), GPS UART0 TX GP0 / RX GP1 (`pico-hf-oscillator/gpstime/GPStime.c:79-80`), PPS GP2 (`defines.h:108`, `GPStime.c:92-93`), button GP21 (`main.c:191-192`), LED GP25 (`init.c:109-110`). There is no PA/PTT enable pin at all.
 Keying: the oscillator is started/stopped by `TxChannelStart()` (`TxChannel/TxChannel.c:150-153`, `PioDCOStart`) and `TxChannelStop()` (`TxChannel.c:167-169`, `PioDCOStop`), called from `WSPRbeacon/WSPRbeacon.c:149`; the CW beacon does the same in `cw_beacon.c:104,109`.
-Needed change (not made): (1) in `init.c` next to the LED init (line 109): `gpio_init(15); gpio_set_dir(15, GPIO_OUT); gpio_put(15, 0);` - drive it low as an output at boot, do not leave it floating or rely on pulls (RP2350 erratum E9: an input with a weak pull-down can sit near 2 V; the external 16.8 k bias divider is far weaker than the 8.2 k limit). (2) in `TxChannelStart()` set GP15 high (and wait ~1-2 ms for the gate bias to settle) *before* `PioDCOStart`; in `TxChannelStop()` call `PioDCOStop` then set GP15 low; same in `cw_beacon.c` around lines 104/109 and on any assert/fault path. With GP15 low the bias gate is at 0 V and the amp is off during reset (pin is Hi-Z, the divider pulls to ground) and programming.
+Status: DONE in firmware branch `wspramp-pa-en` (commit a274d88). Original request: (1) in `init.c` next to the LED init (line 109): `gpio_init(15); gpio_set_dir(15, GPIO_OUT); gpio_put(15, 0);` - drive it low as an output at boot, do not leave it floating or rely on pulls (RP2350 erratum E9: an input with a weak pull-down can sit near 2 V; the external 16.8 k bias divider is far weaker than the 8.2 k limit). (2) in `TxChannelStart()` set GP15 high (and wait ~1-2 ms for the gate bias to settle) *before* `PioDCOStart`; in `TxChannelStop()` call `PioDCOStop` then set GP15 low; same in `cw_beacon.c` around lines 104/109 and on any assert/fault path. With GP15 low the bias gate is at 0 V and the amp is off during reset (pin is Hi-Z, the divider pulls to ground) and programming.
 
 ## Additional unverified items (rev 1.2b: U6 / 5-9 V)
 - The IRL510-class SPICE model is a generic fit, not the Vishay model; GPIO drive is modelled as 30 ohm (ideal) - real pads are weaker, see the 100 ohm case.
 - The TO-220 footprint's heatsink/mechanical room (vertical, tab up, nothing within ~25 mm above U6) was checked only in the 3D render and DRC courtyards.
-- P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C0G 100 nF for C7/C2 still unverified at DigiKey.
+- P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C7 (4.7 nF C0G) bulk-packaging DigiKey number not confirmed.
 - Firmware was only read (D:\repos\pico-WSPR-tx-enhanced and pico-wspr-n2gf-10m), not changed or built; GP15 handling is a recommendation.
 - The GPS module is a generic NEO-6M-type breakout: its VCC range and onboard regulator were not verified.
 

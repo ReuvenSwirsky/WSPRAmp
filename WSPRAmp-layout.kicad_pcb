@@ -10428,7 +10428,7 @@
 			)
 		)
 	)
-	(gr_text "RP2350-Zero\nPico 2 Zero 2350\n10 m WSPR 28.1246 MHz"
+	(gr_text "RP2350-Zero\nPico 2 Zero 2350\n10 m WSPR"
 		(at 116 72 0)
 		(layer "F.SilkS")
 		(uuid "e4539b1a-0bf6-4b63-96e7-789bce958982")
