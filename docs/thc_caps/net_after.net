@@ -1,0 +1,3975 @@
+(export
+	(version "E")
+	(design
+		(source "D:\\repos\\WSPRAmp-rev12\\WSPRAmp-layout.kicad_sch")
+		(date "2026-12-03T11:40:31")
+		(tool "Eeschema 10.0.5")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "WSPRAmp-layout.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "220pf")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=220pf")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=220pf")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5afb7dd3-7c64-4c12-87e9-8737ad819046")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "10nF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=10nF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=10nF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2139429f-35cd-4977-bbde-554f075c760f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "32pF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=32pF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=32pF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c39e819d-e6d1-46be-8495-5c8875c51475")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "120pF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=120pF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=120pF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "93eee333-8342-471e-8108-b91ded880029")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "180pF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=180pF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=180pF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c99ee936-d278-49f6-b618-203c205f5af1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "120pF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=120pF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=120pF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "852e2ed5-3c5f-40ec-acd8-55a3b5ab3ce5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "4.7nF")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+			(description "C0G/NP0")
+			(fields
+				(field
+					(name "Sim.Device") "C")
+				(field
+					(name "Sim.Params") "C=4.7nF")
+				(field
+					(name "KiLib_Generator") "capacitor/THT/other")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "C0G/NP0")
+			)
+			(libsource
+				(lib "ltspice")
+				(part "cap")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "C")
+			)
+			(property
+				(name "Sim.Params")
+				(value "C=4.7nF")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "capacitor/THT/other")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e3885852-4f83-4c93-8468-2d8ef2965bac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100uF 25V")
+			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+			(description "Input bulk capacitor")
+			(fields
+				(field
+					(name "MPN") "Panasonic EEU-FR1E101 or equivalent, 100 uF 25 V low-ESR radial, 6.3 mm")
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Input bulk capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "Panasonic EEU-FR1E101 or equivalent, 100 uF 25 V low-ESR radial, 6.3 mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "135b95b6-4285-43d5-93d3-3a48696e5233")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+			(description "Input decoupling")
+			(fields
+				(field
+					(name "MPN") "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Input decoupling")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0ec78c6f-9a82-4610-b4f9-99e9bf3ba126")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "10uF 25V")
+			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+			(description "Regulator output capacitor")
+			(fields
+				(field
+					(name "MPN") "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Regulator output capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5473eaa-059e-4422-a842-784e1358d6cb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+			(description "Regulator output decoupling")
+			(fields
+				(field
+					(name "MPN") "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Regulator output decoupling")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "49601cb5-e911-4881-992f-4cf35a11c719")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "10uF 25V")
+			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+			(description "Pico 5V filter / bulk (place at RZ1 5V pad)")
+			(fields
+				(field
+					(name "MPN") "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pico 5V filter / bulk (place at RZ1 5V pad)")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4ea7cad6-a979-4b92-bba9-f96b571a2489")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+			(description "Pico 5V HF decoupling (place at RZ1 5V pad)")
+			(fields
+				(field
+					(name "MPN") "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pico 5V HF decoupling (place at RZ1 5V pad)")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2070bbe8-b0bf-4080-92d0-312ad90a5eb3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "10uF 25V")
+			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+			(description "Amp rail bulk at L1 pin 1")
+			(fields
+				(field
+					(name "MPN") "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Amp rail bulk at L1 pin 1")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ec7a908e-b72f-4225-87a8-39bf503369bd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+			(description "Amp rail HF decoupling at L1 pin 1")
+			(fields
+				(field
+					(name "MPN") "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Amp rail HF decoupling at L1 pin 1")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c38cc63b-4af1-4704-84de-81de6a2b0262")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "1N5819")
+			(footprint "Diode_THT:D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp")
+			(description "Reverse-polarity protection series diode in the external supply input")
+			(fields
+				(field
+					(name "MPN") "1N5819 (Schottky 40 V 1 A, DO-41)")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Reverse-polarity protection series diode in the external supply input")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "MPN")
+				(value "1N5819 (Schottky 40 V 1 A, DO-41)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fb8a47c0-e01c-4fc3-adfc-445d3af93350")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "1N5819")
+			(footprint "Diode_THT:D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp")
+			(description "Isolates regulator output from the Pico 5V/VBUS node (no back-feed into regulator from USB)")
+			(fields
+				(field
+					(name "MPN") "1N5819 (Schottky 40 V 1 A, DO-41)")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Isolates regulator output from the Pico 5V/VBUS node (no back-feed into regulator from USB)")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "MPN")
+				(value "1N5819 (Schottky 40 V 1 A, DO-41)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa0675d0-45c8-4bb8-ae1c-8bc82239fa96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "P6KE12A")
+			(footprint "Diode_THT:D_DO-15_P2.54mm_Vertical_CathodeUp")
+			(description "Unidirectional TVS across the protected supply rail (cathode to +V)")
+			(fields
+				(field
+					(name "MPN") "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-15_P2.54mm_Vertical_CathodeUp")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unidirectional TVS across the protected supply rail (cathode to +V)")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Zener")
+				(description "Zener diode")
+			)
+			(property
+				(name "MPN")
+				(value "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "163dbb58-e648-4f95-9f54-c7310ba4b57a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "MF-R090 0.9A hold")
+			(footprint "Fuse:Fuse_Bourns_MF-RHT050")
+			(description "PTC resettable fuse in the external supply input")
+			(fields
+				(field
+					(name "MPN") "Bourns MF-R090 (0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch)")
+				(field
+					(name "Footprint") "Fuse:Fuse_Bourns_MF-RHT050")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PTC resettable fuse in the external supply input")
+			)
+			(libsource
+				(lib "Device")
+				(part "Polyfuse")
+				(description "Resettable fuse, polymeric positive temperature coefficient")
+			)
+			(property
+				(name "MPN")
+				(value "Bourns MF-R090 (0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "resettable fuse PTC PPTC polyfuse polyswitch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*polyfuse* *PTC*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b287dca2-1774-4973-9e6e-d0e809cf9a6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "Conn_Coaxial_Small")
+			(footprint "WSPRAmp:SMA_Edge_6.3mm")
+			(description "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			(fields
+				(field
+					(name "Footprint") "WSPRAmp:SMA_Edge_6.3mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_Coaxial_Small")
+				(description "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a535b864-de28-402b-b9a4-347b49eb8dac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "Conn_01x05")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "KiLib_Generator") "connector/pin_header_socket")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "connector/pin_header_socket")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c457b588-b25e-4757-bab8-ca00f96152db")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "EXT PWR 5-9V")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "External power input header: pin 1 = +V (5 to 9 V DC), pin 2 = GND (square pad = +V)")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "External power input header: pin 1 = +V (5 to 9 V DC), pin 2 = GND (square pad = +V)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "73d65ab2-e7bf-4a47-991c-bc3ad26edfe1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP1")
+			(value "JP1 AMP SRC")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(description "Amp supply select: 1-2 = external (VIN); 2-3 = Pico 5V (USB)")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Amp supply select: 1-2 = external (VIN); 2-3 = Pico 5V (USB)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x03")
+				(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d11239bc-1f63-4948-b98c-cf64589a03fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP2")
+			(value "JP2 PICO<-EXT")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Closed: regulator (from external supply) powers the Pico 5V pin. Open: Pico powered from USB only")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Closed: regulator (from external supply) powers the Pico 5V pin. Open: Pico powered from USB only")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b05d2b3b-6438-44f1-b6d0-2f2c947c167d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "1µH")
+			(footprint "Inductor_THT:L_Axial_L11.0mm_D4.5mm_P15.24mm_Horizontal_Fastron_MECC")
+			(fields
+				(field
+					(name "Sim.Device") "L")
+				(field
+					(name "Sim.Params") "L=1µH")
+				(field
+					(name "KiLib_Generator") "choke_THT")
+				(field
+					(name "Footprint") "Inductor_THT:L_Axial_L11.0mm_D4.5mm_P15.24mm_Horizontal_Fastron_MECC")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "ind")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "L")
+			)
+			(property
+				(name "Sim.Params")
+				(value "L=1µH")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "choke_THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cfc90a77-c5cf-43d0-82d3-ff9d6f34fe39")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "0.39uH")
+			(footprint "WSPRAmp:FT37-43_Upright_Inductor_P15.24mm")
+			(fields
+				(field
+					(name "Sim.Device") "L")
+				(field
+					(name "Sim.Params") "L=0.39uH")
+				(field
+					(name "KiLib_Generator") "choke_THT")
+				(field
+					(name "Footprint") "WSPRAmp:FT37-43_Upright_Inductor_P15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "ind")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "L")
+			)
+			(property
+				(name "Sim.Params")
+				(value "L=0.39uH")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "choke_THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed1a153d-44e1-4164-b836-b5047aaa3f60")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L3")
+			(value "0.39uH")
+			(footprint "WSPRAmp:FT37-43_Upright_Inductor_P15.24mm")
+			(fields
+				(field
+					(name "Sim.Device") "L")
+				(field
+					(name "Sim.Params") "L=0.39uH")
+				(field
+					(name "KiLib_Generator") "choke_THT")
+				(field
+					(name "Footprint") "WSPRAmp:FT37-43_Upright_Inductor_P15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "ind")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "L")
+			)
+			(property
+				(name "Sim.Params")
+				(value "L=0.39uH")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "choke_THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b396414c-5641-48f4-8112-e0b598501e71")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LP1")
+			(value "2.5µH")
+			(footprint "WSPRAmp:FT37-43_Upright_Bifilar_Primary")
+			(fields
+				(field
+					(name "Sim.Device") "L")
+				(field
+					(name "Sim.Params") "L=2.5µH")
+				(field
+					(name "KiLib_Generator") "choke_THT")
+				(field
+					(name "Footprint") "WSPRAmp:FT37-43_Upright_Bifilar_Primary")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "ind")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "L")
+			)
+			(property
+				(name "Sim.Params")
+				(value "L=2.5µH")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "choke_THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f6733d36-820f-4589-b52d-cbd724551a0a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LS1")
+			(value "2.5µH")
+			(footprint "WSPRAmp:FT37-43_Upright_Bifilar_Secondary")
+			(fields
+				(field
+					(name "Sim.Device") "L")
+				(field
+					(name "Sim.Params") "L=2.5µH")
+				(field
+					(name "KiLib_Generator") "choke_THT")
+				(field
+					(name "Footprint") "WSPRAmp:FT37-43_Upright_Bifilar_Secondary")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "ind")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "L")
+			)
+			(property
+				(name "Sim.Params")
+				(value "L=2.5µH")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "choke_THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed08ec18-257d-40db-8c16-6b393f9e0a4e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "100k")
+			(footprint "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal")
+			(fields
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Params") "R=100k")
+				(field
+					(name "KiLib_Generator") "resistor/THT")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "res")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "R")
+			)
+			(property
+				(name "Sim.Params")
+				(value "R=100k")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "resistor/THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "26d51c17-aae7-40d7-85a7-99aab954b668")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100")
+			(footprint "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal")
+			(fields
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Params") "R=100")
+				(field
+					(name "KiLib_Generator") "resistor/THT")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "res")
+				(description "")
+			)
+			(property
+				(name "Sim.Device")
+				(value "R")
+			)
+			(property
+				(name "Sim.Params")
+				(value "R=100")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "resistor/THT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "34edb5b2-7f14-4a82-9647-f19000c3714d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "2.2k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical")
+			(description "Bias source resistor: PA_EN (3.3 V GPIO) -> R4 -> RV1 -> GND. Vb_max = 3.3 * RV1/(R4+RV1)")
+			(fields
+				(field
+					(name "MPN") "6.8 kohm 1/4 W")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bias source resistor: PA_EN (3.3 V GPIO) -> R4 -> RV1 -> GND. Vb_max = 3.3 * RV1/(R4+RV1)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "6.8 kohm 1/4 W")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ce9444d1-5d24-4d4e-8ba9-740052deae9e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RV1")
+			(value "10k")
+			(footprint "WSPRAmp:Potentiometer_Trimmer_Horizontal_Triangle_P5.00mm_H5.00mm")
+			(fields
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Type") "POT")
+				(field
+					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
+				(field
+					(name "KiLib_Generator") "potentiometer/SMD")
+				(field
+					(name "Footprint") "WSPRAmp:Potentiometer_Trimmer_Horizontal_Triangle_P5.00mm_H5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Potentiometer_US")
+				(description "Potentiometer, US symbol")
+			)
+			(property
+				(name "Sim.Device")
+				(value "R")
+			)
+			(property
+				(name "Sim.Type")
+				(value "POT")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=r0 2=wiper 3=r1")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "potentiometer/SMD")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "resistor variable")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Potentiometer*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "33952981-583d-4650-8b09-57a4bd2ebf80")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RZ1")
+			(value "RP2350-Zero")
+			(footprint "WSPRAmp:RP2040-Zero_Headers_P2.54mm")
+			(fields
+				(field
+					(name "Footprint") "WSPRAmp:RP2040-Zero_Headers_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "2040-Zero")
+				(part "RP2040-Zero")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9acdfee3-d712-4c8e-ab5d-36610e35b4da")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "T2N7002AK_G0_00")
+			(footprint "Package_TO_SOT_THT:TO-92")
+			(fields
+				(field
+					(name "Sim.Library") "Contrib/Toshiba/LVMOS/T2N7002AK_G0_00_enc.lib")
+				(field
+					(name "Sim.Name") "CONTRIB/TOSHIBA/LVMOS/T2N7002AK_G0_00")
+				(field
+					(name "Sim.Device") "SUBCKT")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-92")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "ltspice")
+				(part "Contrib/Toshiba/lvmos/T2N7002AK_G0_00")
+				(description "")
+			)
+			(property
+				(name "Sim.Library")
+				(value "Contrib/Toshiba/LVMOS/T2N7002AK_G0_00_enc.lib")
+			)
+			(property
+				(name "Sim.Name")
+				(value "CONTRIB/TOSHIBA/LVMOS/T2N7002AK_G0_00")
+			)
+			(property
+				(name "Sim.Device")
+				(value "SUBCKT")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "76a7ee51-6310-4b3e-9ae0-e9d269fbc33c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "OKI-78SR-5/1.5-W36-C")
+			(footprint "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical")
+			(datasheet "https://power.murata.com/data/power/oki-78sr.pdf")
+			(description "5 V 1.5 A switching regulator, 7805 pin-compatible SIP-3, 7-36 V input")
+			(fields
+				(field
+					(name "MPN") "Murata OKI-78SR-5/1.5-W36-C (DigiKey 811-2196-5-ND); alternates: Traco TSR 1-2450, Recom R-78E5.0-0.5 / R-78B5.0-1.0")
+				(field
+					(name "Footprint") "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical")
+				(field
+					(name "Datasheet") "https://power.murata.com/data/power/oki-78sr.pdf")
+				(field
+					(name "Description") "5 V 1.5 A switching regulator, 7805 pin-compatible SIP-3, 7-36 V input")
+			)
+			(libsource
+				(lib "Converter_DCDC")
+				(part "OKI-78SR-5_1.5-W36-C")
+				(description "1.5A Step-Down DC/DC-Regulator, 7-36V input, 5V fixed Output Voltage, LM78xx replacement, -40°C to +85°C, OKI-78SR_Vertical")
+			)
+			(property
+				(name "MPN")
+				(value "Murata OKI-78SR-5/1.5-W36-C (DigiKey 811-2196-5-ND); alternates: Traco TSR 1-2450, Recom R-78E5.0-0.5 / R-78B5.0-1.0")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "dc-dc murata Step-Down DC/DC-Regulator")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Converter*DCDC*Murata*OKI*78SR*Vertical*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "73c30a05-0b15-4bfa-b295-23d678a7a21f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "IRL510 (opt.)")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(description "ALTERNATE power FET, footprint in parallel with U3: populate U3 (TO-92) OR U6 (TO-220), never both. Tab = drain")
+			(fields
+				(field
+					(name "MPN") "Vishay IRL510PBF (100 V, 5.6 A, logic level, TO-220: 1 = G, 2 = D (tab), 3 = S); alternates IRLZ44N, IRLB8721")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ALTERNATE power FET, footprint in parallel with U3: populate U3 (TO-92) OR U6 (TO-220), never both. Tab = drain")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRLZ44N")
+				(description "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			)
+			(property
+				(name "MPN")
+				(value "Vishay IRL510PBF (100 V, 5.6 A, logic level, TO-220: 1 = G, 2 = D (tab), 3 = S); alternates IRLZ44N, IRLB8721")
+			)
+			(property
+				(name "Sheetname")
+				(value "WSPRAmp-layout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "WSPRAmp-layout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "N-Channel HEXFET MOSFET Logic-Level")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6bf5e64f-f4d1-40b6-af24-6a3bd631e3a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "2040-Zero")
+			(part "RP2040-Zero")
+			(fields
+				(field
+					(name "Reference") "RZ")
+				(field
+					(name "Value") "RP2040-Zero")
+				(field
+					(name "Footprint") "RP2040-Zero:RP2040-Zero")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GP0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GP1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "GP2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GP3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "GP4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "GP5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "GP6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "GP7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "GP8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "GP9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "GP10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "GP11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "GP12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "GP13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "GP14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "GP15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "GP26")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "GP27")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "GP28")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "GP29")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "3V3")
+					(type "power_in")
+				)
+				(pin
+					(num "22")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "23")
+					(name "5V")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "Conn_Coaxial_Small")
+			(description "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			(footprints
+				(fp "*BNC*")
+				(fp "*SMA*")
+				(fp "*SMB*")
+				(fp "*SMC*")
+				(fp "*Cinch*")
+				(fp "*LEMO*")
+				(fp "*UMRF*")
+				(fp "*MCX*")
+				(fp "*U.FL*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_Coaxial_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "In")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Ext")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x03")
+			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x03")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x05")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Converter_DCDC")
+			(part "OKI-78SR-5_1.5-W36-C")
+			(description "1.5A Step-Down DC/DC-Regulator, 7-36V input, 5V fixed Output Voltage, LM78xx replacement, -40°C to +85°C, OKI-78SR_Vertical")
+			(docs "https://power.murata.com/data/power/oki-78sr.pdf")
+			(footprints
+				(fp "Converter*DCDC*Murata*OKI*78SR*Vertical*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "OKI-78SR-5_1.5-W36-C")
+				(field
+					(name "Footprint") "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical")
+				(field
+					(name "Datasheet") "https://power.murata.com/data/power/oki-78sr.pdf")
+				(field
+					(name "Description") "1.5A Step-Down DC/DC-Regulator, 7-36V input, 5V fixed Output Voltage, LM78xx replacement, -40°C to +85°C, OKI-78SR_Vertical")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Schottky")
+			(description "Schottky diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Schottky")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Zener")
+			(description "Zener diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Zener")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Zener diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Polyfuse")
+			(description "Resettable fuse, polymeric positive temperature coefficient")
+			(footprints
+				(fp "*polyfuse*")
+				(fp "*PTC*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Polyfuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resettable fuse, polymeric positive temperature coefficient")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R_Potentiometer_US")
+			(description "Potentiometer, US symbol")
+			(footprints
+				(fp "Potentiometer*")
+			)
+			(fields
+				(field
+					(name "Reference") "RV")
+				(field
+					(name "Value") "R_Potentiometer_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Potentiometer, US symbol")
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Type") "POT")
+				(field
+					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "IRLZ44N")
+			(description "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			(docs "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
+			(footprints
+				(fp "TO?220*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "IRLZ44N")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet") "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
+				(field
+					(name "Description") "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "D")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "S")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "ltspice")
+			(part "Contrib/Toshiba/lvmos/T2N7002AK_G0_00")
+			(fields
+				(field
+					(name "Reference")
+				)
+				(field
+					(name "Value")
+				)
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "ltspice")
+			(part "cap")
+			(fields
+				(field
+					(name "Reference")
+				)
+				(field
+					(name "Value")
+				)
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "ltspice")
+			(part "ind")
+			(fields
+				(field
+					(name "Reference")
+				)
+				(field
+					(name "Value")
+				)
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "ltspice")
+			(part "res")
+			(fields
+				(field
+					(name "Reference")
+				)
+				(field
+					(name "Value")
+				)
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "2040-Zero")
+			(uri "${KIPRJMOD}/LocalModels")
+		)
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Converter_DCDC")
+			(uri "${KICAD10_SYMBOL_DIR}/Converter_DCDC.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "23")
+				(pinfunction "5V_23")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "/+5V_REG")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "OUT_3")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "3")
+			(name "/5V_EXT")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/BIAS_TOP")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/FET_D")
+			(class "Default")
+			(node
+				(ref "LP1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LS1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "3_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "D_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/FET_G")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
+			(name "/PA_EN")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "16")
+				(pinfunction "GP15_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/PiGPIO4in")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "7")
+				(pinfunction "GP6_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/VAMP")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/VEXT")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/VFUSE")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/VIN")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "13")
+			(name "/out")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Ext_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "22")
+				(pinfunction "GND_22")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "S_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(C2-Pad1)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LP1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "Net-(C3-Pad2)")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "Net-(C4-Pad1)")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "Net-(C5-Pad1)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "Net-(C7-Pad1)")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "LS1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "Net-(J2-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "21")
+				(pinfunction "3V3_21")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "21")
+			(name "Net-(J2-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "2")
+				(pinfunction "GP1_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "22")
+			(name "Net-(J2-Pin_5)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "RZ1")
+				(pin "3")
+				(pinfunction "GP2_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "23")
+			(name "Net-(R1-Pad2)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(J2-Pin_4-Pad4)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(RZ1-GP0-Pad1)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "1")
+				(pinfunction "GP0_1")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(RZ1-GP3-Pad4)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "4")
+				(pinfunction "GP3_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(RZ1-GP4-Pad5)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "5")
+				(pinfunction "GP4_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(RZ1-GP5-Pad6)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "6")
+				(pinfunction "GP5_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(RZ1-GP7-Pad8)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "8")
+				(pinfunction "GP7_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(RZ1-GP8-Pad9)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "9")
+				(pinfunction "GP8_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "31")
+			(name "unconnected-(RZ1-GP9-Pad10)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "10")
+				(pinfunction "GP9_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "32")
+			(name "unconnected-(RZ1-GP10-Pad11)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "11")
+				(pinfunction "GP10_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "33")
+			(name "unconnected-(RZ1-GP11-Pad12)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "12")
+				(pinfunction "GP11_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "34")
+			(name "unconnected-(RZ1-GP12-Pad13)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "13")
+				(pinfunction "GP12_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "35")
+			(name "unconnected-(RZ1-GP13-Pad14)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "14")
+				(pinfunction "GP13_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(RZ1-GP14-Pad15)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "15")
+				(pinfunction "GP14_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(RZ1-GP26-Pad17)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "17")
+				(pinfunction "GP26_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(RZ1-GP27-Pad18)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "18")
+				(pinfunction "GP27_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(RZ1-GP28-Pad19)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "19")
+				(pinfunction "GP28_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(RZ1-GP29-Pad20)")
+			(class "Default")
+			(node
+				(ref "RZ1")
+				(pin "20")
+				(pinfunction "GP29_20")
+				(pintype "bidirectional")
+			)
+		)
+	)
+)

@@ -128,14 +128,14 @@ v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **28
 | D1 | 1N5819 | A VFUSE, K VIN | onsemi 1N5819G (DigiKey 1N5819GOS-ND, 34k) or Diodes 1N5819-T (1N5819DICT-ND, 23.6k) |
 | D3 | P6KE12A (was P6KE18A) | K VIN, A GND | Littelfuse P6KE12A, 600 W DO-15, 10.2 V standoff / 13.3-14.7 V breakdown / 19.9 V clamp - for a 5-9 V supply (9.9 V worst case). **DigiKey/Mouser stock not checked** |
 | C8 | 100 uF 25 V | VIN / GND | Panasonic EEU-FR1E101, DigiKey P14413-ND ($0.48, 19.5k) |
-| C9 | 100 nF 50 V 0805 | VIN / GND | generic X7R |
+| C9 | 100 nF 50 V X7R radial, 2.54 mm pitch | VIN / GND | KEMET C315C104K5R5TA |
 | U5 | OKI-78SR-5/1.5-W36-C | 1 VIN, 2 GND, 3 +5V_REG | Murata, DigiKey 811-2196-5-ND (~$6); alternates Traco TSR 1-2450 (1951-2747-ND), Recom R-78E5.0-0.5, R-78B5.0-1.0 (Mouser 919-R-78B5.0-1.0, $10.44) |
-| C10, C11 | 10 uF 16 V 1206, 100 nF 0805 | +5V_REG / GND | generic X7R |
+| C10, C11 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | +5V_REG / GND | KEMET C322C106K3R5TA, C315C104K5R5TA |
 | D2 | 1N5819 | A +5V_REG, K 5V_EXT | as D1 |
 | JP2 | 1x02 + shunt | 1 5V_EXT, 2 +5V | |
 | JP1 | 1x03 + shunt | 1 VIN, 2 VAMP, 3 +5V | |
-| C12, C13 | 10 uF 16 V 1206, 100 nF 0805 | +5V / GND | Pico +5V filter |
-| C14, C15 | 10 uF 25 V 1206, 100 nF 0805 | VAMP / GND | amp rail bypass |
+| C12, C13 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | +5V / GND | Pico +5V filter; C322C106K3R5TA, C315C104K5R5TA |
+| C14, C15 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | VAMP / GND | amp rail bypass; C322C106K3R5TA, C315C104K5R5TA |
 | R4 | 6.8 k | 1 PA_EN, 2 BIAS_TOP | 1/4 W axial |
 | C7 | 100 nF (was 10 nF) C0G | LS1 -> filter | DC block; Kemet C330C104J5G5TA (5.08 mm pitch, C0G, 50 V) fits the existing 5.00 mm disc footprint (7.1 x 4.1 mm body, 5.08 mm leads - 0.08 mm pitch difference); **not a DigiKey stock item - verify** |
 | C2 | 100 nF (was 10 nF) | amp rail RF bypass | SPICE: 10 nF leaves 9.7 Vpp (5 V) / 13.6 Vpp (12 V) of 160 m ripple on the rail; 100 nF gives 0.2-0.3 Vpp |
@@ -182,7 +182,7 @@ core flux of the FT37-43 autotransformer; USB+external simultaneously (mode c ne
 `pcbway_production/` files are stale for rev 1.2 and must be regenerated.
 
 ## Supply range 5-9 V and the 5 V regulator (mode c)
-External supply is 5 to 9 V. Protection re-scoped: TVS D3 = P6KE12A (standoff 10.2 V > 9.9 V worst case; clamps at 19.9 V), C8 100 uF/25 V and C14 10 uF/25 V stay (>= 25 V vs 20 V clamp), C10/C12 stay 16 V (5 V rail).
+External supply is 5 to 9 V. Protection re-scoped: TVS D3 = P6KE12A (standoff 10.2 V > 9.9 V worst case; clamps at 19.9 V), C8 100 uF/25 V and C14 10 uF/25 V stay (>= 25 V vs 20 V clamp), C10/C12 are now 25 V through-hole parts (5 V rail; a 16 V radial ceramic is not a stock item).
 **Mode b** works over the whole 5-9 V range (VAMP = Vext minus F1/D1 drops, ~0.5-0.7 V; the amp simply sees 4.5-8.5 V).
 **Mode c needs about 8 V or more at J3**: the OKI-78SR-5 needs Vin >= 7 V for a regulated 5 V, plus ~0.4 V (D1) and ~0.1-0.2 V (F1) drop = 7.6 V; use 8-9 V. At 5 V external the regulator cannot make 5 V (it passes ~VIN-1.x V): do not use mode c below 8 V; use mode b (Pico on USB) instead.
 
@@ -224,3 +224,15 @@ Needed change (not made): (1) in `init.c` next to the LED init (line 109): `gpio
 - P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C0G 100 nF for C7/C2 still unverified at DigiKey.
 - Firmware was only read (D:\repos\pico-WSPR-tx-enhanced and pico-wspr-n2gf-10m), not changed or built; GP15 handling is a recommendation.
 - The GPS module is a generic NEO-6M-type breakout: its VCC range and onboard regulator were not verified.
+
+## Through-hole capacitors (all SMD capacitors replaced)
+Rev 1.2 had seven chip capacitors (C9-C15). They are now all through-hole, so the whole board is hand-solderable. Nothing else changed (schematic nets identical; only the footprint of C9-C15 and the rating of C10/C12, 16 V -> 25 V).
+
+| Ref | Value | Rail | Footprint | MPN | DigiKey |
+|---|---|---|---|---|---|
+| C9, C11, C13, C15 | 100 nF 50 V X7R | VIN, +5V_REG, Pico +5V, VAMP | C_Disc_D3.8mm_W2.6mm_P2.50mm (2.54 mm pitch) | KEMET C315C104K5R5TA (3.8 x 2.5 mm body) | 399-C315C104K5R5TA-ND (in stock when checked; Mouser 80-C315C104K5R5TA showed 0 stock) |
+| C10, C12, C14 | 10 uF 25 V X7R | +5V_REG, Pico +5V, VAMP | C_Disc_D5.1mm_W3.2mm_P5.00mm (5.08 mm pitch) | KEMET C322C106K3R5TA (5.08 x 4.07 x 6.6 mm body) | 399-13968-ND (in stock when checked) |
+
+Layout: pad 1 of each cap stayed where the old chip pad was, so the existing copper still lands on it; pad 2 (GND) sits on the ground pours. C13 moved down 0.6 mm, C14 and C15 moved to the left of the VAMP trunk (the C14/C15 spurs and one +5V spur were re-run); nothing else was rerouted. Board outline unchanged. DRC (with schematic parity) = identical to the previous baseline (10 `lib_footprint_mismatch` items, nothing else); ERC unchanged (19 / 2 / 15). Generator: `docs/thc_caps/thc_caps_pcb.py`.
+
+Notes: the 3D bodies were not checked; the C322 body is 4.07 mm thick against a 3.2 mm footprint outline (it fits inside the courtyard clearance next to it, but check when the board is built). X7R 10 uF loses about 20-30 % of its capacitance at 5 V bias; fine for bypass. The 100 nF X7R radial parts are low-frequency bypass only; the RF bypass is C2.

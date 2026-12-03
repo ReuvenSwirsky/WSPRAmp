@@ -80,7 +80,7 @@
  },
  "C9": {
   "value": "100nF",
-  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "footprint": "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm",
   "nets": {
    "1": "VIN",
    "2": "GND"
@@ -90,7 +90,7 @@
    34.29,
    0
   ],
-  "MPN": "X7R 100 nF 50 V 0805",
+  "MPN": "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)",
   "Description": "Input decoupling",
   "uuid": "0ec78c6f-9a82-4610-b4f9-99e9bf3ba126"
  },
@@ -113,8 +113,8 @@
   "uuid": "73c30a05-0b15-4bfa-b295-23d678a7a21f"
  },
  "C10": {
-  "value": "10uF 16V",
-  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "value": "10uF 25V",
+  "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "nets": {
    "1": "+5V_REG",
    "2": "GND"
@@ -124,13 +124,13 @@
    35.56,
    0
   ],
-  "MPN": "X7R 10 uF 16 V 1206",
+  "MPN": "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)",
   "Description": "Regulator output capacitor",
   "uuid": "e5473eaa-059e-4422-a842-784e1358d6cb"
  },
  "C11": {
   "value": "100nF",
-  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "footprint": "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm",
   "nets": {
    "1": "+5V_REG",
    "2": "GND"
@@ -140,7 +140,7 @@
    35.56,
    0
   ],
-  "MPN": "X7R 100 nF 50 V 0805",
+  "MPN": "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)",
   "Description": "Regulator output decoupling",
   "uuid": "49601cb5-e911-4881-992f-4cf35a11c719"
  },
@@ -192,8 +192,8 @@
   "uuid": "d11239bc-1f63-4948-b98c-cf64589a03fb"
  },
  "C12": {
-  "value": "10uF 16V",
-  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "value": "10uF 25V",
+  "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "nets": {
    "1": "+5V",
    "2": "GND"
@@ -203,13 +203,13 @@
    59.69,
    0
   ],
-  "MPN": "X7R 10 uF 16 V 1206",
+  "MPN": "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)",
   "Description": "Pico 5V filter / bulk (place at RZ1 5V pad)",
   "uuid": "4ea7cad6-a979-4b92-bba9-f96b571a2489"
  },
  "C13": {
   "value": "100nF",
-  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "footprint": "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm",
   "nets": {
    "1": "+5V",
    "2": "GND"
@@ -219,7 +219,7 @@
    59.69,
    0
   ],
-  "MPN": "X7R 100 nF 50 V 0805",
+  "MPN": "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)",
   "Description": "Pico 5V HF decoupling (place at RZ1 5V pad)",
   "uuid": "2070bbe8-b0bf-4080-92d0-312ad90a5eb3"
  },
@@ -242,7 +242,7 @@
  },
  "C14": {
   "value": "10uF 25V",
-  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "nets": {
    "1": "VAMP",
    "2": "GND"
@@ -252,13 +252,13 @@
    59.69,
    0
   ],
-  "MPN": "X7R 10 uF 25 V 1206",
+  "MPN": "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)",
   "Description": "Amp rail bulk at L1 pin 1",
   "uuid": "ec7a908e-b72f-4225-87a8-39bf503369bd"
  },
  "C15": {
   "value": "100nF",
-  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "footprint": "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm",
   "nets": {
    "1": "VAMP",
    "2": "GND"
@@ -268,7 +268,7 @@
    59.69,
    0
   ],
-  "MPN": "X7R 100 nF 50 V 0805",
+  "MPN": "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)",
   "Description": "Amp rail HF decoupling at L1 pin 1",
   "uuid": "c38cc63b-4af1-4704-84de-81de6a2b0262"
  },

@@ -8584,7 +8584,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
 			(at 229.87 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -8617,7 +8617,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 100 nF 50 V 0805"
+		(property "MPN" "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)"
 			(at 229.87 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -8941,7 +8941,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 16V"
+		(property "Value" "10uF 25V"
 			(at 261.45 35.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8952,7 +8952,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm"
 			(at 259.08 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -8985,7 +8985,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 10 uF 16 V 1206"
+		(property "MPN" "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)"
 			(at 259.08 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -9124,7 +9124,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
 			(at 274.32 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -9157,7 +9157,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 100 nF 50 V 0805"
+		(property "MPN" "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)"
 			(at 274.32 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -9702,7 +9702,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 16V"
+		(property "Value" "10uF 25V"
 			(at 213 61.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9713,7 +9713,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm"
 			(at 209.55 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9746,7 +9746,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 10 uF 16 V 1206"
+		(property "MPN" "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)"
 			(at 209.55 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9895,7 +9895,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
 			(at 224.79 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9928,7 +9928,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 100 nF 50 V 0805"
+		(property "MPN" "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)"
 			(at 224.79 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10312,7 +10312,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm"
 			(at 240.03 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10345,7 +10345,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 10 uF 25 V 1206"
+		(property "MPN" "KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)"
 			(at 240.03 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10484,7 +10484,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
 			(at 255.27 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10517,7 +10517,7 @@
 				)
 			)
 		)
-		(property "MPN" "X7R 100 nF 50 V 0805"
+		(property "MPN" "KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)"
 			(at 255.27 59.69 0)
 			(hide yes)
 			(show_name no)
