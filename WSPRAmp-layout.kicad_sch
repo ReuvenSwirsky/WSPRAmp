@@ -11282,7 +11282,7 @@
 		)
 		(uuid "6adcfd7b-b18e-417c-bfce-f586194059cb")
 	)
-	(text "MODE JUMPERS  (JP1 = amp supply, JP2 = Pico from regulator)\n (a) all from USB      : JP1 2-3, JP2 open, J3 empty.  Amp limited to USB 5 V\n (b) Pico+GPS USB, amp external : JP1 1-2, JP2 open, J3 = 5..12 V   <- programming-friendly\n (c) all external      : JP1 1-2, JP2 closed, J3 = 7..12 V, USB UNPLUGGED (U5 -> D2 -> Pico 5V)\n GPS (J2) always runs from the Pico 3V3 pin.  GP15 = PA_EN: low/floating = amp bias off, high = bias on."
+	(text "MODE JUMPERS  (JP1 = amp supply, JP2 = Pico from regulator)\n (a) all from USB      : JP1 2-3, JP2 open, J3 empty.  Amp limited to USB 5 V\n (b) Pico+GPS USB, amp external : JP1 1-2, JP2 open, J3 = 5..9 V    <- programming-friendly\n (c) all external      : JP1 1-2, JP2 closed, J3 = ~8..9 V, USB UNPLUGGED (U5 -> D2 -> Pico 5V)\n GPS (J2) always runs from the Pico 3V3 pin.  GP15 = PA_EN: low/floating = amp bias off, high = bias on."
 		(exclude_from_sim yes)
 		(at 172 72 0)
 		(effects
