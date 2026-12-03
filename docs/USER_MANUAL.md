@@ -1,0 +1,351 @@
+# WSPRAmp rev 1.2 - Beginner Build Guide
+
+**A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons on 28.1246 MHz.**
+
+*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `wspramp-pa-en`.*
+
+> **Read this first - what is proven and what is not.**
+> Nothing in this guide has been measured on a built board yet. Every power, current, voltage and harmonic number below comes from **SPICE circuit simulation (calculated, with generic part models)**, not from a bench. Treat them as "what you should roughly expect", and trust your meter over this page. Marked **(SPICE)** where it matters. Part-stock notes were checked on the web in late 2026 and can change.
+
+---
+
+## 1. What you are building
+
+WSPR ("whisper") is a mode where a station sends a very slow, very weak signal that is decoded by receivers all over the world. A transmission lasts about 110 seconds and needs only a fraction of a watt.
+
+This board has three main blocks:
+
+| Block | What it is | Why you care |
+|---|---|---|
+| **Brain** | A Waveshare **RP2350-Zero** module (the silkscreen calls it "Pico 2 Zero 2350"). The chip *makes* the radio signal directly on one pin, using its overclocked (288 MHz) PIO hardware. | No separate oscillator or synthesizer chip. |
+| **Amplifier** | One logic-level power MOSFET (**U6**) that boosts the Pico's signal, a small transformer (LP1/LS1) and a 5-part low-pass filter (L2, L3, C4, C5, C6) that cleans up the output. | This is the part that makes about 0.1 W (SPICE). |
+| **GPS** | A small GPS module on the 5-pin header **J2** (VCC, GND, TX, RX, PPS). | WSPR needs the clock to be right within about a second, and the Pico's crystal is corrected from the GPS pulse. |
+
+Output goes to a 50-ohm antenna (or a **dummy load** while testing) through the SMA connector **J1**.
+
+The board also has an optional **external power chain** (J3, F1, D1, D3, C8, U5 ...). You do **not** need it for the recommended build below - the board runs from the USB cable. You can fit it later.
+
+![Rev 1.2 board, front copper and silkscreen](thc_caps/pcb_after.png)
+
+*The board, front side. Part names such as C12 or JP1 are printed next to each part.*
+
+**Important:** to put a signal on the air you need your own amateur radio licence and callsign. Testing into a dummy load (Section 8) does not radiate.
+
+---
+
+## 2. The recommended build (one choice for every option)
+
+The board has several alternatives built in. To keep it simple, build exactly this:
+
+| Choice | Pick | In plain words |
+|---|---|---|
+| Power amplifier FET | **U6 = IRL510PBF** (TO-220 package, the one with a metal tab) | Leave **U3** (the small black TO-92 footprint) **empty**. Never fit both. |
+| Feedback capacitor **C1** | **1 nF** (the "U6 value") | The rule: **220 pF with U3, 1 nF with U6.** You are using U6, so 1 nF. |
+| Output filter inductors **L2, L3** | **Bourns 8230-10-RC, 0.39 uH** (ready-made, no winding) | Just solder them in. |
+| Filter capacitors | C4 = C6 = **120 pF**, C5 = **180 pF**, C7 = 4.7 nF, C2 = 10 nF | All "C0G" (very stable) types - values are printed in the BOM. |
+| Power | **USB only ("mode a")** | JP1 on pins 2-3, JP2 open, J3 empty. No external supply. |
+| Amp supply | 5 V from the USB cable | No heatsink needed on U6 at 5 V (SPICE: about 0.5-0.6 W in the FET). |
+
+Everything else (U3, the other FETs, 9 V external power, other inductors) is in the **Advanced options** box at the end.
+
+---
+
+## 3. Tools and supplies
+
+- ☐ Temperature-controlled soldering iron (about 330 C) with a fine conical or small chisel tip
+- ☐ Solder, 0.7-0.8 mm, with flux core (leaded or lead-free - leaded is easier for beginners)
+- ☐ Flush cutters, long-nose pliers or tweezers, a magnifier (or phone camera zoom)
+- ☐ Multimeter (voltage, resistance, continuity)
+- ☐ USB data cable (USB-C) and a USB **inline power meter** (shows volts and milliamps) - strongly recommended
+- ☐ **50-ohm dummy load** with SMA connector (a 1-2 W rated one) and an SMA cable or adapter. *Never power the transmitter with no load or antenna connected.*
+- ☐ A small screwdriver for the trimmer RV1
+- ☐ Isopropyl alcohol and a toothbrush to clean flux
+- ☐ A serial terminal program (PuTTY, Tera Term or the Arduino/Thonny serial monitor)
+- ☐ Optional, nice to have: RF power meter, an SDR or receiver to hear the signal, a clip-on TO-220 heatsink (only needed for the advanced 9 V option)
+
+---
+
+## 4. Bill of materials (BOM)
+
+DigiKey (DK) and Mouser (M) numbers are given where I found them. **"stock?"** means I could not confirm the number or the stock - check before ordering. "(seen)" means a web listing in late 2026 showed it in stock. A kit supplier should re-check every line.
+
+### 4a. Parts for the recommended USB-powered build
+
+| Ref | Qty | Part | MPN | DigiKey / Mouser | Notes |
+|---|---|---|---|---|---|
+| RZ1 | 1 | Waveshare RP2350-Zero, **"-M" version with the pin headers already soldered on** | Waveshare SKU 29361 (also sold as WAVE-29361) | waveshare.com and resellers (not at DK/M) | Not stocked by DigiKey/Mouser as far as I could find - **stock?** |
+| GPS | 1 | Small GPS module breakout, 3.3 V, 5 pins: VCC GND TX RX PPS (NEO-6M/7M/8M class) | - not named in the project | - | Must have the **PPS** (pulse per second) pin. Exact module **not chosen yet**. |
+| U6 | 1 | MOSFET, N-channel logic-level, TO-220 | Vishay IRL510PBF | DK IRL510PBF-ND (seen, ~3,700) | Gate-Drain-Source = pins 1-2-3. Tab is **drain**. |
+| L2, L3 | 2 | Inductor 0.39 uH, axial, phenolic core | Bourns 8230-10-RC | DK M8164-ND (seen, ~800-900) | Not at Mouser stock (**M stock?**) |
+| L1 | 1 | Inductor 1 uH, 1.8 A, axial (RF choke on the amp supply) | Fastron MECC-1R0M-01 | M listing only - **stock?** | No DigiKey listing found. |
+| LP1, LS1 | 1 set | Transformer: **one** FT37-43 ferrite ring + enamelled wire (see 4c) | Fair-Rite 5943000201 (FT37-43) | M 623-5943000201 - **stock?** | **Winding is the hardest step; read 4c.** |
+| C1 | 1 | 1 nF (1000 pF) C0G, 100 V, radial | KEMET C317C102J1G5TA | DK 399-4201-ND (seen) | |
+| C2 | 1 | 10 nF X7R, 50 V, radial | KEMET C315C103K5R5TA | DK 399-4148-ND (seen) | |
+| C3 | 1 | 33 pF C0G, 100 V, radial (schematic says 32 pF; 33 pF is the standard value) | KEMET C317C330J1G5TA | M (seen, ~2,100); DK **stock?** | |
+| C4, C6 | 2 | 120 pF C0G, 100 V, radial | KEMET C317C121J1G5TA | M 80-C317C121J1G5TA (seen, ~240); DK **stock?** | |
+| C5 | 1 | 180 pF C0G, 100 V, radial | KEMET C317C181J1G5TA | DK 399-9761-ND (seen, ~430) | |
+| C7 | 1 | 4.7 nF C0G, 50 V, radial | KEMET C322C472J5G5TA | DK reel version 399-C322C472J5G5TA7301CT-ND (seen); bulk number **stock?** | DC-blocking capacitor. |
+| C12, C14 | 2 | 10 uF 25 V X7R, radial, 5.08 mm pitch | KEMET C322C106K3R5TA | DK 399-13968-ND (seen, ~6,700) | **Through-hole** (rev 1.2 uses no chip caps). |
+| C13, C15 | 2 | 100 nF 50 V X7R, radial, 2.54 mm pitch | KEMET C315C104K5R5TA | DK 399-C315C104K5R5TA-ND (seen, ~1,000); M 80-C315C104K5R5TA showed 0 stock | |
+| R1 | 1 | 100 k, 1/4 W axial resistor | Yageo CFR-25JB-52-100K | DK 100KQBK-ND - **stock?** | |
+| R3 | 1 | 100 ohm, 1/4 W axial | Yageo CFR-25JB-52-100R | DK 100QBK-ND - **stock?** | |
+| R4 | 1 | 2.2 k, 1/4 W axial (stands upright) | Yageo CFR-25JB-52-2K2 | DK 2.2KQBK-ND - **stock?** | |
+| RV1 | 1 | Trimmer potentiometer 10 k, horizontal, outer pins 5.00 mm apart | - not chosen yet | - | **Exact part not chosen or checked against the footprint.** |
+| J1 | 1 | SMA connector, edge-mount (board-edge launch) | - not chosen yet | - | Footprint `SMA_Edge_6.3mm`; **exact part not chosen.** |
+| J2 | 1 | 1x5 pin header, 2.54 mm | Sullins PRPC040SAAN-RC (40-pin break-away strip) | DK S1011EC-40-ND - **stock?** | One strip makes all headers. |
+| JP1 | 1 | 1x3 pin header | (same strip) | | |
+| - | 1 | Jumper shunt (jumper cap), 2.54 mm | Sullins SPC02SYAN | DK S9001-ND - **stock?** | One shunt for JP1. |
+| U3 | 0 | **Leave empty** | | | |
+
+### 4b. Optional "external power" add-on (skip for the first build)
+
+Only needed for modes b and c (Section 6). All of it sits in the top-right of the board.
+
+| Ref | Qty | Part | MPN | DigiKey / Mouser | Notes |
+|---|---|---|---|---|---|
+| J3 | 1 | 1x2 pin header | (break-away strip) | | **Square pad = plus (+).** |
+| F1 | 1 | Resettable fuse, 0.9 A hold, radial | Bourns MF-R090 | DK MF-R090-ND - **stock?** | |
+| D1, D2 | 2 | Diode 1N5819 (Schottky, 1 A) | onsemi 1N5819G | DK 1N5819GOS-ND (seen) | |
+| D3 | 1 | TVS diode P6KE12A (protects against voltage spikes) | Littelfuse P6KE12A | stock **not checked** | |
+| C8 | 1 | 100 uF 25 V electrolytic, radial, 6.3 mm | Panasonic EEU-FR1E101 | DK P14413-ND (seen) | **Polarity matters.** |
+| C9, C11 | 2 | 100 nF 50 V X7R (as C13) | KEMET C315C104K5R5TA | (as above) | |
+| C10 | 1 | 10 uF 25 V X7R (as C12) | KEMET C322C106K3R5TA | (as above) | |
+| U5 | 1 | 5 V switching regulator (7805-style pin-out) | Murata OKI-78SR-5/1.5-W36-C | DK 811-2196-5-ND (about $6) | Used only in mode c. |
+| JP2 | 1 | 1x2 pin header + shunt | | | **Never close JP2 with USB plugged in.** |
+
+### 4c. About the transformer (LP1 / LS1) - needs a decision before this is a true "kit"
+
+LP1 and LS1 are two windings (about 2.5 uH each, closely coupled) on a single FT37-43 ring. The project files give the inductance and the ring but **do not record how many turns or what wire**. A quick calculation (inductance = AL x turns squared, AL about 350 nH) gives about 2.7 turns, so a builder would wind roughly **3 turns of two wires together** ("bifilar", about 26-28 AWG enamelled wire). **This is a calculation, not a tested recipe.** Do not buy or wind this until the turn count is confirmed (see "Open items" at the end). If you cannot confirm it, ask for a ready-made transformer.
+
+---
+
+## 5. Board map: what is where
+
+| Label | What it is | You use it for |
+|---|---|---|
+| **J1** | SMA connector, board edge | RF output: dummy load or antenna (50 ohm). |
+| **J2** | 5-pin header **VCC, GND, TX, RX, PPS** | GPS module. Pin 1 (VCC) is 3.3 V from the Pico. |
+| **J3** | 2-pin header **EXT PWR 5-9V**, **+ on top** (square pad) | Optional external supply. |
+| **JP1** | 3-pin jumper **EXT / AMP / USB** (pins 1, 2, 3) | Chooses where the amplifier gets its power. |
+| **JP2** | 2-pin jumper **REG / 5V** | Lets the on-board regulator feed the Pico. |
+| **RV1** | Trimmer (small adjustable resistor) | **Bias**: sets how hard the FET is switched on. |
+| **U6** | TO-220 MOSFET | The power amplifier. |
+| **U3** | TO-92 footprint | **Unused in this build.** |
+| **C1** | Feedback capacitor next to U3/U6 | 220 pF (U3) or 1 nF (U6). Silkscreen reminds you. |
+| **RZ1** | The RP2350-Zero module | The brain. |
+| **L2, L3, C4, C5, C6** | Output filter | Removes harmonics. |
+
+---
+
+## 6. Which power mode do I want?
+
+You choose a mode with **two jumpers and a cable**. The beginner choice is **mode a**.
+
+| Mode | I want ... | JP1 | JP2 | J3 | USB | Notes |
+|---|---|---|---|---|---|---|
+| **a** (**recommended**) | Everything from USB. Simplest. | **2-3** (toward "USB") | **open** (no shunt) | nothing | plugged | Amp is limited to USB's 5 V. |
+| **b** | Pico + GPS on USB, amp from a separate 5-9 V supply | 1-2 (toward "EXT") | open | 5-9 V, **+ on the square pad** | plugged | Needs the external-power add-on (4b). Handy when you want to program with the amp powered. |
+| **c** | Everything from the external supply, **no USB** | 1-2 | **closed** | **8-9 V** (the regulator needs at least ~7.6 V in) | **UNPLUGGED** | Needs the add-on, incl. U5 and D2. |
+
+> **WARNING: never close JP2 while USB is plugged in.** Closing JP2 connects the regulator's output to the USB 5 V line. Close JP2 only in mode c with the USB cable unplugged.
+>
+> SPICE note: in mode b/c a U6 at 9 V dissipates about 1.0-1.7 W and wants a small clip-on heatsink; the extra voltage does not give much more output power (it is limited by the FET and the drive, not the rail). This is why 5 V USB is the recommended start.
+
+---
+
+## 7. Assembly, step by step
+
+General rules: solder from the **lowest** parts to the **tallest**; check polarity before soldering; push each part flat against the board, solder, then cut the leads. Make each joint a small shiny cone - about 2 seconds of heat, then solder, then remove.
+
+**Polarity quick list (these can be fitted the wrong way round): diodes D1, D2, D3 (band end), electrolytic C8 (stripe = minus), the FET U6 (tab / pin order), the regulator U5, the RP2350-Zero (USB end), and J3 (square pad = plus).** Resistors and ceramic capacitors have no polarity.
+
+Follow the white outlines (silkscreen) on the board.
+
+**Step 1 - Resistors (R1, R3, R4)**
+- ☐ R1 (100 k) and R3 (100 ohm): lay flat across their pads.
+- ☐ R4 (2.2 k): stands **upright** (one lead bent along the body).
+
+**Step 2 - Ceramic capacitors (small, no polarity)**
+- ☐ C1 (1 nF), C2 (10 nF), C3 (33 pF), C7 (4.7 nF)
+- ☐ C4 (120 pF), C5 (180 pF), C6 (120 pF)
+- ☐ C12, C14 (10 uF - the bigger ones) and C13, C15 (100 nF)
+- ☐ Double-check with the BOM: C4 and C6 are the same value; C5 is different.
+
+**Step 3 - Trimmer RV1**
+- ☐ Fit RV1, push it flat and solder all three pins.
+- ☐ **Before soldering the other parts nearby**, turn RV1 fully toward the ground end: measure resistance between the middle pin (the wiper) and the ground pin (pin 3, the one on the GND net) while you turn the screw until it reads near **0 ohm**. This is the safe "no bias" start position.
+
+**Step 4 - Headers**
+- ☐ J2 (5 pins), JP1 (3 pins). Hold them straight with a bit of tape while you solder one pin, check, then do the rest.
+- ☐ (Optional add-on later: J3, JP2.)
+
+**Step 5 - Inductors**
+- ☐ L1 (Fastron 1 uH): lay flat.
+- ☐ L2, L3 (Bourns 0.39 uH): bend the leads away from the body to meet the wide spacing, keep the leads short and tidy. They are not polarised.
+- ☐ LP1/LS1 transformer (see 4c). Keep the leads on the right pads (the footprints are marked LP1 and LS1).
+
+**Step 6 - The power FET, U6**
+- ☐ Pin order is **1 = Gate, 2 = Drain (tab), 3 = Source**. Match the silkscreen. The tab is the **drain** - keep the tab away from other metal.
+- ☐ Do not fit anything in U3's place.
+
+**Step 7 - J1 (SMA)**
+- ☐ Slide it on the board edge, tack one pin, check it is straight and tight against the edge, then solder all four.
+
+**Step 8 - The Pico module RZ1 (last big part)**
+- ☐ Use the **"-M"** module that has pins already soldered. Match the module outline and its USB-C end to the silkscreen.
+- ☐ Solder one corner pin, check it sits flat, then the rest.
+
+**Step 9 - Clean and inspect**
+- ☐ Brush off flux with isopropyl alcohol.
+- ☐ Look at every joint with a magnifier: no bridges, no dull "blobs".
+- ☐ **Resistance check with nothing plugged in:** between the **+5V pad** (e.g. JP1 pin 3) and ground, and between **VAMP** (JP1 pin 2) and ground, the meter must **not** read 0 ohm (a short). Between J1's centre pin and ground the reading should not be 0 either.
+
+**Optional add-on (external power)** - do this later, in this order: D1, D2, D3 (stripe toward the "K" mark on the silk), F1, C9, C10, C11, J3, JP2, then C8 (the long lead is plus), then U5.
+
+---
+
+## 8. First power-up (no antenna!)
+
+**Always use the dummy load. Never transmit with J1 open.**
+
+### 8a. Program the Pico first
+See Section 9. You can program with nothing else on the board; keep JP1 2-3 and JP2 open.
+
+### 8b. Set up for the test
+1. ☐ Dummy load (50 ohm) on **J1**.
+2. ☐ JP1 on **2-3**, JP2 **open**, J3 **empty**.
+3. ☐ GPS module can be left off for this test.
+4. ☐ RV1 fully toward the ground end (about 0 ohm wiper-to-ground, see Step 3).
+5. ☐ USB inline power meter between the cable and the board.
+
+### 8c. Check the quiet current
+1. ☐ Plug in USB. The meter should show about 5 V and roughly **60-120 mA** (my estimate: the Pico plus the GPS module if fitted; not measured). Write it down: this is your **baseline**.
+2. ☐ If it is **far higher** (above about 250 mA) or anything smells or gets warm, **unplug at once** and look for a solder bridge.
+
+### 8d. Set the bias (how the amplifier is "idled")
+The amplifier's gate gets its bias voltage **only while the firmware is transmitting** (the firmware drives pin GP15 high, "PA_EN"). That is a safety feature: between transmissions the bias drops to zero and the amp draws no idle current. So you set the bias *during* a transmission.
+
+The easiest way is the firmware's **CW test mode**, which sends a short message, waits about 30 seconds, and repeats, and does not need GPS (details in Section 9). Each message lasts several seconds, which is enough time to read the meters.
+
+1. ☐ Start the CW test mode. While a message is being sent (a few seconds), the USB current jumps a little.
+2. ☐ Put the multimeter (red probe) on RV1's **middle pin** and the black probe on ground. During a message it should show the bias voltage **Vb**, which starts at about **0 V**.
+3. ☐ During each message turn the trimmer **a very small amount** (about a quarter turn), and watch **both** the voltage and the USB current.
+4. ☐ **Target (SPICE): Vb about 1.9 V for the IRL510.** At that point the amplifier's own idle current is about **90 mA above your baseline (SPICE)**. Real parts differ - the FET threshold varies - so go by the current as well as the voltage.
+5. ☐ **Stop at about 150 mA above baseline.** Do not go higher: the FET gets hot for no benefit (SPICE: Vb 2.2 V gives about 275 mA idle and over a watt in the FET - "not recommended").
+6. ☐ If U6 becomes too hot to touch within 10-20 seconds, unplug and recheck the wiring and bias.
+7. ☐ The most the trimmer can ever give is about 2.6 V.
+
+### 8e. Look at the output
+- ☐ With a power meter or SDR you should see a signal near **28.1246 MHz** (28.126 MHz is the bottom of the WSPR window).
+- ☐ **What to expect (SPICE, ideal 5 V, Vb 1.9 V):** around **0.1 W (about +20 dBm)** with a realistic pin drive, up to ~0.5 W with an ideal strong drive. Harmonics: about -47 dBc at 2nd harmonic. For comparison, the usual amateur limit is -43 dBc, so it should pass, but only just - **this is a calculation, so measure the harmonics before going on the air.** Filter loss about 0.7 dB.
+
+---
+
+## 9. Programming the Pico and the GP15 "PA_EN" behaviour
+
+### The firmware
+Use the **wspramp-pa-en** branch of `pico-WSPR-tx-enhanced` (commit `a274d88`). It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. A ready build sits at
+`D:\repos\pico-WSPR-tx-enhanced\build-wspramp-pa-en\pico-wspr-tx-enhanced.uf2`
+(an untracked build folder - rebuild with the Pico SDK if it is gone).
+
+**Without this branch the amplifier has no bias**, because the older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
+
+### How to load it (about two minutes)
+1. ☐ Make sure **JP2 is open** and JP1 is on 2-3 (mode a).
+2. ☐ On the RP2350-Zero, **hold the BOOT button**, plug in USB, then release. A drive called **RP2350** appears on the computer.
+3. ☐ Drag the `.uf2` file onto that drive. It reboots by itself.
+4. ☐ Open a serial terminal on the new **USB serial** port.
+
+### Setting your callsign and options (serial terminal)
+- ☐ On the **first boot** the firmware has no saved settings, so it asks you for them automatically. Type each setting and press Enter:
+  `CALLSIGN YOURCALL`, `LOCATOR AB12`, `BAND 10`, then `EXIT`.
+- ☐ For the test mode of Section 8: `MODE CW`, then `TXFREQ 28126000` (in Hz - check what the terminal echoes back), then `EXIT`. CW test mode sends your callsign and locator, then waits 30 seconds, and repeats. It does not wait for GPS. To go back to normal: `MODE WSPR`.
+- ☐ If your GPS module is not fitted yet, `GPS OFF` stops it waiting. (Normal WSPR mode needs a GPS lock; see Troubleshooting.)
+- ☐ Other useful words: `RESET` (clear all settings), `REBOOT`.
+- *Uncertain:* the firmware's usual "hold the button at boot to re-enter settings" uses GPIO 21, which the RP2350-Zero does not break out. Re-entering the settings later on this board may need `RESET` from a fresh flash. This needs checking on real hardware.
+
+### What GP15 "PA_EN" does
+GP15 is the **amplifier enable** pin. The firmware now:
+- drives it **low from the very first moment** after boot (it is never left floating - the RP2350 has a known chip quirk, erratum E9, where a floating input can read as "high");
+- turns it **high about 1.5 ms before RF starts**, so the bias has settled;
+- turns it **low right after RF stops**, also if a transmission ends early, in CW mode between messages (it stays on for the whole of one CW message), and it is also forced low just before a watchdog reset.
+
+So the amp is enabled **only while transmitting**.
+
+---
+
+## 10. Safety notes
+
+- **Always transmit into a 50-ohm load or a proper antenna.** An open or shorted output can damage the FET.
+- U6 gets warm at 5 V and **hot at 9 V**: fit a clip-on TO-220 heatsink if you ever run the advanced 9 V option. Its metal tab is the drain - **do not touch the tab or let it touch other metal** while powered.
+- **Never close JP2 with USB plugged in.**
+- Observe the polarity of D1-D3, C8, U5, U6 and J3.
+- Keep all jumper changes with **everything unplugged**.
+- Use a **fuse-protected** external supply if you add one; the board's F1 and TVS diode D3 are a second line of protection. External supply: **5-9 V only**, never 12 V.
+- Wash your hands after handling leaded solder.
+- Check your own country's rules for power, harmonics and licence before transmitting on the air.
+- The **filter parts matter**: C4, C5, C6, L2, L3 are what keep the harmonics down. The ready-made 0.39 uH inductors (Bourns 8230-10-RC) and the three C0G capacitor values (120 pF, 180 pF, 120 pF) are the tested-in-SPICE set. Do not swap them for "close enough" values.
+
+---
+
+## 11. Troubleshooting
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| Nothing happens when USB is plugged in | Charge-only USB cable, a short, or a wrong jumper | Try a data cable; check JP1 is on 2-3, JP2 open; recheck the resistance test (Step 9). |
+| Computer does not see the **RP2350** drive | BOOT button not held while plugging in | Unplug, hold **BOOT**, plug in, release. Try another port. |
+| Current at power-up is very high | Solder bridge or a part in backwards | Unplug at once. Check C12-C15, U6's pins, and for a bridge near J1. |
+| **No output power** | Wrong firmware (PA_EN never goes high), bias at 0 V, or RV1 turned to the wrong end | Flash the **wspramp-pa-en** build; set Vb about 1.9 V **during** a transmission (Section 8d). |
+| Output very weak | Bias too low, C1 wrong (must be 1 nF for U6), L2/L3 or filter C values wrong | Re-check part values against the BOM. |
+| U6 gets too hot | Bias too high | Turn RV1 back until the idle current drops. |
+| Frequency is off | Pico crystal error (no GPS correction) | Use GPS (lock gives automatic correction), or adjust the `CALPPM` setting. |
+| WSPR mode never transmits | No GPS time, and the firmware's manual start button (GPIO 21) is not on this board (not tested - I have not run it on hardware) | Fit the GPS module and use `GPS ON`; use CW mode for bench testing. |
+| GPS never locks | No sky view, wrong wiring, no PPS | Take the board near a window; check TX/RX/PPS wiring on J2 (module TX goes to the Pico RX); allow up to several minutes on the first fix. |
+| Pico resets during transmit | Weak USB port or cable drops voltage | Use a better cable or a powered hub; try mode b. |
+| GPS lock is lost while transmitting | The 56th harmonic of 28.126 MHz lands near the GPS frequency and can desense the GPS | A note in the firmware says it keeps running on its own timer if the GPS pulse disappears. Keep the GPS module and its antenna a little away from the RF output and the filter. |
+
+---
+
+## 12. Advanced options (for later, not for the first build)
+
+| Option | What changes | Watch out for |
+|---|---|---|
+| **U3 instead of U6** (small TO-92 FET: T2N7002AK, BS170 or 2N7000) | Fit U3, leave U6 empty. **C1 = 220 pF.** | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic only about -41 to -43 dBc, which is marginal), and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Needs Vb about 2.2-2.5 V; RV1 must be trimmed per part. |
+| **External 5-9 V (mode b or c)** | Fit the 4b parts. | **Heatsink on U6** at 9 V (SPICE: 1.0-1.7 W in the FET). Mode c: USB **unplugged**. |
+| **0.33 uH inductors** (Bourns 78FR33K-RC) with 120/220/120 pF | Slightly lower loss, similar harmonics (SPICE). | Check the stock and the fit. |
+| **Other power FETs** (IRLZ44N, IRLB8721) | Same TO-220 footprint. | Different bias; re-trim and re-measure. |
+| **Self-wound L2/L3** | 11 turns on a T37-6 (red) toroid, about 0.36 uH | Hand-tuned; not recommended for beginners. |
+
+---
+
+## 13. Ways to make this even easier for beginners (proposals - nothing here has been changed)
+
+These are ideas for Robert to approve:
+
+1. **Pre-wound transformer.** Order or wind a finished LP1/LS1 so builders never wind a ring.
+2. **Pre-wound filter inductors.** Already done for L2/L3 (Bourns); keep them as the only choice.
+3. **Fewer options on the board.** Drop the unused U3 TO-92 footprint (or U6) so there is exactly one FET and no C1 rule.
+4. **A fixed bias.** Replace the trimmer RV1 with a fixed resistor pair (or a pre-set value) that gives Vb about 1.9 V, so no adjusting is needed; or add a simple **bias test point and a "key" jumper** so bias can be set without running firmware.
+5. **Socketed Pico.** Fit sockets (2x pin headers) so the module can be swapped or replaced without desoldering.
+6. **A real, named GPS module with a cable.** One part number and one connector.
+7. **A pre-assembled external-power daughter board** (or a plain USB-only version without the external power group), cutting the parts count by about a third.
+8. **Marked polarity:** bigger, bolder **+/K/stripe** marks on diodes, C8 and U5.
+9. **A ready-flashed Pico**, or a one-click UF2 download page with a short settings card.
+10. **A first-test card:** one printed page with the expected readings (USB baseline, Vb, idle current) once they have been measured on real hardware.
+11. **Pick RV1 and J1 part numbers** and put real MPNs on the board and in the kit.
+
+---
+
+## 14. Open items to confirm before this is a finished kit
+
+These are gaps found while writing this guide; none is fixed yet.
+
+- **LP1 / LS1:** turn count, wire size and winding method are not documented (Section 4c).
+- **RV1** (10 k horizontal trimmer) and **J1** (edge-mount SMA): exact part numbers not chosen or checked against the footprints.
+- **GPS module:** not named in the project; its VCC range and PPS pin were not checked.
+- **L1 (Fastron MECC-1R0M-01), L2/L3 stock, and the C0G capacitors:** stock lines marked "stock?" need a re-check.
+- **Everything performance-related is SPICE only** (bias, current, power, harmonics). The 2N7000 and IRL510 models are generic, not vendor models.
+- **The "hold button at boot" settings entry** uses GPIO 21, which the RP2350-Zero does not expose.
+- **Through-hole capacitors (C9-C15):** the C322 10 uF body is 4.07 mm thick against a 3.2 mm footprint outline. Check fit on the first board.
+- Two doc fields are out of date: the R4 MPN note still says "6.8 k" (it is now 2.2 k), and parts of `docs/REV1.2_POWER.md` still show older values (C2/C7 100 nF). The values in this guide follow the **schematic**.
+- No ham callsign appears anywhere in this guide on purpose - use your own.
