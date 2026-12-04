@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.5"
     },
-    "CreationDate": "2026-12-04T10:22:54-08:00"
+    "CreationDate": "2026-12-04T11:35:48-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "WSPRAmp-layout",
       "GUID": "57535052-416d-4702-9d6c-61796f75742e",
-      "Revision": "rev?"
+      "Revision": "1.2"
     },
     "Size": {
       "X": 101.05,

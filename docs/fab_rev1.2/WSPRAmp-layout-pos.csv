@@ -17,7 +17,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D1","1N5819","D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp",108.500000,-81.500000,0.000000,top
 "D2","1N5819","D_DO-41_SOD81_P2.54mm_Vertical_CathodeUp",107.500000,-94.600000,0.000000,top
 "D3","P6KE12A","D_DO-15_P2.54mm_Vertical_CathodeUp",101.500000,-81.500000,0.000000,top
-"F1","MF-R090 0.9A hold","Fuse_Bourns_MF-RHT050",123.000000,-81.500000,180.000000,top
+"F1","MF-R090 0.9A hold","Fuse_Bourns_MF-R090_P5.10mm",123.000000,-81.500000,180.000000,top
 "J1","Conn_Coaxial_Small","SMA_Edge_6.3mm",138.619000,-53.000000,-90.000000,top
 "J2","Conn_01x05","PinHeader_1x05_P2.54mm_Vertical",44.000000,-43.000000,90.000000,top
 "J3","EXT PWR 5-9V","PinHeader_1x02_P2.54mm_Vertical",131.000000,-81.500000,0.000000,top
