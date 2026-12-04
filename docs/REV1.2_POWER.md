@@ -112,7 +112,7 @@ JP1 pins: 1 = VIN (ext), 2 = VAMP (to L1), 3 = +5V. JP2: 1 = 5V_EXT (D2 cathode)
 No diode in the Pico's 5 V pin: D2 only blocks the regulator output; USB VBUS is not diode-dropped.
 
 ## Input protection chain
-J3 -> F1 (Bourns MF-R090 polyfuse, 0.9 A hold) -> D1 (1N5819, reverse-polarity) -> VIN, with D3 (P6KE12A TVS, 10.2 V standoff, 19.9 V clamp) and C8 100 uF / C9 100 nF on VIN.
+J3 -> F1 (Bourns MF-R090 polyfuse, 0.9 A hold) -> D1 (1N5819, reverse-polarity) -> VIN, with D3 (P6KE12A TVS, 10.2 V standoff, 11.4-12.6 V breakdown, 16.7 V clamp) and C8 100 uF / C9 100 nF on VIN.
 (Superseded: F1 is now MF-R090, 0.9 A hold.) The earlier 0.5 A part derated to ~0.41 A at 40 C against a worst simulated supply draw of ~0.3 A (TO-92 FET) / 0.55 A (TO-220 at 9 V), which is why it was upsized, see the U6 section.
 
 ## PA bias (idle current no longer tracks the rail)
@@ -126,7 +126,7 @@ v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **28
 | J3 | EXT PWR 5-9V, 1x02 2.54 mm | 1 VEXT, 2 GND | generic header |
 | F1 | MF-R090 (was MF-R050) | VEXT / VFUSE | Bourns MF-R090, DigiKey MF-R090-ND (stock not re-checked) |
 | D1 | 1N5819 | A VFUSE, K VIN | onsemi 1N5819G (DigiKey 1N5819GOS-ND, 34k) or Diodes 1N5819-T (1N5819DICT-ND, 23.6k) |
-| D3 | P6KE12A (was P6KE18A) | K VIN, A GND | Littelfuse P6KE12A, 600 W DO-15, 10.2 V standoff / 13.3-14.7 V breakdown / 19.9 V clamp - for a 5-9 V supply (9.9 V worst case). **DigiKey/Mouser stock not checked** |
+| D3 | P6KE12A (was P6KE18A) | K VIN, A GND | Littelfuse P6KE12A, 600 W DO-15, 10.2 V standoff / 11.4-12.6 V breakdown / 16.7 V clamp at 36.5 A (datasheet, 2026-12-04). For a 5-9 V supply only. **Never use 12 V or more** — D3 will conduct until F1 trips. Stock not re-checked. |
 | C8 | 100 uF 25 V | VIN / GND | Panasonic EEU-FR1E101, DigiKey P14413-ND ($0.48, 19.5k) |
 | C9 | 100 nF 50 V X7R radial, 2.54 mm pitch | VIN / GND | KEMET C315C104K5R5TA |
 | U5 | OKI-78SR-5/1.5-W36-C | 1 VIN, 2 GND, 3 +5V_REG | Murata, DigiKey 811-2196-5-ND (~$6); alternates Traco TSR 1-2450 (1951-2747-ND), Recom R-78E5.0-0.5, R-78B5.0-1.0 (Mouser 919-R-78B5.0-1.0, $10.44) |
@@ -182,7 +182,7 @@ core flux of the FT37-43 autotransformer; USB+external simultaneously (mode c ne
 `pcbway_production/` files are stale for rev 1.2 and must be regenerated.
 
 ## Supply range 5-9 V and the 5 V regulator (mode c)
-External supply is 5 to 9 V. Protection re-scoped: TVS D3 = P6KE12A (standoff 10.2 V > 9.9 V worst case; clamps at 19.9 V), C8 100 uF/25 V and C14 10 uF/25 V stay (>= 25 V vs 20 V clamp), C10/C12 are now 25 V through-hole parts (5 V rail; a 16 V radial ceramic is not a stock item).
+External supply is 5 to 9 V. Protection re-scoped: TVS D3 = P6KE12A (standoff 10.2 V > 9.9 V worst case; breakdown 11.4-12.6 V, clamps at 16.7 V), C8 100 uF/25 V and C14 10 uF/25 V stay (>= 25 V vs 16.7 V clamp), C10/C12 are now 25 V through-hole parts (5 V rail; a 16 V radial ceramic is not a stock item).
 **Mode b** works over the whole 5-9 V range (VAMP = Vext minus F1/D1 drops, ~0.5-0.7 V; the amp simply sees 4.5-8.5 V).
 **Mode c needs about 8 V or more at J3**: the OKI-78SR-5 needs Vin >= 7 V for a regulated 5 V, plus ~0.4 V (D1) and ~0.1-0.2 V (F1) drop = 7.6 V; use 8-9 V. At 5 V external the regulator cannot make 5 V (it passes ~VIN-1.x V): do not use mode c below 8 V; use mode b (Pico on USB) instead.
 
@@ -192,7 +192,7 @@ Pin orders:
 - U3 TO-92 footprint pads 1-3 = D, G, S (BS170 order). A 2N7000 (S, G, D) goes in turned 180 degrees. Silkscreened on the back.
 - U6 TO-220-3 pins 1-3 = G, D, S, tab = drain (IRL510PBF, IRLZ44N, IRLB8721 all G-D-S). The tab is at drain RF potential: use an insulated heatsink mount.
 No jumpers are needed because each footprint has its own correct pad-to-net mapping.
-Gate coupling C1 is 220 pF for the 2N7002/BS170 class; with the IRL510 (Ciss 250 pF) use 1 nF C0G (SPICE: 220 pF gives only 0.3-0.7 W; 1 nF is the knee).
+Gate coupling C1 is **1 nF** for the recommended U6 (IRL510) build, or **220 pF if U3 (BS170)** is fitted instead. The schematic value is written `1nF (220pF if U3)`. (SPICE: 220 pF with the IRL510 gives only 0.3-0.7 W; 1 nF is the knee.)
 Verified: DRC clean with U6 on the board, 0 unconnected.
 
 ## SPICE, TO-220 option (U6), 5 / 7 / 9 V rails
@@ -222,7 +222,7 @@ Status: DONE in firmware (commit a274d88 on branch `wspramp-pa-en`); merged toge
 - The IRL510-class SPICE model is a generic fit, not the Vishay model; GPIO drive is modelled as 30 ohm (ideal) - real pads are weaker, see the 100 ohm case.
 - The TO-220 footprint's heatsink/mechanical room (vertical, tab up, nothing within ~25 mm above U6) was checked only in the 3D render and DRC courtyards.
 - P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C7 (4.7 nF C0G) bulk-packaging DigiKey number not confirmed.
-- Firmware was only read (D:\repos\pico-WSPR-tx-enhanced and pico-wspr-n2gf-10m), not changed or built; GP15 handling is a recommendation.
+- Firmware on `pico-WSPR-tx-enhanced` branch `grokbot` (local, not pushed) now drives GP15 as PA_EN and parks GP6 low in `PioDCOStop` (commit `2de68de`). Compile-checked only, not flashed or hardware-tested.
 - The GPS module is a generic NEO-6M-type breakout: its VCC range and onboard regulator were not verified.
 
 ## Through-hole capacitors (all SMD capacitors replaced)
@@ -236,3 +236,22 @@ Rev 1.2 had seven chip capacitors (C9-C15). They are now all through-hole, so th
 Layout: pad 1 of each cap stayed where the old chip pad was, so the existing copper still lands on it; pad 2 (GND) sits on the ground pours. C13 moved down 0.6 mm, C14 and C15 moved to the left of the VAMP trunk (the C14/C15 spurs and one +5V spur were re-run); nothing else was rerouted. Board outline unchanged. DRC (with schematic parity) = identical to the previous baseline (10 `lib_footprint_mismatch` items, nothing else); ERC unchanged (19 / 2 / 15). Generator: `docs/thc_caps/thc_caps_pcb.py`.
 
 Notes: the 3D bodies were not checked; the C322 body is 4.07 mm thick against a 3.2 mm footprint outline (it fits inside the courtyard clearance next to it, but check when the board is built). X7R 10 uF loses about 20-30 % of its capacitance at 5 V bias; fine for bypass. The 100 nF X7R radial parts are low-frequency bypass only; the RF bypass is C2.
+
+## Follow-up (2026-12-04)
+
+Board files on `rev-1.2-power` (cleanup commit `528db03`): U3 = BS170, C1 = `1nF (220pF if U3)`,
+C3 = 33 pF, net `RF_DRV`, title block filled (rev 1.2, no callsign), silk reads
+**"10 m WSPR  rev 1.2"**, winding-start dots at pad 1 of LP1 and LS1. R1 stays **100 k**
+(LTspice: 22 k / 10 k cut U6 steady output about 16%). DRC on a scratch copy: 0 unconnected,
+0 schematic-parity, 10 baseline lib_footprint_mismatch. ERC: 15 lib_symbol_issues only.
+
+New fab outputs are in [docs/fab_rev1.2/](./fab_rev1.2/). The older [pcbway_production/](../pcbway_production/)
+(2026-09-10) and [dkred-export/](../dkred-export/) (2026-10-13) folders are **rev 1.1** and must
+not be used to order this board.
+
+F1 is specified as Bourns MF-R090 (Digi-Key MF-R090-ND). The current footprint
+(`Fuse_Bourns_MF-RHT050`) has slightly staggered pads and a courtyard smaller than the 11.7 mm
+body — confirm the fit, or straighten the footprint, before a large order. RV1 and J1 have
+beginner-friendly candidates in the manual BOM but are not locked to one MPN.
+
+R4 MPN on the PCB is `2.2 kohm 1/4 W`, matching the schematic.

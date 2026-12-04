@@ -1,0 +1,160 @@
+=== u6_100k_high  38.3s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      1.45291
+  i_peak_up      1.3671
+  i_steady       0.155446
+  pout_steady    0.125036
+  pout_up        1.43409
+  vb_wiper       1.9
+  vd_max         8.54431
+  vg_bias        1.9
+  vg_steady      1.95847
+  vrail_min      4.56413
+=== u6_100k_low  36.0s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      0.148133
+  i_peak_up      1.3671
+  i_steady       0.155446
+  pout_steady    0.125036
+  pout_up        1.43409
+  vb_wiper       1.9
+  vd_max         8.54431
+  vg_bias        1.9
+  vg_steady      1.95847
+  vrail_min      4.58987
+=== u6_22k_high  34.6s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      1.12535
+  i_peak_up      1.10905
+  i_steady       0.129992
+  pout_steady    0.104532
+  pout_up        1.43379
+  vb_wiper       1.9
+  vd_max         8.86064
+  vg_bias        1.9
+  vg_steady      1.90145
+  vrail_min      4.6624
+=== u6_22k_low  34.7s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      0.130029
+  i_peak_up      1.10905
+  i_steady       0.129992
+  pout_steady    0.104532
+  pout_up        1.43379
+  vb_wiper       1.9
+  vd_max         8.86064
+  vg_bias        1.9
+  vg_steady      1.90145
+  vrail_min      4.66728
+=== u6_10k_high  34.5s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      0.947885
+  i_peak_up      0.934131
+  i_steady       0.129671
+  pout_steady    0.104204
+  pout_up        1.43333
+  vb_wiper       1.9
+  vd_max         9.13898
+  vg_bias        1.9
+  vg_steady      1.90072
+  vrail_min      4.71563
+=== u6_10k_low  35.3s  meas=11 ===
+  i_bias         0.0924813
+  i_peak_dn      0.129683
+  i_peak_up      0.934131
+  i_steady       0.129671
+  pout_steady    0.104204
+  pout_up        1.43333
+  vb_wiper       1.9
+  vd_max         9.13898
+  vg_bias        1.9
+  vg_steady      1.90072
+  vrail_min      4.71976
+=== u3_100k_high  14.9s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.308408
+  i_peak_up      0.303985
+  i_steady       0.113711
+  pout_steady    0.117869
+  pout_up        1.34402
+  vb_wiper       2.2
+  vd_max         9.52396
+  vg_bias        2.2
+  vg_steady      2.23723
+  vrail_min      4.90748
+=== u3_100k_low  15.2s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.109062
+  i_peak_up      0.303985
+  i_steady       0.113711
+  pout_steady    0.117869
+  pout_up        1.34402
+  vb_wiper       2.2
+  vd_max         9.52396
+  vg_bias        2.2
+  vg_steady      2.23723
+  vrail_min      4.9088
+=== u3_22k_high  16.5s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.214945
+  i_peak_up      0.2125
+  i_steady       0.107708
+  pout_steady    0.108394
+  pout_up        1.37065
+  vb_wiper       2.2
+  vd_max         9.53009
+  vg_bias        2.2
+  vg_steady      2.20073
+  vrail_min      4.93552
+=== u3_22k_low  15.1s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.107706
+  i_peak_up      0.2125
+  i_steady       0.107708
+  pout_steady    0.108394
+  pout_up        1.37065
+  vb_wiper       2.2
+  vd_max         9.53009
+  vg_bias        2.2
+  vg_steady      2.20073
+  vrail_min      4.93625
+=== u3_10k_high  15.0s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.180783
+  i_peak_up      0.166439
+  i_steady       0.10742
+  pout_steady    0.107782
+  pout_up        1.32602
+  vb_wiper       2.2
+  vd_max         9.5137
+  vg_bias        2.2
+  vg_steady      2.2004
+  vrail_min      4.94577
+=== u3_10k_low  16.0s  meas=11 ===
+  i_bias         0.00222009
+  i_peak_dn      0.10742
+  i_peak_up      0.166439
+  i_steady       0.10742
+  pout_steady    0.107782
+  pout_up        1.32602
+  vb_wiper       2.2
+  vd_max         9.5137
+  vg_bias        2.2
+  vg_steady      2.2004
+  vrail_min      4.95007
+
+TABLE
+name       i_bias      vg_bias     vb_wiper     i_steady    vg_steady  pout_steady    i_peak_up    i_peak_dn    vrail_min      pout_up       vd_max
+u6_100k_high         0.092481          1.9          1.9      0.15545       1.9585      0.12504       1.3671       1.4529       4.5641       1.4341       8.5443
+u6_100k_low          0.092481          1.9          1.9      0.15545       1.9585      0.12504       1.3671      0.14813       4.5899       1.4341       8.5443
+u6_22k_high          0.092481          1.9          1.9      0.12999       1.9014      0.10453       1.1091       1.1253       4.6624       1.4338       8.8606
+u6_22k_low           0.092481          1.9          1.9      0.12999       1.9014      0.10453       1.1091      0.13003       4.6673       1.4338       8.8606
+u6_10k_high          0.092481          1.9          1.9      0.12967       1.9007       0.1042      0.93413      0.94789       4.7156       1.4333        9.139
+u6_10k_low           0.092481          1.9          1.9      0.12967       1.9007       0.1042      0.93413      0.12968       4.7198       1.4333        9.139
+u3_100k_high        0.0022201          2.2          2.2      0.11371       2.2372      0.11787      0.30398      0.30841       4.9075        1.344        9.524
+u3_100k_low         0.0022201          2.2          2.2      0.11371       2.2372      0.11787      0.30398      0.10906       4.9088        1.344        9.524
+u3_22k_high         0.0022201          2.2          2.2      0.10771       2.2007      0.10839       0.2125      0.21494       4.9355       1.3706       9.5301
+u3_22k_low          0.0022201          2.2          2.2      0.10771       2.2007      0.10839       0.2125      0.10771       4.9363       1.3706       9.5301
+u3_10k_high         0.0022201          2.2          2.2      0.10742       2.2004      0.10778      0.16644      0.18078       4.9458        1.326       9.5137
+u3_10k_low          0.0022201          2.2          2.2      0.10742       2.2004      0.10778      0.16644      0.10742       4.9501        1.326       9.5137
+TOTAL 306.5s

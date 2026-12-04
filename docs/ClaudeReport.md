@@ -16,7 +16,7 @@ what was not, and how to pick the work up again.
 - **5 cleanup items** (items 11-15).
 - Nothing was built or measured. All numbers below are from KiCad checks, hand tracing and SPICE
   with generic FET models.
-- Nothing in the repo was changed by the review, apart from adding this file.
+- Nothing in the repo was changed by the review itself, apart from adding this file. The Status column below was filled on 2026-12-04 (Pacific) after the approved fixes; schematic/PCB cleanup is commit `528db03`, firmware GP6 park-low is `2de68de` on branch `grokbot`.
 
 ## How it was checked
 
@@ -34,11 +34,11 @@ what was not, and how to pick the work up again.
 
 | # | Status | Finding |
 |---|---|---|
-| 1 | open | U3 is labelled with a part that does not exist in TO-92 |
-| 2 | open | R4 still says 6.8 k in the PCB's MPN field |
-| 3 | open | Transformer winding polarity is not marked anywhere |
-| 4 | open | Fab files in the repo are rev 1.1 |
-| 5 | open | D3's MPN text has the wrong voltages |
+| 1 | done — U3 value is BS170 in sch, PCB and the manual; Toshiba Sim fields kept for SPICE | U3 is labelled with a part that does not exist in TO-92 |
+| 2 | done — PCB R4 MPN is now "2.2 kohm 1/4 W"; other parity fields aligned; DRC parity is 0 | R4 still says 6.8 k in the PCB's MPN field |
+| 3 | done — silk dots at pad 1 of LP1 and LS1; manual 4c has a start/finish drawing. Turn count/wire still undocumented (not invented) | Transformer winding polarity is not marked anywhere |
+| 4 | done — silk says "rev 1.2"; new Gerbers/drills/BOM/pos in docs/fab_rev1.2/. pcbway_production/ and dkred-export/ left in place as rev 1.1 | Fab files in the repo are rev 1.1 |
+| 5 | done — Littelfuse P6KE12A figures confirmed (VR 10.2 V, VBR 11.4-12.6 V, VC 16.7 V); sch, PCB, REV1.2_POWER.md and the manual ("never use 12 V or more") updated | D3's MPN text has the wrong voltages |
 
 ### 1. U3 is labelled with a part that does not exist in TO-92
 
@@ -102,11 +102,11 @@ what was not, and how to pick the work up again.
 
 | # | Status | Finding |
 |---|---|---|
-| 6 | open | Supply current spike at key-up and key-down |
-| 7 | open | C1 is 220 pF on the schematic but the main build needs 1 nF |
-| 8 | open | F1, RV1 and J1 footprints are not checked against real parts |
-| 9 | open | L2 and L3 sit end to end on one axis |
-| 10 | open | Drain-feed trace runs under L2 on the bottom layer |
+| 6 | done (partial by design) — "RF before PA_EN" not adopted. LTspice R1 sweep kept R1 at 100 k (22 k/10 k cut U6 Pout ~16%). Firmware 2de68de parks GP6 low after PioDCOStop, which removes the key-down spike. Key-up ~1.37 A / 250 us remains | Supply current spike at key-up and key-down |
+| 7 | done — C1 value is "1nF (220pF if U3)" in sch, PCB, BOM and manual; Sim.Params stays C=1n | C1 is 220 pF on the schematic but the main build needs 1 nF |
+| 8 | partial — F1 is Bourns MF-R090 (DK MF-R090-ND): right part, but the MF-RHT050 footprint has staggered pads and a courtyard smaller than the 11.7 mm body (not straightened, to avoid a late layout change). RV1 candidate PT10LH05-103A2020-S (geometry matches); J1 is a SparkFun-style edge SMA, MPN not locked. BOM/manual list the candidates | F1, RV1 and J1 footprints are not checked against real parts |
+| 9 | not done — rotating L2 or L3 90° would break the short linear C4–L2–C5–L3–C6–J1 path and needs a large RF re-route. Left as is; measure coupling on the first board | L2 and L3 sit end to end on one axis |
+| 10 | not done — not a simple clean re-route around the filter; effect should be small (C2 bypass, top pour). Left as is | Drain-feed trace runs under L2 on the bottom layer |
 
 ### 6. Supply current spike at key-up and key-down
 
@@ -188,11 +188,11 @@ what was not, and how to pick the work up again.
 
 | # | Status | Finding |
 |---|---|---|
-| 11 | open | ERC reports 19 harmless errors. Add no-connect flags to the 16 unused GPIOs and J2 pin 4. Replace the hierarchical labels `PiGPIO4in` and `out` with local labels, since this is the root sheet. Two 0.0127 mm wire stubs also give "unconnected wire endpoint" warnings. |
-| 12 | open | The net `PiGPIO4in` is actually on GP6 (RZ1 pin 7). Rename it, for example `RF_DRV`. |
-| 13 | open | Stale SPICE text on the sheet: `K1 LP LS 0.998` (the parts are LP1 and LS1), `.model VN66AF`, `.param RV 500k`, `.param ALPHA`, `.tran` and `.meas` lines. |
-| 14 | open | C3 is 32 pF, which is not a standard value. The manual already says to buy 33 pF. |
-| 15 | open | The title block is empty (no title, date or revision). |
+| 11 | done — 17 no-connects added; hierarchical labels converted to local; two 1.27 mm dangling stubs removed (they were not 0.0127 mm). ERC is 15 lib_symbol_issues only | ERC reports 19 harmless errors. Add no-connect flags to the 16 unused GPIOs and J2 pin 4. Replace the hierarchical labels `PiGPIO4in` and `out` with local labels, since this is the root sheet. Two 0.0127 mm wire stubs also give "unconnected wire endpoint" warnings. |
+| 12 | done — net renamed RF_DRV on schematic and PCB | The net `PiGPIO4in` is actually on GP6 (RZ1 pin 7). Rename it, for example `RF_DRV`. |
+| 13 | done — stale SPICE sheet text removed | Stale SPICE text on the sheet: `K1 LP LS 0.998` (the parts are LP1 and LS1), `.model VN66AF`, `.param RV 500k`, `.param ALPHA`, `.tran` and `.meas` lines. |
+| 14 | done — C3 value is 33 pF in sch, PCB, BOM and manual | C3 is 32 pF, which is not a standard value. The manual already says to buy 33 pF. |
+| 15 | done — title WSPRAmp, date 2026-12-04, rev 1.2, comment "10 m WSPR transmitter"; no callsign | The title block is empty (no title, date or revision). |
 
 Other tool output, no action needed unless tidying:
 
@@ -286,3 +286,57 @@ Amplifier netlist as generated by [wspr_sim.py](../sim/wspr_sim.py), with these 
 - Drive: 0 V until t0, then a 3.3 V square wave at 28.1246 MHz through 100 ohm and C1, then held
   at 3.3 V after t1.
 - U6 case: t0 = 20 us, RF for 450 us, 400 us tail. U3 case: RF for 150 us, 150 us tail.
+
+## Follow-up (2026-12-04)
+
+Work applied on branch `rev-1.2-power` (owner-approved, keep it simple for a first build). Firmware
+change is local on `pico-WSPR-tx-enhanced` branch `grokbot` only; nothing was pushed.
+
+### ERC / DRC counts
+
+| | ERC | DRC |
+|---|---|---|
+| At review (`96dfdf9`) | 36 (19 pin_not_connected, 2 unconnected_wire_endpoint, 15 lib_symbol_issues) | 10 lib_footprint_mismatch (baseline) plus schematic-parity field differences |
+| After cleanup (`528db03`) | 15 (lib_symbol_issues only) | 10 lib_footprint_mismatch, 0 unconnected, 0 parity |
+
+Checks were run with `kicad-cli` on a scratch copy of the project (in-place DRC rewrites `.kicad_pro`).
+
+### R1 key-up / key-down sweep (LTspice, gear, reltol=1e-5)
+
+R1 was swept at 100 k, 22 k and 10 k for U6 (C1=1 nF, Vb=1.9 V) and U3 (C1=220 pF, Vb=2.2 V),
+park-high and park-low after RF. Bias still sets correctly in every case (`vg_bias` = Vb).
+
+| Case | i_bias | i_steady | Pout_steady | i_peak_up | i_peak_dn | vrail_min |
+|---|---:|---:|---:|---:|---:|---:|
+| U6 100k, park high | 0.0925 A | 0.155 A | 125 mW | 1.367 A | 1.453 A | 4.56 V |
+| U6 100k, park low | 0.0925 A | 0.155 A | 125 mW | 1.367 A | 0.148 A | 4.56 V |
+| U6 22k | | | 105 mW (−16%) | 1.11 A | | |
+| U6 10k | | | 104 mW (−17%) | 0.93 A | | |
+| U3 100k, park high | 2.2 mA | | 118 mW | 0.304 A | 0.308 A | |
+| U3 100k, park low | | | 118 mW | | 0.109 A | |
+| U3 22k / 10k | | | 108 mW | smaller | | |
+
+**Decision: keep R1 = 100 k.** 22 k and 10 k cut the key-up spike but drop U6 steady output about
+16%, which fails the "no downside / steady output unchanged" test. Parking GP6 low (firmware
+`2de68de`) essentially removes the key-down spike at 100 k. The remaining key-up burst (~1.37 A
+for ~250 us, rail to 4.56 V) is not judged destructive. "Start RF before PA_EN" was not adopted.
+Log: [review_fixes/r1_spike_sim.txt](./review_fixes/r1_spike_sim.txt).
+
+### Fab and renders
+
+- New outputs: [fab_rev1.2/](./fab_rev1.2/) (Gerbers, PTH/NPTH drills, BOM, positions). Generated
+  2026-12-04 Pacific from the cleaned board. Drill tools include 0.30, 0.71, 1.10 and 1.20 mm.
+- Leave [pcbway_production/](../pcbway_production/) (2026-09-10) and [dkred-export/](../dkred-export/)
+  (2026-10-13) in place; they are **rev 1.1** and must not be used to order this board.
+- Before/after PCB renders: [review_fixes/pcb_before_front.png](./review_fixes/pcb_before_front.png)
+  (commit `d4e0942`) and [review_fixes/pcb_after_front.png](./review_fixes/pcb_after_front.png).
+
+### Still for Robert to decide
+
+- Whether to straighten the F1 footprint (in-line 5.1 mm pads and an 11.7 mm courtyard, short
+  pad-2 re-route) before a board order.
+- Lock or change the RV1 and J1 candidate part numbers after checking stock and drawings.
+- Confirm LP1/LS1 turn count and wire (still unknown; not invented).
+- Merge `grokbot` (`2de68de`) into firmware `main` only after a hardware test. UF2:
+  `D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`, SHA-256
+  `5CAA93DE30CDE417F7020596E2FFD561F9E792C9C1AA3AF35C89C123C25D4BA6` (compile-checked, not flashed).
