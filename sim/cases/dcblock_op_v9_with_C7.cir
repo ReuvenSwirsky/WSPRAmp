@@ -1,0 +1,38 @@
+* DC operating point, real WSPRAmp rev1.2 nets: v9_with_C7
+Vsup vin 0 9
+Rsup vin vin2 0.05
+Cpa vin2 0 1e-07
+Cbulk vin2 bx 1e-4
+Rbulk bx 0 0.3
+L1 vin2 n5 1u Rser=0.05
+C2 n5 0 1e-08
+LP1 n5 nd 2.5u Rser=0.05
+LS1 nd n7 2.5u Rser=0.05
+R3 c3b nd 100
+C3 n5 c3b 33p
+C7 n7 n7x 4.7e-9
+Lc7 n7x n7a 1n
+C4 n7a 0 1.2e-10
+L2 n7a n8 3.9e-07 Rser=0.03
+C5 n8 0 1.8e-10
+L3 n8 out 3.9e-07 Rser=0.03
+C6 out 0 1.2e-10
+Rload out nload 50
+Vmeter nload 0 0
+* bias network: GP15 3.3 V, R4 2.2k, RV1 10k (wiper set for Vb ~ 1.9 V), R1 100k to gate, C1 to RF drive (open at DC)
+Vgp15 gp 0 3.3
+R4 gp w 2.2k
+Rrv w 0 3.0k
+R1 g w 100k
+C1 drvr g 1e-09
+Rdrv drvr 0 100
+.model MBIG VDMOS(Vto=1.5 Kp=1.2 Rd=0.25 Rs=0.08 Rg=5 Cgdmax=45p Cgs=210p Cjo=80p Rb=0.4)
+M1 nd g 0 0 MBIG
+.dc Vsup 0 9 9
+.meas dc iload FIND I(Vmeter) AT=9
+.meas dc vout FIND V(out) AT=9
+.meas dc vdrain FIND V(nd) AT=9
+.meas dc isup FIND -I(Vsup) AT=9
+.end
+
+

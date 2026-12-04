@@ -137,6 +137,7 @@ positions, zip). Drill table: 0.71 mm x 2 (F1), unchanged tool set.
 - BOM: C2 = C317C103K5R5TA; RV1 is the 6 mm RM065 type (RKT6V-10K) with the PT10LH01 / PT10LH02 / PT6KH "do not fit" warning, and PTN10-C10HB20 as the 10 mm alternate;
   J1 = CONSMA003.062, SparkFun PRT-14084 alternate; F1 footprint fixed.
 - LP1/LS1: no turn count; Robert's winding guide is coming.
+- DC block: C7 called out in the BOM row, Section 8 and Section 10 (a dummy load or DC-shorted antenna loads the supply without it).
 - Board picture updated to the final layout; open items refreshed.
 
 ## 7. RV1 sourcing (6 mm RM065 / 5x5 mm triangle, 10 k)
@@ -184,3 +185,24 @@ Named BOM part: **SR Passives RKT6V-10K**. Alternate: Same Sky PTN10-C10HB20. Di
 - Nothing measured on hardware; all performance numbers are SPICE with generic FET models.
 - Distributor stock changes daily; "stock?" lines in the manual need a re-check at order time.
 - J1 was checked against drawings, not with a physical connector in the board. RV1's 6 mm RM065 type was measured by Robert in a Bojack kit and matches the drawing; the catalog parts (RKT6V-10K, LCSC C5205021) were checked against the same RM065 drawing, not by plugging a TME/LCSC bag into the board.
+
+## 10. DC block check (C7) - requested by Robert (t596u / t597u / t601u)
+
+**Result: rev 1.2 already has the DC block. No second capacitor was added; the board and schematic are unchanged from `1df1d36`.**
+
+- **Part:** C7, 4.7 nF C0G/NP0, 50 V, KEMET C322C472J5G5TA, radial, `C_Disc_D10.5mm_W5.0mm_P5.00mm` (5.08 mm pitch), at (81.0, 58.6) mm on F.Cu. It is the port of `c995b5d`, which put a cap in the same spot (10 nF on rev 1.1). `c995b5d` was not merged because it only touches the rev 1.1 .kicad_pcb/.kicad_sch and rev 1.2 already has the equivalent.
+- **Where:** series between LS1 pin 2 (`Net-(C7-Pad1)`, 9.5 mm of 0.5 mm track) and the L2/C4 node (`Net-(C4-Pad1)`). LS1 pin 1 is `/FET_D`; L2 pin 1 is `Net-(C5-Pad1)`; L3 pin 1 is `/out` = J1 centre.
+- **DC paths from the supply to J1 centre (traced on the board nets):** supply -> L1 -> `Net-(C2-Pad1)` -> LP1 -> `/FET_D` -> LS1 -> **C7** -> L2 -> L3 -> `/out`. This is the only path. The bias network (R4, RV1, R1) only reaches the FET gate via C1 and R1; the R3/C3 feedback returns to `/FET_D`. None of them touches `/out`. L2 and L3 are DC shorts, so C7 is the only DC barrier. With C7 fitted, J1 sees no DC.
+- **SPICE DC operating point (LTspice 26, rev 1.2 nets, 50 ohm at J1, gate bias on):**
+
+| Case | Supply | DC current into 50 ohm | DC at J1 | Supply current |
+|---|---|---|---|---|
+| Before (C7 shorted) | 5 V | **99.2 mA** | 4.96 V | 193 mA |
+| After (C7 4.7 nF fitted) | 5 V | **0 A** (2e-20) | 0 V | 94 mA (idle bias) |
+| Before (C7 shorted) | 9 V | **178.8 mA** | 8.94 V | 273 mA |
+| After (C7 4.7 nF fitted) | 9 V | **0 A** (4e-20) | 0 V | 94 mA |
+| After, C7 = 10 nF | 5 V | 0 A | 0 V | 94 mA |
+
+- **Filter effect of C7 (small-signal, 50/50, 10 nH lead):** insertion loss at 28.1246 MHz 0.151 dB (4.7 nF), 0.143 dB (10 nF), 0.136 dB (C7 shorted). H2 31.0 dB and H3 50.7 dB of attenuation are the same in all three cases. So 4.7 vs 10 nF changes nothing measurable.
+- **Verification (committed files, scratch copy, KiCad 10.0.5):** ERC 15 `lib_symbol_issues` (baseline); DRC with schematic parity 0 errors, 0 unconnected, 0 parity, 10 `lib_footprint_mismatch` warnings (baseline). The nearest other-net copper to the C7 nets on F.Cu is 0.75 mm (netclass clearance 0.2 mm); none on B.Cu within 2 mm (ground pour clearance is checked by DRC).
+- **Not measured on hardware.** Bench check: dummy load on J1, supply current should stay at the idle value with no RF.

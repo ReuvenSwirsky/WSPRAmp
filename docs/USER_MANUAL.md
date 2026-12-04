@@ -88,7 +88,7 @@ All capacitors on this board are **through-hole** (hand-solderable; C9-C15, whic
 | C3 | 1 | 33 pF C0G, 100 V, radial (schematic says 32 pF; 33 pF is the standard value) | KEMET C317C330J1G5TA | M (seen, ~2,100); DK **stock?** | |
 | C4, C6 | 2 | 120 pF C0G, 100 V, radial | KEMET C317C121J1G5TA | M 80-C317C121J1G5TA (seen, ~240); DK **stock?** | |
 | C5 | 1 | 180 pF C0G, 100 V, radial | KEMET C317C181J1G5TA | DK 399-9761-ND (seen, ~430) | |
-| C7 | 1 | 4.7 nF C0G, 50 V, radial | KEMET C322C472J5G5TA | DK reel version 399-C322C472J5G5TA7301CT-ND (seen); bulk number **stock?** | DC-blocking capacitor. |
+| C7 | 1 | 4.7 nF C0G, 50 V, radial | KEMET C322C472J5G5TA | DK reel version 399-C322C472J5G5TA7301CT-ND (seen); bulk number **stock?** | **DC block:** series capacitor between the transformer (LS1) and the filter. **Always fit it** - without it a dummy load or a DC-shorted antenna would load the supply (see Section 10). |
 | C12, C14 | 2 | 10 uF 25 V X7R, radial, 5.08 mm pitch | KEMET C322C106K3R5TA | DK 399-13968-ND (seen, ~6,700) | **Through-hole** (rev 1.2 uses no chip caps). |
 | C13, C15 | 2 | 100 nF 50 V X7R, radial, 2.54 mm pitch | KEMET C315C104K5R5TA | DK 399-C315C104K5R5TA-ND (seen, ~1,000); M 80-C315C104K5R5TA showed 0 stock | |
 | R1 | 1 | 100 k, 1/4 W axial resistor | Yageo CFR-25JB-52-100K | DK 100KQBK-ND - **stock?** | |
@@ -224,6 +224,8 @@ Follow the white outlines (silkscreen) on the board.
 
 **Always use the dummy load. Never transmit with J1 open.**
 
+The dummy load is only safe because **C7** (the DC block) is fitted: C7 is the one capacitor that stops DC reaching J1. Without it, a dummy load or a DC-shorted antenna loads the supply.
+
 ### 8a. Program the Pico first
 See Section 9. You can program with nothing else on the board; keep JP1 2-3 and JP2 open.
 
@@ -308,6 +310,7 @@ The order is: **RF on first**, wait about 1.5 ms for C1 and the gate to settle, 
 ## 10. Safety notes
 
 - **Always transmit into a 50-ohm load or a proper antenna.** An open or shorted output can damage the FET.
+- **Never leave out C7 (the DC block, 4.7 nF C0G).** L2 and L3 are DC shorts to the SMA centre pin, so without C7 the supply sees the dummy load or a DC-shorted antenna through L1, LP1, LS1, L2 and L3. SPICE, 5 V supply, 50 ohm load, bias on: **0.099 A of DC into the load without C7 (0.18 A at 9 V); 0 A with C7.** C7 costs about 0.01 dB of output.
 - U6 gets warm at 5 V and **hot at 9 V**: fit a clip-on TO-220 heatsink if you ever run the advanced 9 V option. Its metal tab is the drain - **do not touch the tab or let it touch other metal** while powered.
 - **Never close JP2 with USB plugged in.**
 - Observe the polarity of D1-D3, C8, U5, U6 and J3.

@@ -1,0 +1,16 @@
+* output filter + C7, 50 ohm source / 50 ohm load, rev1.2 values, 10nH lead on C7
+Vin in 0 AC 1
+Rs in n7 50
+C7 n7 n7x 1e-8
+Lc7 n7x n7a 10n
+C4 n7a 0 1.2e-10
+L2 n7a n8 3.9e-07 Rser=0.03
+C5 n8 0 1.8e-10
+L3 n8 out 3.9e-07 Rser=0.03
+C6 out 0 1.2e-10
+Rload out 0 50
+.ac list 28.1246Meg 56.2492Meg 84.3738Meg
+.meas ac g1 FIND mag(V(out)) AT=28.1246Meg
+.meas ac g2 FIND mag(V(out)) AT=56.2492Meg
+.meas ac g3 FIND mag(V(out)) AT=84.3738Meg
+.end
