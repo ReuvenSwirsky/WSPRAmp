@@ -23,7 +23,7 @@
 "R1","100k","Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal","Yageo CFR-25JB-52-100K (100 kohm 1/4 W)","1"
 "R3","100","Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal","Yageo CFR-25JB-52-100R (100 ohm 1/4 W)","1"
 "R4","2.2k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical","Yageo CFR-25JB-52-2K2 (2.2 kohm 1/4 W)","1"
-"RV1","10k","WSPRAmp:Potentiometer_Trimmer_Horizontal_Triangle_P5.00mm_H5.00mm","10k trimmer, 10 mm, side adjust, 5x5 mm pin triangle (e.g. Same Sky PTN10-C10HB20)","1"
+"RV1","10k","WSPRAmp:Potentiometer_Trimmer_Horizontal_Triangle_P5.00mm_H5.00mm","10k (103) 6 mm open-frame horizontal carbon trimmer, RM065 type, 5x5 mm pin triangle, 0.8 mm pins (e.g. SR Passives RKT6V-10K); alt. Same Sky PTN10-C10HB20 (10.3 mm body)","1"
 "RZ1","RP2350-Zero","WSPRAmp:RP2040-Zero_Headers_P2.54mm","Waveshare RP2350-Zero (SKU 29361), headers fitted","1"
 "U3","BS170","Package_TO_SOT_THT:TO-92","onsemi BS170 (TO-92, pins D-G-S); fit only if U6 is not fitted","1"
 "U5","OKI-78SR-5/1.5-W36-C","Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical","Murata OKI-78SR-5/1.5-W36-C (DigiKey 811-2196-5-ND); alternates: Traco TSR 1-2450, Recom R-78E5.0-0.5 / R-78B5.0-1.0","1"

@@ -1482,7 +1482,7 @@
 				)
 			)
 		)
-		(property "MPN" "10k trimmer, 10 mm, side adjust, 5x5 mm pin triangle (e.g. Same Sky PTN10-C10HB20)"
+		(property "MPN" "10k (103) 6 mm open-frame horizontal carbon trimmer, RM065 type, 5x5 mm pin triangle, 0.8 mm pins (e.g. SR Passives RKT6V-10K); alt. Same Sky PTN10-C10HB20 (10.3 mm body)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
