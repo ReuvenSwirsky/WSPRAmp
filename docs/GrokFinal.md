@@ -25,9 +25,9 @@ RV1 and J1 footprints were not touched by anyone and stay as they are.
 | 8 | F1 footprint: pads 5.24 mm apart, "fits"; body skewed about 13 deg | **REVISE (fixed)** | Bourns MF-R090 drawing: in-line leads, C = 5.1 mm nominal (+/-0.7), A = 11.7 mm max, E = 3.1 mm max, lead 0.51 mm. The old `Fuse_Bourns_MF-RHT050` had pad 2 offset 1.2 mm in Y and an 8.9 x 2.7 mm courtyard, smaller than the body. Claude was right that it could be forced in, but a beginner kit should have the part sit straight. | New `WSPRAmp:Fuse_Bourns_MF-R090_P5.10mm` (pads 1.71 mm / drill 0.71 mm at 5.10 mm, courtyard 12.2 x 3.6 mm); F1 pad 2 moved from (117.9, 80.3) to (117.9, 81.5); the 3-segment VFUSE track became one straight 0.6 mm track from D1 pad 2. Netlist unchanged (pad-by-pad compare: 0 differences). |
 | 9 | Coupling k between LP1/LS1 and filter: 0.0005-0.0015, at most 0.1 dB | **KEEP (accepted, no action)** | Below the filter's own 0.74 dB tolerance spread. | none |
 | 15 | PCB file has no title block | **REVISE (fixed)** | Fab outputs should carry the revision. | PCB title block: WSPRAmp, 2026-12-04, rev 1.2, "10 m WSPR transmitter" (no callsign). |
-| Seq. | Swap order to RF first, then PA_EN (`keyup_seq_sim`) | **KEEP PA_EN-first (Claude's proposal not adopted)** | Verified Claude's sim exactly: PA_EN-first key-up peak 1.37 A, rail dip to 4.56 V, gate overshoot 6.70 V; RF first +2 us: 0.131 A, 4.96 V, gate 2.37 V. The spike is real, but it lasts well under 1 ms, sits inside the IRL510's 5.6 A continuous / 20 A pulsed rating, and the USB rail stays above 4.5 V. PA_EN-first is the specified, documented sequence (bias settled before RF; never RF into an unbiased amp) and both were hardware-untested. Picked the documented order; RF-first is a one-line change (`PioDCOStart` before `gpio_put(PA_EN,1)` in `TxChannelStart`) if the bench shows the spike matters. | Manual Section 9 describes the order and the burst. |
+| Seq. | Swap order to RF first, then PA_EN (`keyup_seq_sim`) | **REVISE (RF-first adopted, commit `ea6115b`)** | Claude's sim was verified: PA_EN-first key-up peak 1.37 A, rail dip to 4.56 V, gate overshoot 6.70 V; RF first +2 us: 0.131 A, rail 4.96 V, no overshoot. RF first +500 us (already run): 0.128 A, rail 4.96 V. Robert decided to switch after those numbers. Firmware now does `PioDCOStart`, wait 1.5 ms, then PA_EN high. Stop order is unchanged (RF off / GP6 parked low, then PA_EN low). CW uses the same on/off order on each element (off-to-on only, so a dash is not stretched by 1.5 ms per bit). | Firmware `ea6115b`; manual Section 9 |
 | Park-low | GP6 parked low at stop | **KEEP** | Stop-side spike 1.453 A to 0.148 A (SPICE). | none (already in `2de68de`) |
-| CW | CW keys the DCO with PA_EN held high, so every dot/dash gets the key-up burst (not simulated) | **KEEP as open item** | Same burst per element; harmless by the numbers above, but not simulated in CW timing. | Open items; manual Section 9 note |
+| CW | CW keys the DCO with PA_EN held high, so every dot/dash gets the key-up burst (not simulated) | **REVISE (fixed in `ea6115b`)** | Each element is now RF first, 1.5 ms settle, then PA_EN; at the end of the element RF off, then PA_EN low. Consecutive 1-bits stay keyed so a dash is not lengthened by 1.5 ms per bit. | `cw_beacon.c` |
 | Docs | Stale statements ("not pushed", 16%, 125 mW / 0.155 A, 121 mW / 0.150 A, 250 us) | **REVISE** | Corrected or annotated. | REV1.2_POWER.md, GrokReport.md header, manual |
 | Order | "Order a prototype: yes" | **KEEP** | DRC/ERC clean, footprints checked below. One prototype batch first, not a kit run. | none |
 
@@ -42,13 +42,15 @@ Fetched origin; two new remote commits on `origin/grokbot` were reviewed and mer
 | `b38be93` | RP2350 watchdog-reset detection uses `POWMAN_CHIP_RESET_HAD_WATCHDOG_RESET_PSM_BITS` | **REVISE** (`eef2000`) | That name does not exist in Pico SDK 2.2.0 (only `..._RSM_BITS`, bit 28), so the build failed. `eef2000` uses the PSM name if defined, else RSM. Same bit, same behaviour. |
 | `97d1664` | Merge of origin/grokbot into grokbot | - | Clean auto-merge. |
 
-Sequencing re-checked in the merged code: `TxChannelStart`: PA_EN high, `sleep_us(1500)`, `PioDCOStart`.
-`TxChannelStop`: `PioDCOStop` (parks GP6 low), then PA_EN low. CW: PA_EN high + settle, keyed by
-`PioDCOStart/Stop`, then stop and PA_EN low. Matches the specification.
+Sequencing in `ea6115b`: `TxChannelStart`: `PioDCOStart`, `sleep_us(1500)`, then PA_EN high.
+`TxChannelStop`: `PioDCOStop` (parks GP6 low), then PA_EN low. CW: the same RF-first / PA-last
+order on each off-to-on and on-to-off edge.
 
 UF2 (compile-check only, 0 warnings, not hardware-tested):
-`D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`, 234,496 bytes,
-SHA-256 `107186DCA327A63F43985F8ED87F31007CE87FF405FFE6FD083DD85CB273AC15`.
+`D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`, also
+`/workspace/firmware/pico-wspr-tx-enhanced-grokbot-ea6115b.uf2`, 234,496 bytes,
+SHA-256 `14904F8168378E520072F9B3A1D4B8366240F4A51E2087DC3A3A1FB39EF348D5`.
+Pushed to origin `grokbot` as `eef2000..ea6115b` (fast-forward, not `main`, not upstream).
 
 ## 3. Standard values and parts (all E12/E24, all buyable)
 
@@ -66,7 +68,7 @@ SHA-256 `107186DCA327A63F43985F8ED87F31007CE87FF405FFE6FD083DD85CB273AC15`.
 | R1 | 100 k | E12 | Yageo CFR-25JB-52-100K | 1/4 W | 12.7 |
 | R3 | 100 ohm | E12 | Yageo CFR-25JB-52-100R | 1/4 W | 12.7 |
 | R4 | 2.2 k | E12 | Yageo CFR-25JB-52-2K2 | 1/4 W | 2.54 upright |
-| RV1 | 10 k | E12 | 10 mm side-adjust, 5x5 mm triangle (e.g. Same Sky PTN10-C10HB20; Piher PT10LH05-103A2020-S) | - | 5.0 / 5.0 |
+| RV1 | 10 k (103) | E12 | 6 mm RM065-type open-frame horizontal carbon, 5x5 mm triangle, 0.8 mm pins: **SR Passives RKT6V-10K** (alt. Same Sky PTN10-C10HB20, 10.3 mm body) | 0.1 W carbon | 5.0 / 5.0 |
 | L1 | 1 uH | E12 | Fastron MECC-1R0M-01 | 1.8 A | 15.24 |
 | L2, L3 | 0.39 uH | E12 | Bourns 8230-10-RC (0.39 uH +/-10%, Q 30, 640 mA, SRF 380 MHz) | - | 15.24 (leads bent) |
 | LP1/LS1 | 2.5 uH target | wound | Fair-Rite 5943000201 (FT37-43), winding guide from Robert | - | - |
@@ -105,7 +107,7 @@ schematic and PCB `MPN` fields and in `fab_rev1.2/WSPRAmp-layout-bom.csv`.
 | LP1/LS1 | WSPRAmp bifilar FT37-43 | FT37 9.5 mm OD | **OK** (winding per Robert's guide) |
 | J2, J3, JP1, JP2 | PinHeader 2.54, drill 1.0 | 0.64 mm square pins | **OK** |
 | RZ1 | RP2040-Zero_Headers (same outline as RP2350-Zero) | 2.54 mm headers | **OK** |
-| RV1 | Triangle P5.00 H5.00, drill 1.0 (**not changed**) | Same Sky PTN10-C10HB20: 5 x 5 mm triangle matches; maker hole 1.3 mm vs board 1.0 mm (leads about 1.0 mm); body 10.3 mm vs 7.4 mm courtyard | **OK geometry; 2 open items** (hole fit; clearance to R4 at 89.5, 84.3) |
+| RV1 | Triangle P5.00 H5.00, drill 1.0 (**not changed**) | Robert measured his generic 6 mm RM065/WH06 (Bojack kit, 103 = 10k, crimped 0.8 mm pins): they fit the 5x5 mm triangle (pad1 (0,0), wiper (5,2.5), pad3 (0,5)). The RM065 drawing (Electrokit / Runtron) shows the same 5x5 mm triangle, 0.8 mm pins and 1.0 +0.2/-0.0 mm holes; body 6.4 mm inside the 7.4 mm courtyard. **Confirmed for the 6 mm type.** The 10 mm PTN10-C10HB20 alternate still has a 1.3 mm maker hole and a 10.3 mm body (check R4 if that part is used). |
 | J1 | SMA_Edge_6.3mm (**not changed**) | CONSMA003.062: 1.52 x 4.06 mm pads, 2.54 mm pitch, 3 top + 2 bottom grounds, 0.062" board | **OK (exact match)**; SparkFun PRT-14084 confirmed alternate; Adafruit 1865 unconfirmed |
 | H1-H4 | M2 holes 2.2 | - | **OK** |
 
@@ -127,27 +129,58 @@ positions, zip). Drill table: 0.71 mm x 2 (F1), unchanged tool set.
 
 ## 6. Manual changes (`docs/USER_MANUAL.md` / `.pdf`, 15 pages)
 
-- Firmware now `eef2000`; UF2 SHA-256 `107186DC...`; factory defaults listed (10 m, WSPR, hop ON, every slot).
+- Firmware now `ea6115b` (RF-first then PA_EN); UF2 SHA-256 `14904F81...`; factory defaults listed (10 m, WSPR, hop ON, every slot).
 - **Hop is ON by default**; how to turn it off (`FREQHOP OFF`, then `EXIT`).
 - Every-slot default and `SLOTSKIP n`; U3 builders use `SLOTSKIP 1`-`4`; v14 migration resets SLOTSKIP to 0.
 - PA_EN/RF order and the short key-up burst described.
 - Supply: **regulated 5-9 V, measure under 10 V with nothing connected, never 12 V or more**.
-- BOM: C2 = C317C103K5R5TA; RV1 wording with the PT10LH01 / PT10LH02 / PT6KH "do not fit" warning;
+- BOM: C2 = C317C103K5R5TA; RV1 is the 6 mm RM065 type (RKT6V-10K) with the PT10LH01 / PT10LH02 / PT6KH "do not fit" warning, and PTN10-C10HB20 as the 10 mm alternate;
   J1 = CONSMA003.062, SparkFun PRT-14084 alternate; F1 footprint fixed.
 - LP1/LS1: no turn count; Robert's winding guide is coming.
 - Board picture updated to the final layout; open items refreshed.
 
-## 7. Open items (for Robert)
+## 7. RV1 sourcing (6 mm RM065 / 5x5 mm triangle, 10 k)
 
-1. **Prototype fit checks:** F1 on the new footprint; RV1 leads in the 1.0 mm holes and body clearance to R4; C10/C12/C14 next to the 100 nF parts.
+Robert measured his trimmers: generic 6 mm open-frame horizontal carbon (blue/white, RM065/WH06 type, Bojack 300-pc kit, 103 = 10k), crimped/kinked 0.8 mm pins. They fit the existing footprint (pad1 (0,0), wiper (5,2.5), pad3 (0,5)). The 1.0 mm drill is confirmed right; the 6-6.5 mm body fits inside the 7.4 mm courtyard. The footprint was not changed.
+
+The RM065 manufacturer drawing (Electrokit/Runtron, also used by SR Passives RKT-065 / RKT6V) shows: pins 0.8 mm, recommended holes 1.0 +0.2/-0.0 mm, a 5x5 mm pin triangle (pins 1 and 3 are 5 mm apart, wiper 5 mm from that line, centred), body 6.4 mm. That is an exact match.
+
+**No 5x5 mm 6 mm carbon trimmer is listed at Digi-Key, Mouser or Newark** (checked 2026-12-04). The usual Western 6 mm trimmers are a 5 x 2.5 mm triangle or a 2.5 mm in-line pitch and will not fit:
+
+| Part | Pins (drawing) | Fits 5x5? | Notes |
+|---|---|---|---|
+| Bourns 3306P / 3306W / 3306F / 3306K | suggested PWB 5.0 x 2.50 mm | **No** | Cermet, 6 mm. Datasheet: https://www.bourns.com/docs/Product-Datasheets/3306.pdf |
+| Bourns TC76 (obsolete) | 5.0 x 2.5 mm | **No** | Carbon 6 mm, no longer made |
+| Piher / Amphenol PT6KH, PT10LH01, PT10LH02 | 5 x 2.5 mm | **No** | Common trap |
+| Nidec Copal CT-6 | 2.5 mm | **No** | |
+| Vishay T7 / T53 | 2.54 mm | **No** | 7 mm / 5 mm cermet |
+| Same Sky PTN06 (any style) | 2.5 mm | **No** | 6 mm; https://www.sameskydevices.com/product/resource/ptn06.pdf |
+| TT / BI Model 23 | 2.54 mm SMD | **No** | Wrong package |
+
+**Catalog parts that do match the 5x5 mm triangle:**
+
+| Source | Part | Price / stock (2026-12-04) | Geometry | URL |
+|---|---|---|---|---|
+| **TME** (best Western-distributor catalog part) | **SR Passives RKT6V-10K** (RKT-065 family) | $0.09 at 10, $0.05 at 1,000; **8,980 in stock** | Catalog: horizontal, 5x5 mm pitch, body 6.5 x 7 x 4.2 mm | https://www.tme.com/us/en-us/details/rkt6v-10k/single-turn-tht-trimmers/sr-passives/ |
+| **LCSC** | BOCHEN RM065-103(10K), **C5205021** | $0.083 at 10, $0.037 at 10,000; **6,720 in stock** | Same RM065 5x5 mm / 0.8 mm pin drawing | https://www.lcsc.com/product-detail/C5205021.html |
+| Electrokit (SE) | RKT065-103 | 1.10 SEK (~$0.10); **562 in stock** | RM065 datasheet on the page (5x5 mm, 0.8 mm pins, 1.0 mm holes) | https://www.electrokit.com/en/trimpot-rm065-10-kohm |
+| Amazon (kit, the type Robert has) | BOJACK 15-value 300-pc 6 mm kit, 20 pcs of 10k (103), ASIN B07WGHCMZC | about $18 for the kit; 16 left when checked | "Horizontal" 6 mm; Robert measured the 5x5 mm / 0.8 mm pins | https://www.amazon.com/BOJACK-Variable-Resistor-Potentiometer-Assortment/dp/B07WGHCMZC |
+| Tayda | SKU A-2514, "RM-065 10K OHM 6mm" | $0.06; large stock | Listed under "6 mm top adjustment". Likely the same RM065 family, but confirm a photo/drawing before using it on this side-adjust board | https://www.taydaelectronics.com/10k-ohm-trimpot-variable-resistor-6mm.html |
+| Alternate (10 mm, still 5x5 mm) | Same Sky PTN10-C10HB20 | Mouser ~1,800, about $0.58 | 5x5 mm triangle yes; 10.3 mm body, maker hole 1.3 mm | Mouser 179-PTN10-C10HB20 |
+
+Named BOM part: **SR Passives RKT6V-10K**. Alternate: Same Sky PTN10-C10HB20. Digi-Key / Mouser / Newark have no 6 mm 5x5 mm carbon equivalent.
+
+## 8. Open items (for Robert)
+
+1. **Prototype fit checks:** F1 on the new footprint; C10/C12/C14 next to the 100 nF parts. (RV1 6 mm type is confirmed: 0.8 mm pins / 1.0 mm holes, body fits. Check R4 only if the 10 mm PTN10 alternate is used.)
 2. **Winding guide** for LP1/LS1 (Robert).
 3. **Bench test:** output power, supply current, harmonics (H2 is about -44 to -47 dBc in SPICE, close to -43 dBc).
-4. **Key-up burst:** measure the 1.37 A / under 1 ms supply burst; switch to RF-first only if it causes trouble. CW per-element burst not simulated.
-5. **Firmware on hardware:** PA_EN, park-low, hop, every-slot, watchdog reset detection.
+4. **Key-up:** firmware is now RF-first (the 1.37 A burst is removed in SPICE). Confirm on the bench that the supply current stays near 0.13 A at the start of a transmission, including CW.
+5. **Firmware on hardware:** RF-first then PA_EN, park-low, hop, every-slot, watchdog reset detection, CW keying.
 6. GPS module still not named.
 
-## 8. Not verified
+## 9. Not verified
 
 - Nothing measured on hardware; all performance numbers are SPICE with generic FET models.
 - Distributor stock changes daily; "stock?" lines in the manual need a re-check at order time.
-- The RV1 and J1 parts were checked against drawings, not with a physical part in the board.
+- J1 was checked against drawings, not with a physical connector in the board. RV1's 6 mm RM065 type was measured by Robert in a Bojack kit and matches the drawing; the catalog parts (RKT6V-10K, LCSC C5205021) were checked against the same RM065 drawing, not by plugging a TME/LCSC bag into the board.

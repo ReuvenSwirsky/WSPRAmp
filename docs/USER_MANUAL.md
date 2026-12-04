@@ -2,7 +2,7 @@
 
 **A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons in the 10 m WSPR window (WSPR dial frequency 28.1246 MHz).**
 
-*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `grokbot` at commit `eef2000` (PA_EN, GP6 park-low, hop ON, 10 m every-slot defaults), see Section 9.*
+*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `grokbot` at commit `ea6115b` (PA_EN, RF-first key-up, GP6 park-low, hop ON, 10 m every-slot defaults), see Section 9.*
 
 *The board's silkscreen says **"10 m WSPR  rev 1.2"**, with no single transmit frequency (the firmware hops inside the WSPR window by default). 28.1246 MHz is simply the standard WSPR dial frequency of the 10 m band.*
 
@@ -94,7 +94,7 @@ All capacitors on this board are **through-hole** (hand-solderable; C9-C15, whic
 | R1 | 1 | 100 k, 1/4 W axial resistor | Yageo CFR-25JB-52-100K | DK 100KQBK-ND - **stock?** | |
 | R3 | 1 | 100 ohm, 1/4 W axial | Yageo CFR-25JB-52-100R | DK 100QBK-ND - **stock?** | |
 | R4 | 1 | 2.2 k, 1/4 W axial (stands upright) | Yageo CFR-25JB-52-2K2 | DK 2.2KQBK-ND - **stock?** | |
-| RV1 | 1 | 10k trimmer, 10 mm, side adjust, 5x5 mm pin triangle | e.g. **Same Sky PTN10-C10HB20**; also Piher PT10LH05-103A2020-S (right geometry, but hard to buy in the US) | Mouser (Same Sky, seen ~1,800, about $0.58) | **Do NOT buy Piher PT10LH01, PT10LH02 or PT6KH:** their pins are 5 x 2.5 mm and **do not fit**. Most no-name 10 mm side-adjust trimmers with a 5 x 5 mm pin triangle fit. |
+| RV1 | 1 | 10k (103) 6 mm open-frame horizontal carbon trimmer, RM065 type, 5x5 mm pin triangle, 0.8 mm pins | **SR Passives RKT6V-10K**; the same type is LCSC C5205021 (BOCHEN RM065-103). Alt. Same Sky PTN10-C10HB20 (10.3 mm body) | TME (RKT6V-10K, seen ~9,000, about $0.09); LCSC C5205021 (seen ~6,700, about $0.08). **Not at Digi-Key, Mouser or Newark.** | Robert measured this type in a Bojack kit: 0.8 mm pins in the board's 1.0 mm holes, 6-6.5 mm body inside the 7.4 mm courtyard. **Do NOT buy Piher PT10LH01, PT10LH02 or PT6KH**, or Bourns 3306, Copal CT-6, Vishay T7 or Same Sky PTN06: their pins are 5 x 2.5 mm (or 2.5 mm) and **do not fit**. |
 | J1 | 1 | SMA connector, edge-mount, for a 1.6 mm (0.062") board | **TE/Linx CONSMA003.062** (TE L9000266-01) | DK / Mouser **stock?** | Matches the board pads exactly. **Alternate: SparkFun PRT-14084** (Changhong SMA-02-101-TGG), also confirmed to fit. Adafruit 1865 is not confirmed. |
 | J2 | 1 | 1x5 pin header, 2.54 mm | Sullins PRPC040SAAN-RC (40-pin break-away strip) | DK S1011EC-40-ND - **stock?** | One strip makes all headers. |
 | JP1 | 1 | 1x3 pin header | (same strip) | | |
@@ -260,11 +260,11 @@ The easiest way is the firmware's **CW test mode**, which sends a short message,
 ## 9. Programming the Pico and the GP15 "PA_EN" behaviour
 
 ### The firmware
-Use the **`grokbot`** branch of `pico-WSPR-tx-enhanced`, commit **`eef2000`** (also on GitHub, branch `grokbot`). It contains the amplifier-enable change (PA_EN on GP15), the GP6 park-low fix, the **frequency-hop-ON default**, the **10 m every-slot defaults** and an RP2350 watchdog-reset fix. It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. Robert will merge `grokbot` into `main` later, once everything has been tested on hardware.
+Use the **`grokbot`** branch of `pico-WSPR-tx-enhanced`, commit **`ea6115b`** (also on GitHub, branch `grokbot`). It contains the amplifier-enable change (PA_EN on GP15), **RF started before PA_EN** so there is no key-up current burst, the GP6 park-low fix, the **frequency-hop-ON default**, the **10 m every-slot defaults** and an RP2350 watchdog-reset fix. It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. Robert will merge `grokbot` into `main` later, once everything has been tested on hardware.
 
-A ready UF2 built from `grokbot` (`eef2000`) is at
+A ready UF2 built from `grokbot` (`ea6115b`) is at
 `D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`
-(an untracked build folder - rebuild with the Pico SDK if it is gone). **It was only compile-checked (no warnings, SHA-256 starts `107186DC…`); it has not been tested on hardware.** It also works on the old +5 V-bias board, because GP15 is not connected to anything there, and parking GP6 low does not change that board's bias.
+(an untracked build folder - rebuild with the Pico SDK if it is gone). **It was only compile-checked (no warnings, SHA-256 starts `14904F81…`); it has not been tested on hardware.** It also works on the old +5 V-bias board, because GP15 is not connected to anything there, and parking GP6 low does not change that board's bias.
 
 **Without the PA_EN change the amplifier has no bias** on this board, because older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
 
@@ -296,12 +296,12 @@ A ready UF2 built from `grokbot` (`eef2000`) is at
 ### What GP15 "PA_EN" does
 GP15 is the **amplifier enable** pin. The firmware now:
 - drives it **low from the very first moment** after boot (it is never left floating - the RP2350 has a known chip quirk, erratum E9, where a floating input can read as "high");
-- turns it **high about 1.5 ms before RF starts**, so the bias has settled;
-- turns it **low right after RF stops**, also if a transmission ends early, in CW mode between messages (it stays on for the whole of one CW message), and it is also forced low just before a watchdog reset.
+- starts the RF first, waits about 1.5 ms, then turns PA_EN **high**, so C1 and the gate have settled and there is no key-up current burst;
+- turns it **low right after RF stops**, also if a transmission ends early, in CW mode between dots and dashes, and it is also forced low just before a watchdog reset.
 
 At the same moment the RF pin **GP6 is parked low** (commit `2de68de`). That stops the supply current spike that would otherwise appear when the drive pin was left high. The amplifier is enabled **only while transmitting**.
 
-The order is always: PA_EN high, wait about 1.5 ms, then RF on; at the end RF off (GP6 low), then PA_EN low. At the start of each transmission the simulation shows a short supply-current burst of about 1.4 A lasting well under a millisecond, while capacitor C1 charges (SPICE). This is harmless to the parts; a USB power meter will not normally show it. In CW mode the same short burst happens at the start of every dot and dash.
+The order is: **RF on first**, wait about 1.5 ms for C1 and the gate to settle, then PA_EN high; at the end RF off (GP6 low), then PA_EN low. Starting the RF first (SPICE) removes the ~1.4 A key-up supply burst that appeared when the amplifier was switched on before the RF (1.37 A, rail dip to 4.56 V). With RF first the peak current stays about 0.13 A and the rail stays near 4.96 V. CW mode uses the same order on each dot and dash (RF first, then PA_EN; RF off, then PA_EN off).
 
 ---
 
@@ -397,7 +397,7 @@ These are ideas for Robert to approve:
 8. **Marked polarity:** bigger, bolder **+/K/stripe** marks on diodes, C8 and U5.
 9. **A ready-flashed Pico**, or a one-click UF2 download page with a short settings card.
 10. **A first-test card:** one printed page with the expected readings (USB baseline, Vb, idle current) once they have been measured on real hardware.
-11. ~~Pick RV1 and J1 part numbers~~ - done: J1 = TE/Linx CONSMA003.062, RV1 = a 10 mm side-adjust 5 x 5 mm triangle trimmer such as Same Sky PTN10-C10HB20; every part now has an MPN in the board's BOM.
+11. ~~Pick RV1 and J1 part numbers~~ - done: J1 = TE/Linx CONSMA003.062; RV1 = a 6 mm RM065-type 5 x 5 mm triangle trimmer (SR Passives RKT6V-10K, or the Same Sky PTN10-C10HB20 as a 10 mm alternate); every part now has an MPN in the board's BOM.
 
 ---
 
@@ -406,7 +406,7 @@ These are ideas for Robert to approve:
 These are the things still to confirm (as of 2026-12-04). Details are in `docs/GrokFinal.md`.
 
 - **LP1 / LS1:** turn count, wire size and method will come in **Robert's winding guide** (Section 4c).
-- **RV1:** the maker recommends 1.3 mm holes for the Same Sky PTN10 pins; the board has 1.0 mm holes (the pins are about 1.0 mm), so check that a real trimmer drops in. Its 10.3 mm body is bigger than the drawn outline, so also check it clears R4 on the first board.
+- **RV1:** the recommended 6 mm RM065 type is confirmed: 0.8 mm pins in the 1.0 mm holes, and the 6.4 mm body fits the 7.4 mm courtyard (no hole or R4-clearance worry). If you use the 10 mm Same Sky PTN10-C10HB20 alternate, that part's maker hole is 1.3 mm and its body is 10.3 mm, so check the fit to the 1.0 mm holes and the clearance to R4.
 - **J1:** CONSMA003.062 is the chosen part (SparkFun PRT-14084 as the alternate); confirm the stock when ordering.
 - **F1:** the footprint has been straightened to the real MF-R090 (5.1 mm in-line leads, 11.7 mm body). Check the fit on the first board.
 - **GPS module:** not named in the project; its VCC range and PPS pin were not checked.
@@ -414,7 +414,7 @@ These are the things still to confirm (as of 2026-12-04). Details are in `docs/G
 - **Everything performance-related is SPICE only** (bias, current, power, harmonics). The 2N7000 and IRL510 models are generic, not vendor models.
 - **The "hold button at boot" settings entry** uses GPIO 21, which the RP2350-Zero does not expose.
 - **Through-hole capacitors (C10, C12, C14):** the C322 10 uF body can be up to 4.07 mm thick against a 3.2 mm footprint outline; the gap to the 100 nF neighbour is only about 0.2-0.4 mm. Check the fit on the first board (tilt slightly if needed).
-- The firmware branch `grokbot` (commit `eef2000`: PA_EN, GP6 park-low, hop ON, every-slot 10 m defaults) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
+- The firmware branch `grokbot` (commit `ea6115b`: RF-first then PA_EN, GP6 park-low, hop ON, every-slot 10 m defaults) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
 - **Bench test:** measure the output power, the supply current and the harmonics on a real board before going on the air.
 - `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 4.7 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
 - No ham callsign appears anywhere in this guide on purpose - use your own.
