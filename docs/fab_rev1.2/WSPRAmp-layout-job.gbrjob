@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.5"
     },
-    "CreationDate": "2026-12-04T11:35:48-08:00"
+    "CreationDate": "2026-12-04T12:58:30-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -76,16 +76,6 @@
     {
       "Path": "WSPRAmp-layout-Edge_Cuts.gbr",
       "FileFunction": "Profile",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "WSPRAmp-layout-F_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "WSPRAmp-layout-B_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Bot",
       "FilePolarity": "Positive"
     }
   ],
