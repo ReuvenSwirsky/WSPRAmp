@@ -120,6 +120,18 @@ gps_sma_flat = 5.85;                 // datasheet D-flat (flat to opposite edge)
 gps_sma_dflat= true;
 gps_sma_max_panel = 3.8;             // datasheet; local wall is thinned if `wall` exceeds this
 
+/* [USB-C slot plug (separate part, for the sealed outdoor build)] */
+// Friction fit by default: crush ribs give a snug press fit that survives printer tolerance;
+// remove with a fingernail or a small screwdriver in the pry notch. Glue is optional.
+plug_clear    = 0.15;   // body-to-slot clearance per side
+plug_flange   = 1.25;   // flange overhang all round
+plug_flange_t = 1.0;    // flange thickness
+plug_ribs     = true;   // crush ribs on the body
+plug_rib_d    = 0.8;    // rib diameter
+plug_rib_interf = 0.2;  // how far each rib stands proud of the slot wall (crushed on insertion)
+plug_grooves  = false;  // optional glue grooves around the body
+plug_notch    = true;   // pry notch in the flange edge
+
 /* [Printing helpers] */
 teardrop       = false;              // true: 45-degree teardrop tops on round wall holes (default: truly round)
 hole_tol       = 0.15;               // added to every datasheet hole diameter for FDM shrinkage
@@ -279,7 +291,7 @@ module base() {
         translate([cav_x1 + wall - j1_recess_depth, -j1_pcb[1], zb + j1_axis_above_board_bottom])
             rotate([0,90,0]) cylinder(d=j1_recess_d, h=j1_recess_depth+1, $fn=64);
         // USB-C
-        if (usb_on) wall_cut("left", usb_pcb_y, zb + usb_axis_above_board_bottom) hole_usb(usb_w, usb_h);
+        if (usb_on) wall_cut("left", usb_pcb_y, zb + usb_axis_above_board_bottom) hole_usb(usb_w + hole_tol, usb_h + hole_tol);
         // grommet: lower half-hole + thinned pad (the lid has the upper half)
         grommet_cut();
         // GPS bulkhead SMA
@@ -298,6 +310,48 @@ module sma_d_hole(d0, flat0) {
         hole_round(d0);
         translate([-d, d/2 - flat]) square([2*d, 3*d]);
     }
+}
+
+// ============================ USB PLUG ================================
+// local frame: flange on z=0..plug_flange_t (prints flat on it), body z up to plug_flange_t+wall.
+// u = along the wall, v = height; same 2D frame as the slot cut.
+function usb_slot_w() = usb_w + hole_tol;
+function usb_slot_h() = usb_h + hole_tol;
+module usb_plug() {
+    W = usb_slot_w(); H = usb_slot_h(); D = wall;         // body length = wall thickness: flush with the inside face
+    rib_off = plug_clear + plug_rib_interf - plug_rib_d/2; // rib centre position outside the body face
+    difference() {
+        union() {
+            // flange
+            linear_extrude(plug_flange_t) offset(r=plug_flange, $fn=24) hole_usb(W, H);
+            // body
+            translate([0,0,plug_flange_t-0.01]) linear_extrude(D+0.01) offset(delta=-plug_clear) hole_usb(W, H);
+            // crush ribs (2 per long side, 1 per short side), 0.4 mm lead-in taper at the tip
+            if (plug_ribs) {
+                ribs = [[-W/4, -H/2-rib_off+plug_clear], [W/4, -H/2-rib_off+plug_clear],
+                        [-W/2-rib_off+plug_clear, -1], [W/2+rib_off-plug_clear, -1]];
+                for (r = ribs) translate([r[0], r[1], plug_flange_t-0.01]) {
+                    cylinder(d=plug_rib_d, h=D-0.4, $fn=16);
+                    translate([0,0,D-0.41]) cylinder(d1=plug_rib_d, d2=0.2, h=0.4, $fn=16);
+                }
+                // top ribs on the chamfer-free top flat
+                for (x = [-W/8, W/8]) translate([x, H/2+rib_off-plug_clear, plug_flange_t-0.01]) {
+                    cylinder(d=plug_rib_d, h=D-0.4, $fn=16);
+                    translate([0,0,D-0.41]) cylinder(d1=plug_rib_d, d2=0.2, h=0.4, $fn=16);
+                }
+            }
+        }
+        if (plug_grooves) for (z = [plug_flange_t+0.6, plug_flange_t+1.4])
+            translate([0,0,z]) linear_extrude(0.4) difference() {
+                offset(delta=1) hole_usb(W, H); offset(delta=-plug_clear-0.3) hole_usb(W, H); }
+        // pry notch: 3 mm wide, cut 0.5 mm into the flange from its wall-facing (upper) side at the bottom edge
+        if (plug_notch) translate([-1.5, -H/2-plug_flange-1, plug_flange_t-0.5]) cube([3, plug_flange+1.2, 1]);
+    }
+}
+// plug as installed in the left-wall slot (flange on the outside face)
+module usb_plug_installed() {
+    translate([cav_x0-wall-plug_flange_t, -usb_pcb_y, zb + usb_axis_above_board_bottom])
+        rotate([90,0,90]) usb_plug();
 }
 
 // ============================= LID ===================================
@@ -414,7 +468,12 @@ else if (part=="plate") {
     d = out_y1-out_y0 + 2*(ear_r+ear_off) + 6;   // centre spacing: both parts side by side with a 6 mm gap
     translate([0,-d/2,0]) center() base();
     translate([0, d/2,0]) translate([-ccx, ccy, z_top]) rotate([180,0,0]) lid();
+    translate([(out_x1-out_x0)/2 + 2*(ear_r+ear_off) + 12, 0, 0]) usb_plug();
 }
+else if (part=="usb_plug")           usb_plug();
+else if (part=="usb_plug_installed") center() usb_plug_installed();
+else if (part=="usb_plug_view")      center() { color("lightgray") base(); if (show_board_proxy) board_proxy();
+                                               color("tomato") usb_plug_installed(); }
 else if (part=="open")       center() { color("lightgray") base(); if (show_board_proxy) board_proxy(); }
 else if (part=="lid_top")    center() { color("lightgray") lid();
                                         color("dimgray") translate([callsign_pos[0], -callsign_pos[1], z_top-engrave_depth+0.02])

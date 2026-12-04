@@ -32,3 +32,4 @@ preview/
 *.stl
 !wspramp_case_base.stl
 !wspramp_case_lid.stl
+!wspramp_case_usb_plug.stl

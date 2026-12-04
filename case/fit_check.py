@@ -178,6 +178,24 @@ report(not bad, 'no part block / board / J1 SMA overlaps the base or lid (%d sol
 v = trimesh.boolean.intersection([base, lid], engine='manifold').volume
 report(v < 0.5, 'base and lid do not overlap in the assembled position (overlap volume %.3f mm3)' % v)
 
+# ---------------- USB-C plug ----------------
+def export(part, extra=()):
+    out = os.path.join(tmp, part + '_'.join(extra).replace('=', '') + '.stl')
+    subprocess.run(['openscad', '-D', 'part="%s"' % part, *sum([['-D', e] for e in extra], []), '-o', out, scad], capture_output=True)
+    m_ = trimesh.load(out); m_.apply_translation(shift); return m_
+plug0 = export('usb_plug_installed', ('plug_ribs=false',))
+plug1 = export('usb_plug_installed')
+v0 = trimesh.boolean.intersection([plug0, base], engine='manifold').volume
+report(v0 < 0.05, 'USB plug body (ribs off) clears the slot: overlap %.3f mm3 (clearance %.2f mm per side)' % (v0, param('plug_clear')))
+v1 = trimesh.boolean.intersection([plug1, base], engine='manifold').volume
+report(0.05 < v1 < 5, 'USB plug crush ribs bite %.2f mm into the slot wall: interference volume %.2f mm3 (friction fit)' % (param('plug_rib_interf'), v1))
+pin = plug1.bounds[1][0]
+report(pin <= cx0 + 0.01, 'USB plug inner face at x=%.2f, flush with the wall inside (x=%.2f); %.2f mm short of the Pico USB-C face (x=40.25)' % (pin, cx0, 40.25 - pin))
+hitp = [n for n, s_ in solids if trimesh.boolean.intersection([s_, plug1], engine='manifold').volume > 0.01]
+report(not hitp, 'USB plug touches no board part%s' % ('' if not hitp else ': ' + str(hitp)))
+v2 = trimesh.boolean.intersection([plug1, lid], engine='manifold').volume
+report(v2 < 0.01, 'USB plug does not touch the lid (overlap %.3f mm3)' % v2)
+
 # ---------------- E. heights vs lid ----------------
 tops = sorted(((zb + top, n) for *_, top, n in blocks), reverse=True)
 print('tallest parts (z measured from case bottom; lid underside z=%.1f):' % z_in)

@@ -14,18 +14,23 @@ PASS  H4: standoff edge to nearest pad (C10) 4.65 mm
 wall openings found in the base:
    right centre PCB (x 143.60, y 82.75)  bbox-centre z=23.00  top z=27.83  size 9.65 x 9.65
    right centre PCB (x 143.60, y 53.00)  bbox-centre z=8.24  top z=11.82  size 7.15 x 7.15
-   left  centre PCB (x 38.50, y 72.84)  bbox-centre z=14.20  top z=18.70  size 15.00 x 9.00
+   left  centre PCB (x 38.50, y 72.84)  bbox-centre z=14.20  top z=18.77  size 15.15 x 9.15
    top   centre PCB (x 57.00, y 32.50)  bbox-centre z=15.42  top z=18.42  size 6.65 x 6.00
 PASS  J1 opening on the right wall: PCB y=53.00 vs J1 y=53.000
 PASS  J1 hole centre z=8.24 vs SMA axis z=8.245, dia 7.15 mm >= 6.8 (1/4-36 thread 6.35)
-PASS  USB-C opening on the left wall: PCB y=72.84 vs Pico USB-C centre y=72.84, size 15.0 x 9.0 mm, z=14.20 (USB-C axis z=14.20)
+PASS  USB-C opening on the left wall: PCB y=72.84 vs Pico USB-C centre y=72.84, size 15.2 x 9.1 mm, z=14.20 (USB-C axis z=14.20)
 PASS  grommet hole in the base/lid split, right wall: PCB y 82.75 (J3 pin-pair centre 82.77), centre z=23.00 (joint z=23.0), 9.65 x 9.65 mm round
 PASS  wall at the grommet thinned to 1.56 mm (grommet panel/groove 1.57 mm); full wall elsewhere 2.2 mm
 PASS  GPS bulkhead SMA hole (6.5 mm + D-flat 5.85, + tol) on the top wall at PCB x=57.0, 6.65 wide x 6.00 high, centre z=15.10 (GPS header J2 x 44.0..54.2)
 INFO  inside depth in front of the GPS SMA hole: 8.1 mm to J2 (the bulkhead connector body + nut must be shorter than this)
-PASS  all wall openings except the split grommet end >= 1.5 mm below the lid joint (highest opening top z=18.7, joint z=23.0)
+PASS  all wall openings except the split grommet end >= 1.5 mm below the lid joint (highest opening top z=18.8, joint z=23.0)
 PASS  no part block / board / J1 SMA overlaps the base or lid (36 solids tested)
 PASS  base and lid do not overlap in the assembled position (overlap volume 0.000 mm3)
+PASS  USB plug body (ribs off) clears the slot: overlap 0.000 mm3 (clearance 0.15 mm per side)
+PASS  USB plug crush ribs bite 0.20 mm into the slot wall: interference volume 1.06 mm3 (friction fit)
+PASS  USB plug inner face at x=39.40, flush with the wall inside (x=39.40); 0.85 mm short of the Pico USB-C face (x=40.25)
+PASS  USB plug touches no board part
+PASS  USB plug does not touch the lid (overlap 0.000 mm3)
 tallest parts (z measured from case bottom; lid underside z=29.0):
    U6       top z=26.4  clearance to lid 2.6 mm
    F1       top z=24.5  clearance to lid 4.5 mm

@@ -9,9 +9,10 @@
 | `wspramp_case.scad` | the model (`part = base / lid / lid_print / plate / assembly / open / lid_top / exploded`) |
 | `wspramp_case_base.stl` | base, print floor-down |
 | `wspramp_case_lid.stl` | lid, already flipped: print with the engraved top on the bed |
-| `wspramp_case_plate.3mf` | both parts on one plate for Bambu Studio |
+| `wspramp_case_usb_plug.stl` | plug for the Pico USB-C slot, print flange-down |
+| `wspramp_case_plate.3mf` | base, lid and USB plug on one plate for Bambu Studio |
 | `fit_check.py`, `FIT_CHECK.txt` | fit check against the .kicad_pcb (text parse only, no KiCad API) and its last result |
-| `renders/` | assembled, lid off, callsign, and close-ups of the grommet at the split and of the GPS SMA hole |
+| `renders/` | assembled, lid off, callsign, and close-ups of the grommet at the split, the GPS SMA hole and the USB plug, plus the plug alone |
 
 Re-make: `openscad -D 'callsign="K1ABC"' -D 'part="plate"' -o plate.3mf wspramp_case.scad`
 
@@ -57,10 +58,21 @@ with one 'D' flat 5.85 mm (.230), and maximum panel thickness is 3.8 mm (.150). 
 also fit, for example Amphenol 132397 (6.60/6.10). Ready-made u.FL to SMA-female bulkhead pigtails (RG1.13, 100 mm) are common; check the drawing of the one you buy.
 There is 8.1 mm between the inside of the wall and the J2 header, which is the depth the jack body behind the wall can use.
 
+## USB-C slot plug (`part = "usb_plug"`)
+After the Pico is programmed, press the plug into the left-wall USB-C slot.
+* **Size:** the slot is 15.15 x 9.15 mm (15 x 9 + `hole_tol`). The body is 14.85 x 8.85 x 2.2 mm (`plug_clear = 0.15` per side), the same depth
+  as the wall, so it ends flush with the inside face, 0.85 mm short of the Pico's USB-C receptacle. The flange is 1.25 mm larger all round and 1 mm thick
+  (overall 17.65 x 11.65 x 3.2 mm). It prints flat on the flange with no supports.
+* **Friction fit is the default:** six crush ribs (0.8 mm, standing 0.2 mm proud of the slot wall, tapered tips) press in snugly despite printer tolerance.
+  To remove it, put a fingernail or a small screwdriver in the pry notch on the flange's bottom edge.
+  Parameters: `plug_ribs`, `plug_rib_interf` (raise to 0.25-0.3 if it's loose on your printer), `plug_grooves` (glue grooves, off), `plug_notch`.
+* **Sealing / glue (optional):** add a dab of RTV silicone around the flange for a weather seal that can still come out. For a permanent fit,
+  use CA or epoxy (both bond PETG and ASA). **Once the plug is glued, the Pico can only be reprogrammed by opening the case.**
+
 ## Outdoor use
 * **Material:** print in **ASA** for UV and heat (best outdoors). PETG is acceptable. Avoid PLA in sun: it softens at about 55 °C.
 * **Openings:** the grommet seals the cable entry, and the SMA bulkhead jack seals with its nut and lock washer.
-  Close the USB-C opening (`usb_on = false`) for a sealed build, and seal J1's SMA thread with a weatherproof boot or self-amalgamating tape.
+  Close the USB-C opening with the printed plug (or `usb_on = false`) for a sealed build, and seal J1's SMA thread with a weatherproof boot or self-amalgamating tape.
 * **Lid joint:** for rain, run a thin bead of silicone/RTV around the lip before closing, or cut a 1 mm foam or rubber gasket for the joint.
   I didn't add a gasket groove; the lap joint already sheds water. Mount the case with the grommet facing down or sideways.
 
@@ -76,5 +88,5 @@ Base floor-down; lid with the engraved top on the bed (the files are already ori
 
 ## Fit check (`FIT_CHECK.txt`): all checks pass
 These are checked: the board outline vs the cavity, the standoff axes vs H1..H4, the J1 hole on the SMA axis (0.00 mm offset), the USB-C opening,
-the grommet centred on the joint with the wall at 1.56 mm, the GPS D-hole, no part collisions (36 solids, 0 mm3), and the lid 2.6 mm above U6.
+the grommet centred on the joint with the wall at 1.56 mm, the GPS D-hole, no part collisions (36 solids, 0 mm3), the lid 2.6 mm above U6, and the USB plug (body clears the slot, ribs give 0.2 mm interference, no contact with the Pico or the lid).
 **Estimated, not modelled:** the toroids (14 mm), F1 (18.5 mm), RV1 (7 mm) and the GPS module height. Confirm against the real board before the final print.
