@@ -1,0 +1,34 @@
+# OpenSCAD / tooling scratch for the case
+work/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.csg
+*.ast
+*.term
+*.echo
+*.off
+*.amf
+*.dxf
+*.svg
+# temporary / preview renders (the release renders live in renders/)
+*.png
+!renders/*.png
+tmp/
+preview/
+# editor backups
+*~
+*.bak
+*.swp
+# Bambu Studio / slicer scratch (keep the release plate)
+*.3mf
+!wspramp_case_plate.3mf
+*.gcode
+*.gcode.3mf
+*.bbl
+.3mf_cache/
+# STL scratch (keep the release parts)
+*.stl
+!wspramp_case_base.stl
+!wspramp_case_lid.stl

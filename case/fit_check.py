@@ -30,6 +30,7 @@ blocks_all = [(float(a), float(b), float(c), float(d), float(e), n) for a, b, c,
 shift = np.array([ccx, ccy, 0.0])
 base = trimesh.load(base_f); base.apply_translation(shift)
 lid = trimesh.load(lid_f);  lid.apply_translation(shift)
+asm = trimesh.boolean.union([base, lid], engine='manifold')   # assembled case: split-line holes are complete
 ok_all = True
 def report(ok, msg):
     global ok_all
@@ -92,7 +93,7 @@ for k, h in sorted(hs.items()):
 # ---------------- C. wall openings ----------------
 def openings(axis, coord):
     """holes in the wall slice: list of (centre world xyz, (width along wall, height))"""
-    ls = loops(base, axis, coord)
+    ls = loops(asm, axis, coord)
     ls = sorted(ls, key=lambda l: -np.prod([e for e in np.ptp(l, axis=0) if e > 1e-6]))
     res = []
     for l in ls[1:]:
@@ -100,9 +101,12 @@ def openings(axis, coord):
         along = 1 if axis == 0 else 0
         res.append((c, (ext[along], ext[2]), mx[2]))
     return res
-right = openings(0, cx1 + 0.5)
-left = openings(0, cx0 - 0.5)
-topw = openings(1, cy1 + 0.5)
+# planes 0.9 mm into the wall: past the 0.63 mm grommet pad, before the 1.2 mm J1 pocket, inside the lap lip
+def real(lst): return [h for h in lst if h[1][1] > 1.0 and h[1][0] < 30
+                       and not (h[0][2] - h[1][1]/2 >= split_z - 0.1 and h[2] <= split_z + param('lip_h') + 0.5)]   # drop lap-joint clearance slivers
+right = real(openings(0, cx1 + 0.9))
+left = real(openings(0, cx0 - 0.9))
+topw = real(openings(1, cy1 + 0.9))
 j1 = fps['J1']; rz = fps['RZ1']; j3 = fps['J3']
 usb_y = rz['y'] - 10.16        # RZ1 is rotated 90 deg: USB-C centre line = module centre = local x 10.16
 print('wall openings found in the base:')
@@ -114,25 +118,38 @@ def pick(lst, idx, val, tol):
 r1 = pick(right, 1, j1['y'], 0.3)
 report(len(r1) == 1, 'J1 opening on the right wall: PCB y=%.2f vs J1 y=%.3f' % (-r1[0][0][1] if r1 else float('nan'), j1['y']))
 if r1:
-    zc = r1[0][2] - 0.7071*r1[0][1][0]   # teardrop apex is 0.7071*d above the circle centre
+    zc = r1[0][0][2]   # round hole (teardrop=false): bbox centre
     report(abs(zc - (zb + 2.245)) < 0.05 and r1[0][1][0] >= 6.8, 'J1 hole centre z=%.2f vs SMA axis z=%.3f, dia %.2f mm >= 6.8 (1/4-36 thread 6.35)' % (zc, zb + 2.245, r1[0][1][0]))
 u1 = pick(left, 1, usb_y, 0.3)
 report(len(u1) == 1, 'USB-C opening on the left wall: PCB y=%.2f vs Pico USB-C centre y=%.2f, size %.1f x %.1f mm, z=%.2f (USB-C axis z=%.2f)' % ((-u1[0][0][1], usb_y, *u1[0][1], u1[0][0][2], zb + 8.2) if u1 else (float('nan'),) * 7))
 j3y = sum(p[1] for p in j3['pads'])/len(j3['pads'])
 g1 = [x for x in right if abs(-x[0][1] - j3y) < 3.5 and x[1][0] > 9]
-report(len(g1) == 1, 'grommet hole on the right wall: PCB y %.2f vs J3 pin-pair centre y %.2f, dia %.2f mm, centre z=%.2f (J3 pin tops at z=%.1f)' % ((-g1[0][0][1], j3y, g1[0][1][0], g1[0][2] - 0.7071*g1[0][1][0], zb + 10.1) if g1 else (float('nan'),) * 5))
-report(len(topw) == 1, 'GPS bulkhead SMA hole on the top wall at PCB x=%.1f, %.2f x %.2f mm, centre z=%.2f (GPS header J2 x %.1f..%.1f)' % ((topw[0][0][0], *topw[0][1], topw[0][2] - 0.7071*topw[0][1][0], min(p[0] for p in fps['J2']['pads']), max(p[0] for p in fps['J2']['pads'])) if topw else (float('nan'),) * 6))
+gd = param('grommet_hole_d') + param('hole_tol')
+if g1:
+    report(abs(g1[0][0][2] - split_z) < 0.05 and abs(g1[0][1][0] - gd) < 0.1 and abs(g1[0][1][1] - gd) < 0.1,
+           'grommet hole in the base/lid split, right wall: PCB y %.2f (J3 pin-pair centre %.2f), centre z=%.2f (joint z=%.1f), %.2f x %.2f mm round'
+           % (-g1[0][0][1], j3y, g1[0][0][2], split_z, *g1[0][1]))
+    # wall thickness at the grommet (above the hole, inside the thinned pad)
+    zz = split_z + gd/2 + 1.5        # just above the hole, inside the thinned pad
+    xs = np.arange(cx1 - 1, cx1 + 4, 0.01)
+    inside = asm.contains(np.c_[xs, np.full_like(xs, g1[0][0][1]), np.full_like(xs, zz)])
+    th = inside.sum() * 0.01
+    report(abs(th - param('grommet_panel_t')) < 0.05, 'wall at the grommet thinned to %.2f mm (grommet panel/groove %.2f mm); full wall elsewhere %.1f mm' % (th, param('grommet_panel_t'), param('wall')))
+else:
+    report(False, 'grommet hole not found in the split')
+report(len(topw) == 1, 'GPS bulkhead SMA hole (6.5 mm + D-flat 5.85, + tol) on the top wall at PCB x=%.1f, %.2f wide x %.2f high, centre z=%.2f (GPS header J2 x %.1f..%.1f)' % ((topw[0][0][0], *topw[0][1], topw[0][2] - topw[0][1][0]/2, min(p[0] for p in fps['J2']['pads']), max(p[0] for p in fps['J2']['pads'])) if topw else (float('nan'),) * 6))
 
 # room behind the GPS bulkhead SMA (inside the case, along +/-y from the top wall)
 if topw:
-    gx = topw[0][0][0]; gz = topw[0][2] - 0.7071*topw[0][1][0]
+    gx = topw[0][0][0]; gz = topw[0][2] - topw[0][1][0]/2
     ahead = [(y0 - (-cy1), n) for (x0, y0, x1, y1, top, n) in blocks_all
              if x0 - 3.2 < gx < x1 + 3.2 and zb + top > gz - 3.2]
     if ahead:
         d, n = min(ahead)
         print('INFO  inside depth in front of the GPS SMA hole: %.1f mm to %s (the bulkhead connector body + nut must be shorter than this)' % (d, n))
 allh = right + left + topw
-report(all(h[2] <= split_z - 1.5 for h in allh), 'all wall openings end >= 1.5 mm below the lid joint (highest opening top z=%.1f, joint z=%.1f)' % (max(h[2] for h in allh), split_z))
+allh = [h for h in allh if not any(h is g for g in g1)]
+report(all(h[2] <= split_z - 1.5 for h in allh), 'all wall openings except the split grommet end >= 1.5 mm below the lid joint (highest opening top z=%.1f, joint z=%.1f)' % (max(h[2] for h in allh), split_z))
 
 # ---------------- D. collisions ----------------
 blocks = [b for b in blocks_all if b[5] != 'J1']
@@ -172,7 +189,10 @@ report(param('standoff_h') >= 3.0, 'under-board clearance %.1f mm (>= 3 mm; mode
 # lid access tubes: lowest point of each tube vs the parts directly below it
 tube_pts = {'RV1 tube': (83.5, 90.5, 3.5), 'BOOT/RESET tube 1': (57.5, 68.3, 3.2), 'BOOT/RESET tube 2': (57.5, 77.3, 3.2)}
 tube_z = {'RV1 tube': zb + 7.0 + 3.0, 'BOOT/RESET tube 1': zb + 9.1 + 3.0, 'BOOT/RESET tube 2': zb + 9.1 + 3.0}
+on = lambda n: re.search(r'^\s*%s\s*=\s*true' % n, src, re.M) is not None
 for k, (x, y, r) in tube_pts.items():
+    if not on('rv1_access' if 'RV1' in k else 'boot_access'):
+        print('INFO  %s disabled (lid is solid there)' % k); continue
     under = [(zb + top, n) for (x0, y0, x1, y1, top, n) in blocks if x0 - r < x < x1 + r and y0 - r < y < y1 + r]
     mz = max(under)[0] if under else zt
     report(tube_z[k] > mz + 0.5, '%s bottom z=%.1f, highest neighbouring part below/beside it z=%.1f (%s)' % (k, tube_z[k], mz, max(under)[1] if under else '-'))

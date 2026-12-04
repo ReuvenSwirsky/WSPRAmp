@@ -94,33 +94,44 @@ usb_axis_above_board_bottom = 8.2;   // USB-C centre line (model: 6.6..9.84)
 usb_w        = 15;
 usb_h        = 9;
 
-/* [Grommet hole for power / USB cable] */
-grommet_on   = true;
-grommet_d    = 9.7;                  // 3/8 in (9.525 mm) panel hole + 0.17 mm print tolerance
-grommet_wall = "right";              // left | right | top | bottom
-grommet_pos  = 82.75;                // PCB coord along that wall (y for left/right, x for top/bottom); J3 centre y
-grommet_z_above_board_top = 6;
+/* [Cable grommet in the base/lid split] */
+// Keystone 739 rubber grommet (Buna-N): ID 6.4 mm (.250), mounting hole 9.5 mm (.375),
+// panel 1.57 mm (.062), OD 14.3 mm (.562), height 6.4 mm (.250). Keystone catalog M65, "Rubber grommets".
+// Half the hole is in the base wall and half in the lid skirt, centred on the joint, so a cable with its
+// plug already fitted is laid in before the lid goes on. The wall is thinned to grommet_panel_t around it
+// and the lap joint is replaced by a plain butt joint across the grommet band.
+grommet_on     = true;
+grommet_hole_d = 9.5;                // datasheet mounting hole (.375 in)
+grommet_panel_t= 1.57;               // datasheet panel thickness (.062 in) = groove width
+grommet_od     = 14.3;               // datasheet flange OD; sets the thinned pad size
+grommet_wall   = "right";            // left | right | top | bottom
+grommet_pos    = 82.75;              // PCB coord along that wall (y for left/right, x for top/bottom); J3 centre y
 
 /* [GPS bulkhead SMA (pigtail from the GPS module u.FL)] */
+// Female SMA bulkhead jack, rear mount: Amphenol RF 901-10850 (SMA rear-mount bulkhead jack, 1/4-36 UNS-2A,
+// 8 mm hex nut). Recommended panel hole 6.5 mm (.256) with one D-flat 5.85 mm (.230); max panel 3.8 mm (.150).
+// The 2.2 mm wall is inside that limit, so no thinning is needed here.
 gps_sma_on   = true;
 gps_sma_wall = "top";
 gps_sma_pos  = 57;                   // PCB x (nut stays 1.6 mm clear of U6, wall-to-J2 depth 8.1 mm)
 gps_sma_z_above_board_top = 7.5;
-gps_sma_d    = 6.5;                  // 1/4-36 bulkhead
-gps_sma_flat = 5.9;                  // D-flat width (single flat at the bottom)
+gps_sma_d    = 6.5;                  // datasheet hole
+gps_sma_flat = 5.85;                 // datasheet D-flat (flat to opposite edge), flat at the bottom
 gps_sma_dflat= true;
+gps_sma_max_panel = 3.8;             // datasheet; local wall is thinned if `wall` exceeds this
 
 /* [Printing helpers] */
-teardrop_holes = true;               // 45 degree top on round wall holes: no supports/bridging
+teardrop       = false;              // true: 45-degree teardrop tops on round wall holes (default: truly round)
+hole_tol       = 0.15;               // added to every datasheet hole diameter for FDM shrinkage
 
 /* [Lid access holes] */
-rv1_access     = true;
+rv1_access     = false;              // off by default (Robert): no RV1 hole or tube in the lid
 rv1_pcb        = [83.5, 90.5];       // RV1 centre (pads 81..86 x 88..93)
 rv1_hole_d     = 4.0;
 rv1_tube_od    = 7.0;
 rv1_top_above_board_bottom = 7.0;    // RV1 body top (est.)
 rv1_tube_gap   = 3.0;                // tube end stops this far above the trimmer
-boot_access    = true;
+boot_access    = false;              // off by default (Robert): no BOOT/RESET pinholes or tubes
 boot_pcb       = [[57.5,68.3],[57.5,77.3]];   // the two Pico buttons (BOOT / RESET), model data
 boot_hole_d    = 3.0;
 boot_tube_od   = 6.4;
@@ -128,7 +139,7 @@ boot_top_above_board_bottom = 9.1;
 boot_tube_gap  = 3.0;
 
 /* [Ventilation slots in the lid (optional)] */
-vents_on     = true;
+vents_on     = false;   // off by default: solid lid for outdoor use
 vent_w       = 1.8;
 vent_pitch   = 3.8;
 vents_pa     = [60, 38, 76, 60];     // x0,y0,x1,y1 PCB: over U3/U6 (PA), slots run along y
@@ -157,6 +168,7 @@ ccx = (out_x0+out_x1)/2;  ccy = -(out_y0+out_y1)/2;   // case centre (scad coord
 echo("FIT", ccx, ccy, zb, zt, z_in, z_top, split_z);
 echo("CASE outer X/Y/Z mm", out_x1-out_x0, out_y1-out_y0, z_top);
 echo("CAVITY X/Y mm", cav_x1-cav_x0, cav_y1-cav_y0, "board bottom z", zb, "board top z", zt);
+echo("GROMMET", grommet_on, grommet_wall, grommet_pos, split_z, grommet_hole_d, grommet_panel_t);
 echo("lid underside z", z_in, "split z", split_z, "lid skirt h", z_top-split_z);
 
 // ---------- 2D shapes in scad coords (y flipped) -------------------
@@ -174,14 +186,39 @@ module ears2d() {
         }
     }
 }
-module lip2d()    { difference() { offset(delta=lip_w) cav2d(); cav2d(); } }
-module groove2d() { difference() { offset(delta=lip_w+lip_tol) cav2d(); cav2d(); } }
+// band of wall around the grommet where the lap joint becomes a butt joint
+module grommet_band2d() {
+    h = grommet_od/2 + 1.5;
+    if (grommet_on) {
+        if (grommet_wall=="right")  translate([cav_x1-3, -grommet_pos-h]) square([wall+6, 2*h]);
+        if (grommet_wall=="left")   translate([cav_x0-wall-3, -grommet_pos-h]) square([wall+6, 2*h]);
+        if (grommet_wall=="top")    translate([grommet_pos-h, -cav_y0-3]) square([2*h, wall+6]);
+        if (grommet_wall=="bottom") translate([grommet_pos-h, -cav_y1-wall-3]) square([2*h, wall+6]);
+    }
+}
+module lip2d()    { difference() { offset(delta=lip_w) cav2d(); cav2d(); grommet_band2d(); } }
+module groove2d() { difference() { offset(delta=lip_w+lip_tol) cav2d(); cav2d(); grommet_band2d(); } }
+// grommet cut, shared by base and lid: round hole centred on the joint + inside pad thinning the wall
+module grommet_cut() {
+    if (grommet_on) {
+        wall_cut(grommet_wall, grommet_pos, split_z) hole_round(grommet_hole_d);
+        t = wall - grommet_panel_t;          // material removed from the inside face
+        p = grommet_od + 1.5;                // pad square, a bit larger than the flange
+        if (t > 0) {
+            if (grommet_wall=="right")  translate([cav_x1-1, -grommet_pos-p/2, split_z-p/2]) cube([1+t, p, p]);
+            if (grommet_wall=="left")   translate([cav_x0-t, -grommet_pos-p/2, split_z-p/2]) cube([1+t, p, p]);
+            if (grommet_wall=="top")    translate([grommet_pos-p/2, -cav_y0-1, split_z-p/2]) cube([p, 1+t, p]);
+            if (grommet_wall=="bottom") translate([grommet_pos-p/2, -cav_y1-t, split_z-p/2]) cube([p, 1+t, p]);
+        }
+    }
+}
 
 // ---------- wall hole cutters ---------------------------------------
 // 2D hole shapes in the (u = along wall, v = height) plane
-module hole_round(d) {
-    circle(d=d);
-    if (teardrop_holes)
+module hole_round(d0) {
+    d = d0 + hole_tol;
+    circle(d=d, $fn=96);
+    if (teardrop)
         polygon([[-d/2*cos(45), d/2*sin(45)], [0, d/2/sin(45)], [d/2*cos(45), d/2*sin(45)]]);
 }
 // rounded opening with 45-degree chamfered top (prints without bridging a wide span)
@@ -243,18 +280,22 @@ module base() {
             rotate([0,90,0]) cylinder(d=j1_recess_d, h=j1_recess_depth+1, $fn=64);
         // USB-C
         if (usb_on) wall_cut("left", usb_pcb_y, zb + usb_axis_above_board_bottom) hole_usb(usb_w, usb_h);
-        // grommet
-        if (grommet_on) wall_cut(grommet_wall, grommet_pos, zt + grommet_z_above_board_top) hole_round(grommet_d);
+        // grommet: lower half-hole + thinned pad (the lid has the upper half)
+        grommet_cut();
         // GPS bulkhead SMA
         if (gps_sma_on) wall_cut(gps_sma_wall, gps_sma_pos, zt + gps_sma_z_above_board_top)
             if (gps_sma_dflat) sma_d_hole(gps_sma_d, gps_sma_flat); else hole_round(gps_sma_d);
+        // local thinning for the jack's maximum panel thickness (inactive while wall <= gps_sma_max_panel)
+        if (gps_sma_on && wall > gps_sma_max_panel && gps_sma_wall=="top")
+            translate([gps_sma_pos-7, -cav_y0-1, zt + gps_sma_z_above_board_top-7]) cube([14, 1+wall-gps_sma_max_panel, 14]);
     }
 }
 // round 1/4-36 hole with a single flat on the bottom (anti-rotation D)
-module sma_d_hole(d, flat) {
+module sma_d_hole(d0, flat0) {
+    d = d0 + hole_tol; flat = flat0 + hole_tol;
     // flat-to-opposite-side distance is `flat` (e.g. 5.9 of a 6.5 circle)
     intersection() {
-        hole_round(d);
+        hole_round(d0);
         translate([-d, d/2 - flat]) square([2*d, 3*d]);
     }
 }
@@ -298,6 +339,8 @@ module lid() {
         if (boot_access) for (b = boot_pcb) translate([b[0], -b[1], zb]) cylinder(d=boot_hole_d, h=z_top, $fn=32);
         // vents
         if (vents_on) { vent_slots(vents_pa); vent_slots(vents_reg); }
+        // grommet: upper half-hole + thinned pad
+        grommet_cut();
         // engraved callsign (reads correctly from above)
         translate([callsign_pos[0], -callsign_pos[1], z_top-engrave_depth])
             linear_extrude(engrave_depth+0.01)

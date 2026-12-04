@@ -1,71 +1,80 @@
-# WSPRAmp rev 1.2 case (3D-printable, parametric OpenSCAD)
+# WSPRAmp rev 1.2 case (3D-printable, parametric OpenSCAD, outdoor version)
 
-`wspramp_case.scad` is a clean parametric design written for this board (no outside library). Board data comes
-from `WSPRAmp-layout.kicad_pcb` at rev 1.2 (c65781f); all positions are KiCad PCB coordinates.
-The callsign is a parameter: `callsign = "N2GF"` (engraved 0.8 mm into the lid top).
+`wspramp_case.scad` is a parametric design written for this board; it doesn't use an outside library. The board data comes from
+`WSPRAmp-layout.kicad_pcb` at rev 1.2, and all positions are KiCad PCB coordinates. The callsign is a parameter,
+`callsign = "N2GF"`, engraved 0.8 mm into the lid top. The lid is otherwise solid: no vents and no access holes.
 
 | file | what |
 |---|---|
-| `wspramp_case.scad` | the parametric model (`part = base / lid / lid_print / plate / assembly / open / lid_top / exploded`) |
+| `wspramp_case.scad` | the model (`part = base / lid / lid_print / plate / assembly / open / lid_top / exploded`) |
 | `wspramp_case_base.stl` | base, print floor-down |
-| `wspramp_case_lid.stl` | lid, already flipped: print with the flat engraved top on the bed |
-| `wspramp_case_plate.3mf` | both parts on one plate (119.7 x 169 mm) for Bambu Studio |
-| `fit_check.py`, `FIT_CHECK.txt` | fit check against the .kicad_pcb (text parse only) and its last result |
-| `renders/` | assembled (2 angles), lid off (iso and top), lid with the callsign |
+| `wspramp_case_lid.stl` | lid, already flipped: print with the engraved top on the bed |
+| `wspramp_case_plate.3mf` | both parts on one plate for Bambu Studio |
+| `fit_check.py`, `FIT_CHECK.txt` | fit check against the .kicad_pcb (text parse only, no KiCad API) and its last result |
+| `renders/` | assembled, lid off, callsign, and close-ups of the grommet at the split and of the GPS SMA hole |
 
-Re-make the files: `openscad -D 'callsign="K1ABC"' -D 'part="plate"' -o plate.3mf wspramp_case.scad`
+Re-make: `openscad -D 'callsign="K1ABC"' -D 'part="plate"' -o plate.3mf wspramp_case.scad`
 
 ## Design
+* **Size:** outside 107.7 x 69.6 x 31.4 mm (119.7 x 81.6 mm with the four screw ears). Cavity 103.3 x 65.2 mm.
+  Board gap 0.6 mm on the left, top and bottom, and 1.7 mm on the right (the J1 SMA flange). Wall 2.2 mm, floor 2.0 mm, lid top 2.4 mm.
+* **Board mount:** standoffs under H1..H4, 4 mm tall (board bottom 6 mm above the case bottom), M2 x 6 self-tapping screws
+  (1.7 mm pilot holes), or `use_inserts = true` for M2 heat-set inserts. **Clip leads to 3 mm or less**, especially U6 (TO-220).
+* **Lid:** lap joint (1 mm lip on the base, 0.2 mm clearance) with four M3 x 16 screws in the corner ears. The joint is at z = 23.
+  The lid underside is 2.6 mm above U6, the tallest part. Set `max_part_h = 18.6` if U6 isn't fitted.
+* **Holes are truly round** (`teardrop = false`). `hole_tol = 0.15` mm is added to every datasheet hole for FDM shrinkage.
+  No supports are needed: the round holes are small, and the grommet half-holes open toward the top of each printed part.
+* `rv1_access`, `boot_access` and `vents_on` are **off by default**, so the lid has no tubes, pinholes or slots. Turn them back on if needed.
 
-* **Size:** outside 107.7 x 69.6 x 31.4 mm (119.7 x 81.6 mm including the four screw ears). Cavity 103.3 x 65.2 mm.
-  Board gap 0.6 mm on the left, top and bottom, and 1.7 mm on the right (the J1 SMA flange ends at x = 142.37).
-  Wall 2.2 mm, floor 2.0 mm, lid top 2.4 mm. About 46 g (base) + 28 g (lid) if printed solid; much less at 15 % infill.
-* **Board mount:** four standoffs under H1..H4 (x 43.5/137.5, y 37.5/94.5), 5.6 mm OD, 4.0 mm tall,
-  so the board bottom sits 6.0 mm above the case bottom with 4 mm for solder tails.
-  **Clip long leads (especially U6, the TO-220 option) to 3 mm or less.**
-  1.7 mm pilot holes for M2 x 6 screws (they cut their own thread), or set `use_inserts = true` for M2 heat-set inserts (3.2 mm holes).
-* **Lid:** lap joint (1 mm lip on the base, 0.2 mm clearance) held by **four M3 screws in corner ears**, with pilot holes for self-tapping
-  M3 or `use_lid_inserts = true` for inserts. The screws are outside the board, so the board is never loaded by them.
-  Joint at z = 23 mm. Lid underside at z = 29.0, which is 2.6 mm above U6 (the tallest part, 20.4 mm over the board bottom).
-  If you don't fit U6, set `max_part_h = 18.6` to save 1.9 mm of height.
-* **No supports needed.** Round wall holes have a 45-degree teardrop top, the USB opening has chamfered corners,
-  the lid prints upside down with every hole opening toward the bed or upward.
-
-## Openings (PCB coordinates, z from the case bottom)
-
+## Openings (z from the case bottom)
 | opening | wall | position | size |
 |---|---|---|---|
-| J1 antenna SMA (on-board edge-launch) | right | PCB y 53.0, z 8.25 (the SMA axis, from its STEP model) | 7.0 mm hole plus a 12 mm x 1 mm pocket outside so the cable nut reaches 3.8 mm of thread |
-| Power / USB grommet | right | PCB y 82.75 (J3 EXT PWR header centre), z 13.6 | 9.7 mm (3/8 in panel hole + print tolerance), parameter `grommet_d` |
-| Pico USB-C | left | PCB y 72.84, z 14.2 | 15 x 9 mm (fits an overmoulded plug). `usb_on = false` removes it |
-| GPS bulkhead SMA | top | PCB x 57, z 15.1 | 6.5 mm 1/4-36 hole with a D-flat (5.9 mm), parameter `gps_sma_d`, `gps_sma_flat` |
-| RV1 bias trim | lid | PCB (83.5, 90.5) | 4 mm hole in a hanging tube that ends 3 mm above the trimmer |
-| Pico BOOT / RESET | lid | PCB (57.5, 68.3) and (57.5, 77.3) | 3 mm pin holes in tubes, 3 mm above the buttons (check which button is BOOT on your Pico) |
-| Vents | lid | over U3/U6 (x 60..76, y 38..60) and U5/F1 (x 108..124, y 84..96) | 1.8 mm slots, `vents_on` |
+| J1 antenna SMA (on-board edge-launch) | right | PCB y 53.0, z 8.25 (the SMA axis, from its STEP model) | 7.0 mm round + a 12 mm x 1 mm outside pocket (3.8 mm of thread exposed) |
+| Cable grommet, **in the base/lid split** | right | PCB y 82.75 (J3 EXT PWR), centred on the joint z = 23 | 9.5 mm hole (half in the base, half in the lid), wall thinned to 1.57 mm |
+| GPS female SMA bulkhead | top | PCB x 57, z 15.1 | 6.5 mm round with one D-flat 5.85 mm |
+| Pico USB-C (option, `usb_on`) | left | PCB y 72.84, z 14.2 | 15 x 9 mm |
 
-The Pico's USB-C faces left and sits 0.25 mm inside the board edge, so a USB cable plugs straight in through the left opening.
-That means the grommet carries only the power cable (J3). A USB-C plug (about 12 x 6.5 mm) will not pass a 9.5 mm round hole,
-so use the grommet for a plugless cable or a small-connector cable, or let it carry a USB cable that ends in wires.
+### Cable grommet: Keystone 739
+Source: Keystone catalog M65, "Rubber grommets" table. Buna-N rubber, inside diameter 6.4 mm (.250), mounting hole 9.5 mm (.375),
+panel thickness 1.57 mm (.062), outside diameter 14.3 mm (.562), height 6.4 mm (.250).
+Parameters: `grommet_hole_d = 9.5`, `grommet_panel_t = 1.57`, `grommet_wall = "right"`, `grommet_pos = 82.75`.
+
+The hole is centred on the joint line. The lower half is in the base wall and the upper half is in the lid skirt. On both parts the wall is
+thinned from the inside to 1.57 mm over a 15.8 mm square pad, so the grommet groove seats. Across the grommet band the lap joint becomes a
+plain butt joint: the base lip and the lid groove are removed there, and the lap joint continues everywhere else.
+To fit it, put the grommet on the cable (6.4 mm bore, so a 3 to 6 mm cable), plug the cable into J3 or the board inside, and press the grommet
+into the base half-hole. Then lower the lid: its half-hole closes over the grommet. The plug never has to pass through the hole, so its size doesn't matter.
+
+**Why the right wall:** J3 (5-9 V EXT PWR) is 11 mm from that wall. A USB-C cable can't plug into the Pico from inside the case,
+because the Pico's USB-C faces the left wall with only 0.25 mm + 0.6 mm between the receptacle and the wall, and a plug needs about 15-20 mm.
+So the Pico keeps its own left-wall USB-C opening (`usb_on = true`, default). For a sealed outdoor build powered through J3, set `usb_on = false`
+and use the grommet only. USB is then needed only on the bench, with the lid off.
+
+### GPS bulkhead: Amphenol RF 901-10850 (female SMA jack, rear mount)
+Source: Amphenol RF customer drawing 901-10850 (amphenolrf.com). 1/4-36 UNS-2A thread, 8 mm hex nut. Recommended panel hole is 6.5 mm (.256)
+with one 'D' flat 5.85 mm (.230), and maximum panel thickness is 3.8 mm (.150). The 2.2 mm wall is within that, so no local thinning is needed
+(the model thins it automatically only if `wall > gps_sma_max_panel`). Other jacks with the same 6.5/6.6 mm D-cutout and ≥ 2.2 mm panel range
+also fit, for example Amphenol 132397 (6.60/6.10). Ready-made u.FL to SMA-female bulkhead pigtails (RG1.13, 100 mm) are common; check the drawing of the one you buy.
+There is 8.1 mm between the inside of the wall and the J2 header, which is the depth the jack body behind the wall can use.
+
+## Outdoor use
+* **Material:** print in **ASA** for UV and heat (best outdoors). PETG is acceptable. Avoid PLA in sun: it softens at about 55 °C.
+* **Openings:** the grommet seals the cable entry, and the SMA bulkhead jack seals with its nut and lock washer.
+  Close the USB-C opening (`usb_on = false`) for a sealed build, and seal J1's SMA thread with a weatherproof boot or self-amalgamating tape.
+* **Lid joint:** for rain, run a thin bead of silicone/RTV around the lip before closing, or cut a 1 mm foam or rubber gasket for the joint.
+  I didn't add a gasket groove; the lap joint already sheds water. Mount the case with the grommet facing down or sideways.
 
 ## Parts
+* 4 x M2 x 6 screws (board), 4 x M3 x 16 screws (lid); heat-set inserts optional
+* 1 x Keystone 739 grommet (9.5 mm hole, 1.57 mm panel, 6.4 mm bore)
+* 1 x female SMA rear-mount bulkhead jack, 6.5 mm D-hole (Amphenol RF 901-10850 or equivalent) / u.FL to SMA-female bulkhead pigtail, 100 mm
+  (150 mm for slack). Most GPS antennas end in SMA male, which mates with this female jack.
 
-* 4 x M2 x 6 mm pan-head screws for the board (4 x M2 x 3 heat-set inserts optional)
-* 4 x M3 x 16 mm screws for the lid (head 6 mm or less), or M3 x 4 inserts and 16 mm screws
-* 1 x 3/8 in (9.5 mm) panel-hole rubber grommet, 1/16 to 1/8 in panel, with a bore that fits your power cable
-* 1 x SMA bulkhead connector, 1/4-36 thread with D-flat (nut and washer; your panel is 2.2 mm, with 3.8 mm exposed on J1's side)
-* 1 x u.FL/IPEX to SMA bulkhead pigtail (RG1.13): **100 mm** is the right length (the run is about 25-40 mm to the wall hole, and
-  the cable must not bend tighter than about 10 mm radius); 150 mm gives slack. **Check the connector gender:** most GPS antennas end in an
-  SMA male (pin), which needs a female bulkhead jack. The 8.1 mm between the wall and the J2 header is the most depth the bulkhead body and nut can use.
+## Printing (Bambu P2S)
+ASA or PETG, 0.2 mm layers (0.12-0.16 mm on the lid for crisp letters), 4-5 walls, 15-20 % infill, no supports. For ASA use the enclosure and a brim.
+Base floor-down; lid with the engraved top on the bed (the files are already oriented).
 
-## Printing (Bambu P2S, PLA or PETG)
-
-* 0.2 mm layers, 0.42 mm lines, 4 to 5 walls, 15 to 20 % infill, no supports, no brim needed.
-* Base: floor on the bed. Lid: flat top on the bed (use the lid STL or the plate 3MF as is), 0.12 to 0.16 mm layers give crisp callsign letters.
-* If the SMA, USB or grommet holes are tight, enlarge the parameter by 0.1 mm rather than drilling.
-
-## Fit check summary (`FIT_CHECK.txt`)
-
-The board outline, standoff axes, hole positions and part collisions were checked from the .kicad_pcb text and the KiCad 3D export (kicad-cli).
-Result: all checks pass, with 0 mm3 overlap between 36 part blocks (board, parts, J1 SMA) and the printed parts.
-**Estimated, not modelled:** the toroids (14 mm), F1 (18.5 mm), RV1 (7 mm) and the GPS module height. The 3D export did not include their models.
-Confirm against the real board before printing the final lid. `max_part_h`, `rv1_top_above_board_bottom` and `rv1_tube_gap` are the parameters to tune.
+## Fit check (`FIT_CHECK.txt`): all checks pass
+These are checked: the board outline vs the cavity, the standoff axes vs H1..H4, the J1 hole on the SMA axis (0.00 mm offset), the USB-C opening,
+the grommet centred on the joint with the wall at 1.56 mm, the GPS D-hole, no part collisions (36 solids, 0 mm3), and the lid 2.6 mm above U6.
+**Estimated, not modelled:** the toroids (14 mm), F1 (18.5 mm), RV1 (7 mm) and the GPS module height. Confirm against the real board before the final print.
