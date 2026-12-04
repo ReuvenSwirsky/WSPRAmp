@@ -14,3 +14,4 @@ __pycache__/
 # rev 1.2 simulation scratch
 sim/cases/*.raw
 sim/cases/*.op.raw
+sim/results/*.err

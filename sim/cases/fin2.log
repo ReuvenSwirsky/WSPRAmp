@@ -1,0 +1,33 @@
+LTspice 26.0.2 for Windows
+Circuit: D:\repos\WSPRAmp-rev12\sim\cases\fin2.cir
+Start Time: Wed Dec  2 12:32:45 2026
+Options:plotwinsize=0 numdgt=7 gmin=1e-12
+solver = Normal
+Maximum thread count: 48
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.262 seconds.
+
+Files loaded:
+D:\repos\WSPRAmp-rev12\sim\cases\fin2.cir
+
+pout: AVG(V(out)*V(out)/50.0 )=2.45227850433e-23 FROM 5.46665908e-06 TO 6e-06
+vout_pk: MAX(V(out) )=5.35604688292e-11 FROM 5.46665908e-06 TO 6e-06
+vd_max: MAX(V(nd) )=8.95863586925 FROM 5.46665908e-06 TO 6e-06
+vd_min: MIN(V(nd) )=8.95863586916 FROM 5.46665908e-06 TO 6e-06
+id_pk: MAX(I(LP1)-I(LS1) )=0.275760878195 FROM 5.46665908e-06 TO 6e-06
+id_avg: AVG(I(LP1)-I(LS1) )=0.275760878194 FROM 5.46665908e-06 TO 6e-06
+pd_u3: AVG(V(nd)*(I(LP1)-I(LS1)) )=2.47044129471 FROM 5.46665908e-06 TO 6e-06
+i_sup: AVG(-I(Vsup) )=0.275760878886 FROM 5.46665908e-06 TO 6e-06
+i_sup_pk: MAX(-I(Vsup) )=0.275760878886 FROM 5.46665908e-06 TO 6e-06
+p_sup: AVG(-I(Vsup)*V(vin) )=2.48184790997 FROM 5.46665908e-06 TO 6e-06
+vg_avg: AVG(V(g) )=2.19999999999 FROM 5.46665908e-06 TO 6e-06
+vg_max: MAX(V(g) )=2.19999999999 FROM 5.46665908e-06 TO 6e-06
+vg_min: MIN(V(g) )=2.19999999999 FROM 5.46665908e-06 TO 6e-06
+vrail_pp: PP(V(n5) )=1.79431580705e-10 FROM 5.46665908e-06 TO 6e-06
+vc7_dc: AVG(V(n7)-V(n7a) )=8.95863586921 FROM 5.46665908e-06 TO 6e-06
+i_drv_pk: MAX(abs(I(Rdrv)) )=8.18234369149e-15 FROM 5.46665908e-06 TO 6e-06
+vout_dc: AVG(V(out) )=-6.13352217135e-12 FROM 5.46665908e-06 TO 6e-06
+ic7_rms: RMS(I(C7) )=7.03263698371e-13 FROM 5.46665908e-06 TO 6e-06
