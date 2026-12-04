@@ -5178,6 +5178,17 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET C317C103K5R5TA (10 nF X7R 50 V, 5.08 mm)"
+			(at 113.03 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 113.03 83.82 0)
 			(hide yes)
@@ -5282,6 +5293,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 101.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo CFR-25JB-52-100K (100 kohm 1/4 W)"
 			(at 101.6 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5397,6 +5419,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 86.36 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "10k trimmer, 10 mm, side adjust, 5x5 mm pin triangle (e.g. Same Sky PTN10-C10HB20)"
 			(at 86.36 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5525,6 +5558,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 140.97 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo CFR-25JB-52-100R (100 ohm 1/4 W)"
 			(at 140.97 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -5727,6 +5771,17 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET C317C102J1G5TA (1 nF C0G 100 V, 5.08 mm); if U3 is fitted use C317C221J1G5TA (220 pF)"
+			(at 99.06 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 99.06 110.49 0)
 			(hide yes)
@@ -5831,6 +5886,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 134.62 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "onsemi BS170 (TO-92, pins D-G-S); fit only if U6 is not fitted"
 			(at 134.62 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -5948,6 +6014,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 205.74 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KEMET C317C121J1G5TA (120 pF C0G 100 V, 5.08 mm)"
 			(at 205.74 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -6150,6 +6227,17 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET C317C121J1G5TA (120 pF C0G 100 V, 5.08 mm)"
+			(at 190.5 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 190.5 110.49 0)
 			(hide yes)
@@ -6255,6 +6343,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 33.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Waveshare RP2350-Zero (SKU 29361), headers fitted"
 			(at 33.02 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -6408,6 +6507,17 @@
 				)
 			)
 		)
+		(property "MPN" "TE/Linx CONSMA003.062 (TE L9000266-01), edge SMA for 1.6 mm board; alt. SparkFun SMA-02-101-TGG (PRT-14084)"
+			(at 223.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 223.52 110.49 0)
 			(hide yes)
@@ -6477,6 +6587,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 207.01 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Bourns 8230-10-RC (0.39 uH axial)"
 			(at 207.01 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -6601,6 +6722,17 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET C317C330J1G5TA (33 pF C0G 100 V, 5.08 mm)"
+			(at 140.97 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 140.97 100.33 0)
 			(hide yes)
@@ -6714,6 +6846,17 @@
 				)
 			)
 		)
+		(property "MPN" "Sullins PRPC040SAAN-RC (break-away 2.54 mm header, cut 1x5)"
+			(at 24.13 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 24.13 54.61 0)
 			(hide yes)
@@ -6805,6 +6948,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 198.12 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KEMET C317C181J1G5TA (180 pF C0G 100 V, 5.08 mm)"
 			(at 198.12 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -6919,6 +7073,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 124.46 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Fastron MECC-1R0M-01 (1 uH axial)"
 			(at 124.46 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -7121,6 +7286,17 @@
 				)
 			)
 		)
+		(property "MPN" "Same FT37-43 core as LP1 (bifilar); winding guide to come"
+			(at 160.02 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 160.02 102.87 0)
 			(hide yes)
@@ -7223,6 +7399,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 199.39 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Bourns 8230-10-RC (0.39 uH axial)"
 			(at 199.39 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -7425,6 +7612,17 @@
 				)
 			)
 		)
+		(property "MPN" "Hand-wound on Fair-Rite 5943000201 (FT37-43); winding guide to come"
+			(at 149.86 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" ""
 			(at 149.86 102.87 0)
 			(hide yes)
@@ -7527,6 +7725,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 181.61 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KEMET C322C472J5G5TA (4.7 nF C0G 50 V, 5.08 mm)"
 			(at 181.61 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7640,6 +7849,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 149.86 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Sullins PRPC040SAAN-RC (break-away 2.54 mm header, cut 1x2)"
 			(at 149.86 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -7829,7 +8049,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_Bourns_MF-RHT050"
+		(property "Footprint" "WSPRAmp:Fuse_Bourns_MF-R090_P5.10mm"
 			(at 167.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -9353,6 +9573,17 @@
 				)
 			)
 		)
+		(property "MPN" "Sullins PRPC040SAAN-RC (cut 1x2) + Sullins SPC02SYAN shunt"
+			(at 171.45 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "Closed: regulator (from external supply) powers the Pico 5V pin. Open: Pico powered from USB only"
 			(at 171.45 58.42 0)
 			(hide yes)
@@ -9444,6 +9675,17 @@
 			)
 		)
 		(property "Datasheet" ""
+			(at 191.77 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Sullins PRPC040SAAN-RC (cut 1x3) + Sullins SPC02SYAN shunt"
 			(at 191.77 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10630,7 +10872,7 @@
 				)
 			)
 		)
-		(property "MPN" "2.2 kohm 1/4 W"
+		(property "MPN" "Yageo CFR-25JB-52-2K2 (2.2 kohm 1/4 W)"
 			(at 80.01 118.11 0)
 			(hide yes)
 			(show_name no)
