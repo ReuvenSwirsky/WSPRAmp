@@ -1,0 +1,136 @@
+=== u6_100k_paen_first_450us  44s  meas=15 ===
+  i_peak_dn       1.45316
+  i_peak_up       1.3678
+  i_steady        0.149684
+  pout_100us      0.266172
+  pout_200us      0.196599
+  pout_300us      0.150183
+  pout_400us      0.126781
+  pout_steady     0.121987
+  vd_max          8.53691
+  vg_max          3.66269
+  vg_min          1.43547
+  vg_steady       1.94639
+  vout_pk_steady  3.50088
+  vout_pk_up      6.69539
+  vrail_min       4.56405
+=== u6_100k_paen_first_1500us  93s  meas=15 ===
+  i_peak_dn       0.13138
+  i_peak_up       1.3678
+  i_steady        0.131364
+  pout_100us      0.266172
+  pout_200us      0.196599
+  pout_300us      0.150183
+  pout_400us      0.126781
+  pout_steady     0.106857
+  vd_max          8.53691
+  vg_max          3.66269
+  vg_min          0.555125
+  vg_steady       1.90491
+  vout_pk_steady  3.25673
+  vout_pk_up      6.69539
+  vrail_min       4.58966
+=== u6_22k_paen_first_450us  31s  meas=15 ===
+  i_peak_dn       0.129898
+  i_peak_up       1.10922
+  i_steady        0.129896
+  pout_100us      0.1217
+  pout_200us      0.106076
+  pout_300us      0.105481
+  pout_400us      0.105493
+  pout_steady     0.105513
+  vd_max          8.87745
+  vg_max          3.65237
+  vg_min          0.569997
+  vg_steady       1.90124
+  vout_pk_steady  3.23718
+  vout_pk_up      7.19956
+  vrail_min       4.66724
+=== u3_100k_paen_first_600us  54s  meas=15 ===
+  i_peak_dn       0.109529
+  i_peak_up       0.304466
+  i_steady        0.109515
+  pout_100us      0.118405
+  pout_200us      0.111634
+  pout_300us      0.111458
+  pout_400us      0.111446
+  pout_steady     0.111508
+  vd_max          9.55776
+  vg_max          4.63146
+  vg_min          0.769002
+  vg_steady       2.2077
+  vout_pk_steady  3.32137
+  vout_pk_up      8.2299
+  vrail_min       4.90866
+=== u6_100k_settled  3s  meas=3 ===
+  i_steady        0.129429
+  pout_steady     0.105182
+  vg_steady       1.89995
+=== u6_22k_settled  3s  meas=3 ===
+  i_steady        0.129488
+  pout_steady     0.10519
+  vg_steady       1.90013
+=== u6_10k_settled  3s  meas=3 ===
+  i_steady        0.1295
+  pout_steady     0.105149
+  vg_steady       1.9002
+=== u3_100k_settled  4s  meas=3 ===
+  i_steady        0.108421
+  pout_steady     0.109895
+  vg_steady       2.19962
+=== u3_10k_settled  4s  meas=3 ===
+  i_steady        0.108174
+  pout_steady     0.10906
+  vg_steady       2.20021
+=== u6_100k_rf_first_2us  69s  meas=12 ===
+  i_peak_bias_off 0.00541924
+  i_peak_dn       0.131257
+  i_peak_up       0.131281
+  i_steady        0.131258
+  pout_steady     0.106768
+  vd_max          7.56087
+  vg_max          2.37472
+  vg_min          -4.45866e-13
+  vg_steady       1.90436
+  vout_pk_steady  3.2554
+  vout_pk_up      3.2554
+  vrail_min       4.96062
+=== u6_100k_rf_first_500us  169s  meas=12 ===
+  i_peak_bias_off 0.00808973
+  i_peak_dn       0.128127
+  i_peak_up       0.128141
+  i_steady        0.127899
+  pout_steady     0.103819
+  vd_max          7.4792
+  vg_max          2.36926
+  vg_min          -0.590217
+  vg_steady       1.89613
+  vout_pk_steady  3.2142
+  vout_pk_up      3.2142
+  vrail_min       4.96156
+=== u3_100k_rf_first_2us  40s  meas=12 ===
+  i_peak_bias_off 0.00951314
+  i_peak_dn       0.10953
+  i_peak_up       0.10953
+  i_steady        0.109515
+  pout_steady     0.111509
+  vd_max          7.19325
+  vg_max          3.39074
+  vg_min          -0.103418
+  vg_steady       2.20773
+  vout_pk_steady  3.32133
+  vout_pk_up      3.32138
+  vrail_min       4.96714
+=== u3_100k_rf_first_200us  95s  meas=12 ===
+  i_peak_bias_off 0.0116426
+  i_peak_dn       0.109528
+  i_peak_up       0.10953
+  i_steady        0.109514
+  pout_steady     0.111506
+  vd_max          7.19318
+  vg_max          3.39074
+  vg_min          -1.40672
+  vg_steady       2.20769
+  vout_pk_steady  3.32133
+  vout_pk_up      3.32136
+  vrail_min       4.96714
