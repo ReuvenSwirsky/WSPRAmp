@@ -1,5 +1,10 @@
 # WSPRAmp rev 1.2 - change rationale (GrokReport)
 
+> **Superseded in part by [GrokFinal.md](./GrokFinal.md) (2026-12-04).** Corrections: the R1 "16%" output loss
+> below was a measurement-window artifact (settled output is 105 mW / 0.130 A at 100 k, 22 k and 10 k; R1 stays
+> 100 k for RF isolation). The 125 mW / 0.155 A "steady" figures were not yet settled. Both branches have since
+> been pushed. F1 now has a straight 5.1 mm MF-R090 footprint and C2 is the 5.08 mm C317 part.
+
 Date: 2026-12-04 (Pacific). Branch `rev-1.2-power`, worktree `D:\repos\WSPRAmp-rev12`.
 This is the notes file for the changes made after the review in
 [ClaudeReport.md](./ClaudeReport.md) (review written at `96dfdf9`, file committed as

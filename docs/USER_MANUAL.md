@@ -2,7 +2,7 @@
 
 **A 10 m WSPR transmitter kit: a small Pico-based board that sends weak-signal beacons in the 10 m WSPR window (WSPR dial frequency 28.1246 MHz).**
 
-*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `grokbot` (merge `bcfe5fc` plus GP6 park-low `2de68de`), see Section 9.*
+*Board revision 1.2 (branch `rev-1.2-power`).  Firmware: `pico-WSPR-tx-enhanced`, branch `grokbot` at commit `eef2000` (PA_EN, GP6 park-low, hop ON, 10 m every-slot defaults), see Section 9.*
 
 *The board's silkscreen says **"10 m WSPR  rev 1.2"**, with no single transmit frequency (the firmware hops inside the WSPR window by default). 28.1246 MHz is simply the standard WSPR dial frequency of the 10 m band.*
 
@@ -28,7 +28,7 @@ Output goes to a 50-ohm antenna (or a **dummy load** while testing) through the 
 
 The board also has an optional **external power chain** (J3, F1, D1, D3, C8, U5 ...). You do **not** need it for the recommended build below - the board runs from the USB cable. You can fit it later.
 
-![Rev 1.2 board, front copper and silkscreen](silk_title/pcb_after_silk_title.png)
+![Rev 1.2 board, front copper and silkscreen](silk_title/pcb_final_front.png)
 
 *The board, front side. Part names such as C12 or JP1 are printed next to each part.*
 
@@ -47,6 +47,7 @@ The board has several alternatives built in. To keep it simple, build exactly th
 | Output filter inductors **L2, L3** | **Bourns 8230-10-RC, 0.39 uH** (ready-made, no winding) | Just solder them in. |
 | Filter capacitors | C4 = C6 = **120 pF**, C5 = **180 pF**, C7 = 4.7 nF, C2 = 10 nF | All "C0G" (very stable) types - values are printed in the BOM. |
 | Power | **USB only ("mode a")** | JP1 on pins 2-3, JP2 open, J3 empty. No external supply. |
+| Transformer LP1/LS1 | Wind it from **Robert's winding guide** (coming separately) | One FT37-43 ring; the turn count and wire are in that guide, not here. |
 | Amp supply | 5 V from the USB cable | No heatsink needed on U6 at 5 V (SPICE: about 0.5-0.6 W in the FET). |
 
 Everything else (U3, the other FETs, 9 V external power, other inductors) is in the **Advanced options** box at the end.
@@ -81,9 +82,9 @@ All capacitors on this board are **through-hole** (hand-solderable; C9-C15, whic
 | U6 | 1 | MOSFET, N-channel logic-level, TO-220 | Vishay IRL510PBF | DK IRL510PBF-ND (seen, ~3,700) | Gate-Drain-Source = pins 1-2-3. Tab is **drain**. |
 | L2, L3 | 2 | Inductor 0.39 uH, axial, phenolic core | Bourns 8230-10-RC | DK M8164-ND (seen, ~800-900) | Not at Mouser stock (**M stock?**) |
 | L1 | 1 | Inductor 1 uH, 1.8 A, axial (RF choke on the amp supply) | Fastron MECC-1R0M-01 | M listing only - **stock?** | No DigiKey listing found. |
-| LP1, LS1 | 1 set | Transformer: **one** FT37-43 ferrite ring + enamelled wire (see 4c) | Fair-Rite 5943000201 (FT37-43) | M 623-5943000201 - **stock?** | **Winding is the hardest step; read 4c.** |
+| LP1, LS1 | 1 set | Transformer: **one** FT37-43 ferrite ring + enamelled wire (see 4c) | Fair-Rite 5943000201 (FT37-43) | M 623-5943000201 - **stock?** | **Wind it from Robert's winding guide (coming separately); read 4c.** |
 | C1 | 1 | 1 nF (1000 pF) C0G, 100 V, radial | KEMET C317C102J1G5TA | DK 399-4201-ND (seen) | |
-| C2 | 1 | 10 nF X7R, 50 V, radial | KEMET C315C103K5R5TA | DK 399-4148-ND (seen) | |
+| C2 | 1 | 10 nF X7R, 50 V, radial, **5.08 mm** lead pitch | KEMET C317C103K5R5TA | DigiKey (seen, about 10,000) | The 2.54 mm C315 part listed before does not fit the 5 mm pads; use the C317. |
 | C3 | 1 | 33 pF C0G, 100 V, radial (schematic says 32 pF; 33 pF is the standard value) | KEMET C317C330J1G5TA | M (seen, ~2,100); DK **stock?** | |
 | C4, C6 | 2 | 120 pF C0G, 100 V, radial | KEMET C317C121J1G5TA | M 80-C317C121J1G5TA (seen, ~240); DK **stock?** | |
 | C5 | 1 | 180 pF C0G, 100 V, radial | KEMET C317C181J1G5TA | DK 399-9761-ND (seen, ~430) | |
@@ -93,8 +94,8 @@ All capacitors on this board are **through-hole** (hand-solderable; C9-C15, whic
 | R1 | 1 | 100 k, 1/4 W axial resistor | Yageo CFR-25JB-52-100K | DK 100KQBK-ND - **stock?** | |
 | R3 | 1 | 100 ohm, 1/4 W axial | Yageo CFR-25JB-52-100R | DK 100QBK-ND - **stock?** | |
 | R4 | 1 | 2.2 k, 1/4 W axial (stands upright) | Yageo CFR-25JB-52-2K2 | DK 2.2KQBK-ND - **stock?** | |
-| RV1 | 1 | Trimmer potentiometer 10 k, horizontal adjust, 5 mm body, triangle pinout (pads 5.00 mm / 5.00 mm) | Piher / Amphenol PT10LH05-103A2020-S (or same geometry PT10 H05 10 k) | Confirm stock at Digi-Key or Mouser before ordering | Geometry matches the board footprint. A top-adjust PT10LV05 will not sit the same way. **Confirm stock and the drawing before you buy.** |
-| J1 | 1 | SMA connector, edge-mount, 1.6 mm board, 2.54 mm pitch launch | SparkFun-style edge SMA (examples: SparkFun PRT-14084, Adafruit 1865, Linx CONSMA003.062) | Check the seller drawing against the 6.3 mm edge footprint | **Not locked to one MPN.** Buy a through-hole/edge SMA made for a 1.6 mm board with the usual 2.54 mm pad pitch; confirm the drawing against the footprint before you order. |
+| RV1 | 1 | 10k trimmer, 10 mm, side adjust, 5x5 mm pin triangle | e.g. **Same Sky PTN10-C10HB20**; also Piher PT10LH05-103A2020-S (right geometry, but hard to buy in the US) | Mouser (Same Sky, seen ~1,800, about $0.58) | **Do NOT buy Piher PT10LH01, PT10LH02 or PT6KH:** their pins are 5 x 2.5 mm and **do not fit**. Most no-name 10 mm side-adjust trimmers with a 5 x 5 mm pin triangle fit. |
+| J1 | 1 | SMA connector, edge-mount, for a 1.6 mm (0.062") board | **TE/Linx CONSMA003.062** (TE L9000266-01) | DK / Mouser **stock?** | Matches the board pads exactly. **Alternate: SparkFun PRT-14084** (Changhong SMA-02-101-TGG), also confirmed to fit. Adafruit 1865 is not confirmed. |
 | J2 | 1 | 1x5 pin header, 2.54 mm | Sullins PRPC040SAAN-RC (40-pin break-away strip) | DK S1011EC-40-ND - **stock?** | One strip makes all headers. |
 | JP1 | 1 | 1x3 pin header | (same strip) | | |
 | - | 1 | Jumper shunt (jumper cap), 2.54 mm | Sullins SPC02SYAN | DK S9001-ND - **stock?** | One shunt for JP1. |
@@ -107,9 +108,9 @@ Only needed for modes b and c (Section 6). All of it sits in the top-right of th
 | Ref | Qty | Part | MPN | DigiKey / Mouser | Notes |
 |---|---|---|---|---|---|
 | J3 | 1 | 1x2 pin header | (break-away strip) | | **Square pad = plus (+).** |
-| F1 | 1 | Resettable fuse, 0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch | Bourns MF-R090 | Digi-Key MF-R090-ND | Right electrical part, but the board footprint (`Fuse_Bourns_MF-RHT050`) has slightly staggered pads and a courtyard that is smaller than the 11.7 mm body. **Confirm the fit (or have the footprint straightened) before you order a lot of boards.** |
+| F1 | 1 | Resettable fuse, 0.9 A hold / 1.8 A trip, 60 V, radial, 5.1 mm lead pitch | Bourns MF-R090 | Digi-Key MF-R090-ND | The footprint now matches the part: two pads in line, 5.1 mm apart, with an outline for the 11.7 mm body. |
 | D1, D2 | 2 | Diode 1N5819 (Schottky, 1 A) | onsemi 1N5819G | DK 1N5819GOS-ND (seen) | |
-| D3 | 1 | TVS diode P6KE12A (protects against voltage spikes) | Littelfuse P6KE12A | stock **not checked** | |
+| D3 | 1 | TVS diode P6KE12A (protects against voltage spikes) | Littelfuse P6KE12A | stock **not checked** | Stands upright; band (cathode) up, toward the "K" mark. |
 | C8 | 1 | 100 uF 25 V electrolytic, radial, 6.3 mm | Panasonic EEU-FR1E101 | DK P14413-ND (seen) | **Polarity matters.** |
 | C9, C11 | 2 | 100 nF 50 V X7R (as C13) | KEMET C315C104K5R5TA | (as above) | |
 | C10 | 1 | 10 uF 25 V X7R (as C12) | KEMET C322C106K3R5TA | (as above) | |
@@ -118,7 +119,7 @@ Only needed for modes b and c (Section 6). All of it sits in the top-right of th
 
 ### 4c. About the transformer (LP1 / LS1) - needs a decision before this is a true "kit"
 
-LP1 and LS1 are two windings (about 2.5 uH each, closely coupled) on a single FT37-43 ring. The project files give the inductance and the ring but **still do not record how many turns or what wire**. A calculation is not a substitute for a tested recipe, so **do not invent a turn count** — confirm it before you wind, or use a ready-made transformer.
+LP1 and LS1 are two windings (about 2.5 uH each, closely coupled) on a single FT37-43 ring. **Robert is writing a separate winding guide** with the turn count, wire size and method; it is coming. This guide deliberately gives no turn count - **wait for the winding guide** (or use a ready-made transformer) rather than guessing.
 
 **Polarity (this matters).** The board now has a small **dot** on the silkscreen next to **pad 1** of both LP1 and LS1 (the end nearer C2). Both wires must **start at the dotted pad-1 end and finish at pad 2** (the end nearer U3):
 
@@ -138,7 +139,7 @@ A straight bifilar winding (two wires laid together, each kept on its own row of
 |---|---|---|
 | **J1** | SMA connector, board edge | RF output: dummy load or antenna (50 ohm). |
 | **J2** | 5-pin header **VCC, GND, TX, RX, PPS** | GPS module. Pin 1 (VCC) is 3.3 V from the Pico. |
-| **J3** | 2-pin header **EXT PWR 5-9V**, **+ on top** (square pad) | Optional external supply. |
+| **J3** | 2-pin header **EXT PWR 5-9V**, **+ on top** (square pad) | Optional external supply: a **regulated** 5-9 V supply only. |
 | **JP1** | 3-pin jumper **EXT / AMP / USB** (pins 1, 2, 3) | Chooses where the amplifier gets its power. |
 | **JP2** | 2-pin jumper **REG / 5V** | Lets the on-board regulator feed the Pico. |
 | **RV1** | Trimmer (small adjustable resistor) | **Bias**: sets how hard the FET is switched on. |
@@ -157,9 +158,11 @@ You choose a mode with **two jumpers and a cable**. The beginner choice is **mod
 | Mode | I want ... | JP1 | JP2 | J3 | USB | Notes |
 |---|---|---|---|---|---|---|
 | **a** (**recommended**) | Everything from USB. Simplest. | **2-3** (toward "USB") | **open** (no shunt) | nothing | plugged | Amp is limited to USB's 5 V. |
-| **b** | Pico + GPS on USB, amp from a separate 5-9 V supply | 1-2 (toward "EXT") | open | 5-9 V, **+ on the square pad** | plugged | Needs the external-power add-on (4b). Handy when you want to program with the amp powered. |
+| **b** | Pico + GPS on USB, amp from a separate **regulated** 5-9 V supply | 1-2 (toward "EXT") | open | 5-9 V, **+ on the square pad** | plugged | Needs the external-power add-on (4b). Handy when you want to program with the amp powered. |
 | **c** | Everything from the external supply, **no USB** | 1-2 | **closed** | **8-9 V** (the regulator needs at least ~7.6 V in) | **UNPLUGGED** | Needs the add-on, incl. U5 and D2. |
 
+> **External supply: use a REGULATED 5-9 V supply. Before you connect it, measure it with nothing connected: it must read under 10 V.** Cheap unregulated "9 V" wall adapters often read 11-13 V with no load, which turns on the protection diode D3 and trips F1. **Never use 12 V or more.**
+>
 > **WARNING: never close JP2 while USB is plugged in.** Closing JP2 connects the regulator's output to the USB 5 V line. Close JP2 only in mode c with the USB cable unplugged.
 >
 > SPICE note: in mode b/c a U6 at 9 V dissipates about 1.0-1.7 W and wants a small clip-on heatsink; the extra voltage does not give much more output power (it is limited by the FET and the drive, not the rail). This is why 5 V USB is the recommended start.
@@ -202,7 +205,7 @@ Follow the white outlines (silkscreen) on the board.
 - ☐ Do not fit anything in U3's place.
 
 **Step 7 - J1 (SMA)**
-- ☐ Slide it on the board edge, tack one pin, check it is straight and tight against the edge, then solder all four.
+- ☐ Slide it on the board edge (the board sits between its legs), tack one pin, check it is straight and tight against the edge, then solder the centre pin and all the ground legs, top and bottom.
 
 **Step 8 - The Pico module RZ1 (last big part)**
 - ☐ Use the **"-M"** module that has pins already soldered. Match the module outline and its USB-C end to the silkscreen.
@@ -257,19 +260,24 @@ The easiest way is the firmware's **CW test mode**, which sends a short message,
 ## 9. Programming the Pico and the GP15 "PA_EN" behaviour
 
 ### The firmware
-Use the **`grokbot`** branch of `pico-WSPR-tx-enhanced` (merge `bcfe5fc`, then commit `2de68de` which parks the RF pin low when transmit stops; local only, not pushed). It contains the amplifier-enable change (PA_EN on GP15), the frequency-hop-ON default, and the GP6 park-low fix. It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. Robert will merge `grokbot` into `main` later, once everything has been tested.
+Use the **`grokbot`** branch of `pico-WSPR-tx-enhanced`, commit **`eef2000`** (also on GitHub, branch `grokbot`). It contains the amplifier-enable change (PA_EN on GP15), the GP6 park-low fix, the **frequency-hop-ON default**, the **10 m every-slot defaults** and an RP2350 watchdog-reset fix. It builds for the RP2350-Zero at 288 MHz with the fine DCO engine. Robert will merge `grokbot` into `main` later, once everything has been tested on hardware.
 
-A ready UF2 built from `grokbot` (`2de68de`) is at
+A ready UF2 built from `grokbot` (`eef2000`) is at
 `D:\repos\pico-WSPR-tx-enhanced\build-grokbot\pico-wspr-tx-enhanced.uf2`
-(an untracked build folder - rebuild with the Pico SDK if it is gone). **It was only compile-checked (no warnings, SHA-256 starts `5CAA93DE…`); it has not been tested on hardware.** It also works on the old +5 V-bias board, because GP15 is not connected to anything there, and parking GP6 low does not change that board's bias.
+(an untracked build folder - rebuild with the Pico SDK if it is gone). **It was only compile-checked (no warnings, SHA-256 starts `107186DC…`); it has not been tested on hardware.** It also works on the old +5 V-bias board, because GP15 is not connected to anything there, and parking GP6 low does not change that board's bias.
 
 **Without the PA_EN change the amplifier has no bias** on this board, because older firmware never drives GP15. If you see no RF output, the firmware is the first thing to check.
 
-**Frequency hopping (FREQHOP).** The firmware default is now **hop ON** (commit `2b81b1e`, included in `grokbot`). Please note:
+**Factory defaults (a board with no saved settings, or after `RESET`):** band **10 m**, mode **WSPR**, **frequency hop ON**, **transmit every slot** (`SLOTSKIP 0`), GPS on, TX frequency 28126100 Hz (used by CW mode).
 
-- Hop-on and PA_EN are both in `grokbot`, so no extra step is needed on a board with no saved settings. A build from the older `wspramp-pa-en` branch alone still has hopping OFF until you type `FREQHOP ON` (below).
-- A board that has **already saved settings keeps its stored FREQHOP value** (including OFF) until you type `FREQHOP ON` in the settings terminal. Only a board with no saved settings (or after `RESET`) gets the new default.
-- With hopping on, the **first transmission after power-up goes out at the centre frequency plus your `OFFSET` setting**; hopping starts with the next transmission.
+**Frequency hopping is ON by default.** Each WSPR transmission goes out on a different spot inside the 200 Hz WSPR window, which spreads your signal and avoids sitting on top of another station. The first transmission after power-up goes out at the centre frequency plus your `OFFSET` setting; hopping starts with the next one.
+
+- **To turn hopping off:** in the settings terminal type `FREQHOP OFF`, then `EXIT`. (Anything other than `ON` turns it off.) `FREQHOP ON` turns it back on.
+- A board that already has saved settings keeps its stored FREQHOP value until you change it.
+
+**Every slot by default.** WSPR slots are 2 minutes long and each transmission lasts about 110 seconds, so "every slot" means the transmitter is on **almost all the time**. That is fine for the recommended U6 build at 5 V (SPICE: about 0.5-0.6 W in the FET). To transmit less often, type `SLOTSKIP 1` (every other slot), `SLOTSKIP 4` (one slot in five) and so on, then `EXIT`. **If you built the U3 (BS170) option, use `SLOTSKIP 1` to `4`**, so the small TO-92 FET can cool between transmissions.
+
+- Note: when the new firmware first starts on a board that saved settings with the previous firmware version, it keeps your callsign, band and other settings but **sets SLOTSKIP back to 0**. Set it again if you want a different value.
 
 ### How to load it (about two minutes)
 1. ☐ Make sure **JP2 is open** and JP1 is on 2-3 (mode a).
@@ -279,7 +287,7 @@ A ready UF2 built from `grokbot` (`2de68de`) is at
 
 ### Setting your callsign and options (serial terminal)
 - ☐ On the **first boot** the firmware has no saved settings, so it asks you for them automatically. Type each setting and press Enter:
-  `CALLSIGN YOURCALL`, `LOCATOR AB12`, `BAND 10`, `FREQHOP ON` (the default on new firmware; type it anyway to be sure), then `EXIT`.
+  `CALLSIGN YOURCALL`, `LOCATOR AB12`, then `EXIT`. Band 10 m, hop ON and every slot are already the defaults; change them only if you want to (`BAND`, `FREQHOP OFF`, `SLOTSKIP n`).
 - ☐ For the test mode of Section 8: `MODE CW`, then `TXFREQ 28126000` (in Hz - check what the terminal echoes back), then `EXIT`. CW test mode sends your callsign and locator, then waits 30 seconds, and repeats. It does not wait for GPS. To go back to normal: `MODE WSPR`.
 - ☐ If your GPS module is not fitted yet, `GPS OFF` stops it waiting. (Normal WSPR mode needs a GPS lock; see Troubleshooting.)
 - ☐ Other useful words: `RESET` (clear all settings), `REBOOT`.
@@ -291,7 +299,9 @@ GP15 is the **amplifier enable** pin. The firmware now:
 - turns it **high about 1.5 ms before RF starts**, so the bias has settled;
 - turns it **low right after RF stops**, also if a transmission ends early, in CW mode between messages (it stays on for the whole of one CW message), and it is also forced low just before a watchdog reset.
 
-At the same moment the RF pin **GP6 is parked low** (commit `2de68de`). That stops a short supply-current spike that would otherwise appear when the drive pin was left high. The amplifier is enabled **only while transmitting**.
+At the same moment the RF pin **GP6 is parked low** (commit `2de68de`). That stops the supply current spike that would otherwise appear when the drive pin was left high. The amplifier is enabled **only while transmitting**.
+
+The order is always: PA_EN high, wait about 1.5 ms, then RF on; at the end RF off (GP6 low), then PA_EN low. At the start of each transmission the simulation shows a short supply-current burst of about 1.4 A lasting well under a millisecond, while capacitor C1 charges (SPICE). This is harmless to the parts; a USB power meter will not normally show it. In CW mode the same short burst happens at the start of every dot and dash.
 
 ---
 
@@ -302,7 +312,7 @@ At the same moment the RF pin **GP6 is parked low** (commit `2de68de`). That sto
 - **Never close JP2 with USB plugged in.**
 - Observe the polarity of D1-D3, C8, U5, U6 and J3.
 - Keep all jumper changes with **everything unplugged**.
-- Use a **fuse-protected** external supply if you add one; the board's F1 and TVS diode D3 are a second line of protection. External supply: **5-9 V only. Never use 12 V or more** — D3 starts to conduct around 11.4 V and will sit on until the fuse trips.
+- Use a **fuse-protected** external supply if you add one; the board's F1 and TVS diode D3 are a second line of protection. External supply: **a regulated 5-9 V supply only; measure it with nothing connected and it must read under 10 V. Never use 12 V or more** — D3 starts to conduct around 11.4 V and will sit on until the fuse trips.
 - Wash your hands after handling leaded solder.
 - Check your own country's rules for power, harmonics and licence before transmitting on the air.
 - The **filter parts matter**: C4, C5, C6, L2, L3 are what keep the harmonics down. The ready-made 0.39 uH inductors (Bourns 8230-10-RC) and the three C0G capacitor values (120 pF, 180 pF, 120 pF) are the tested-in-SPICE set. Do not swap them for "close enough" values.
@@ -331,7 +341,7 @@ At the same moment the RF pin **GP6 is parked low** (commit `2de68de`). That sto
 
 | Option | What changes | Watch out for |
 |---|---|---|
-| **U3 instead of U6** (small TO-92 FET: **BS170**, or a 2N7000 turned 180 degrees) | Fit U3, leave U6 empty. **C1 = 220 pF.** | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic about -41 to -43 dBc, which is marginal) and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Trim RV1 per part (about 2.2-2.5 V). |
+| **U3 instead of U6** (small TO-92 FET: **BS170**, pins D-G-S as printed, or a 2N7000 turned 180 degrees) | Fit U3, leave U6 empty. **C1 = 220 pF** (KEMET C317C221J1G5TA). Set `SLOTSKIP 1` to `4`. | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic about -41 to -43 dBc, which is marginal) and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Trim RV1 per part (about 2.2-2.5 V). |
 | **External 5-9 V (mode b or c)** | Fit the 4b parts. | **Heatsink on U6** at 9 V (SPICE: 1.0-1.7 W in the FET). Mode c: USB **unplugged**. |
 | **0.33 uH inductors** (Bourns 78FR33K-RC) with 120/220/120 pF | Slightly lower loss, similar harmonics (SPICE). | Check the stock and the fit. |
 | **Other power FETs** (IRLZ44N, IRLB8721) | Same TO-220 footprint. | Different bias; re-trim and re-measure. |
@@ -387,21 +397,24 @@ These are ideas for Robert to approve:
 8. **Marked polarity:** bigger, bolder **+/K/stripe** marks on diodes, C8 and U5.
 9. **A ready-flashed Pico**, or a one-click UF2 download page with a short settings card.
 10. **A first-test card:** one printed page with the expected readings (USB baseline, Vb, idle current) once they have been measured on real hardware.
-11. **Pick RV1 and J1 part numbers** and put real MPNs on the board and in the kit.
+11. ~~Pick RV1 and J1 part numbers~~ - done: J1 = TE/Linx CONSMA003.062, RV1 = a 10 mm side-adjust 5 x 5 mm triangle trimmer such as Same Sky PTN10-C10HB20; every part now has an MPN in the board's BOM.
 
 ---
 
 ## 15. Open items to confirm before this is a finished kit
 
-These are gaps found while writing this guide; none is fixed yet.
+These are the things still to confirm (as of 2026-12-04). Details are in `docs/GrokFinal.md`.
 
-- **LP1 / LS1:** turn count, wire size and winding method are not documented (Section 4c).
-- **RV1** and **J1**: candidate parts are listed in the BOM (PT10LH05-103A2020-S for RV1; a SparkFun-style edge SMA for J1) but are **not locked** — confirm stock and the drawings before ordering. **F1** (Bourns MF-R090, Digi-Key MF-R090-ND) is the right electrical part, but the footprint courtyard/pad stagger should be checked (or straightened) before a large board order.
+- **LP1 / LS1:** turn count, wire size and method will come in **Robert's winding guide** (Section 4c).
+- **RV1:** the maker recommends 1.3 mm holes for the Same Sky PTN10 pins; the board has 1.0 mm holes (the pins are about 1.0 mm), so check that a real trimmer drops in. Its 10.3 mm body is bigger than the drawn outline, so also check it clears R4 on the first board.
+- **J1:** CONSMA003.062 is the chosen part (SparkFun PRT-14084 as the alternate); confirm the stock when ordering.
+- **F1:** the footprint has been straightened to the real MF-R090 (5.1 mm in-line leads, 11.7 mm body). Check the fit on the first board.
 - **GPS module:** not named in the project; its VCC range and PPS pin were not checked.
 - **L1 (Fastron MECC-1R0M-01), L2/L3 stock, and the C0G capacitors:** stock lines marked "stock?" need a re-check.
 - **Everything performance-related is SPICE only** (bias, current, power, harmonics). The 2N7000 and IRL510 models are generic, not vendor models.
 - **The "hold button at boot" settings entry** uses GPIO 21, which the RP2350-Zero does not expose.
-- **Through-hole capacitors (C9-C15):** the C322 10 uF body is 4.07 mm thick against a 3.2 mm footprint outline. Check fit on the first board.
-- The firmware branch `grokbot` (PA_EN, hop-on default, and GP6 park-low, commit `2de68de`) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
+- **Through-hole capacitors (C10, C12, C14):** the C322 10 uF body can be up to 4.07 mm thick against a 3.2 mm footprint outline; the gap to the 100 nF neighbour is only about 0.2-0.4 mm. Check the fit on the first board (tilt slightly if needed).
+- The firmware branch `grokbot` (commit `eef2000`: PA_EN, GP6 park-low, hop ON, every-slot 10 m defaults) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
+- **Bench test:** measure the output power, the supply current and the harmonics on a real board before going on the air.
 - `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 4.7 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
 - No ham callsign appears anywhere in this guide on purpose - use your own.
