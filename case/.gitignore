@@ -32,4 +32,5 @@ preview/
 *.stl
 !wspramp_case_base.stl
 !wspramp_case_lid.stl
+!wspramp_case_lid_callsign_inlay.stl
 !wspramp_case_usb_plug.stl

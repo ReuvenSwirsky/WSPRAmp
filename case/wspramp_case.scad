@@ -38,6 +38,7 @@ callsign_size  = 15;                 // mm, cap height
 callsign_font  = "Liberation Sans:style=Bold";
 callsign_pos   = [112, 70];          // PCB coords of the text centre
 engrave_depth  = 0.8;                // lid_t is 2.4 mm
+callsign_inlay = true;               // export a separate inlay part (AMS: second colour)
 
 /* [Board - from the PCB file] */
 board_x0 = 40;  board_x1 = 141;      // PCB x extent
@@ -312,6 +313,13 @@ module sma_d_hole(d0, flat0) {
     }
 }
 
+// ======================== CALLSIGN INLAY ==============================
+// identical 2D text and depth to the engraving pocket in lid(): fills it exactly, flush with the lid top
+module callsign2d() { text(callsign, size=callsign_size, font=callsign_font, halign="center", valign="center"); }
+module callsign_inlay_solid() {
+    translate([callsign_pos[0], -callsign_pos[1], z_top-engrave_depth]) linear_extrude(engrave_depth) callsign2d();
+}
+
 // ============================ USB PLUG ================================
 // local frame: flange on z=0..plug_flange_t (prints flat on it), body z up to plug_flange_t+wall.
 // u = along the wall, v = height; same 2D frame as the slot cut.
@@ -397,8 +405,7 @@ module lid() {
         grommet_cut();
         // engraved callsign (reads correctly from above)
         translate([callsign_pos[0], -callsign_pos[1], z_top-engrave_depth])
-            linear_extrude(engrave_depth+0.01)
-                text(callsign, size=callsign_size, font=callsign_font, halign="center", valign="center");
+            linear_extrude(engrave_depth+0.01) callsign2d();
     }
 }
 
@@ -471,6 +478,8 @@ else if (part=="plate") {
     translate([(out_x1-out_x0)/2 + 2*(ear_r+ear_off) + 12, 0, 0]) usb_plug();
 }
 else if (part=="usb_plug")           usb_plug();
+else if (part=="callsign_inlay")     { if (callsign_inlay) translate([-ccx, ccy, z_top]) rotate([180,0,0]) callsign_inlay_solid(); }
+else if (part=="lid_two_color")      center() { color("lightgray") lid(); color("orangered") callsign_inlay_solid(); }
 else if (part=="usb_plug_installed") center() usb_plug_installed();
 else if (part=="usb_plug_view")      center() { color("lightgray") base(); if (show_board_proxy) board_proxy();
                                                color("tomato") usb_plug_installed(); }

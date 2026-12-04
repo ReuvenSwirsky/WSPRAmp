@@ -10,11 +10,14 @@
 | `wspramp_case_base.stl` | base, print floor-down |
 | `wspramp_case_lid.stl` | lid, already flipped: print with the engraved top on the bed |
 | `wspramp_case_usb_plug.stl` | plug for the Pico USB-C slot, print flange-down |
-| `wspramp_case_plate.3mf` | base, lid and USB plug on one plate for Bambu Studio |
+| `wspramp_case_lid_callsign_inlay.stl` | callsign inlay for a second AMS color (same frame as the lid STL) |
+| `wspramp_case_plate.3mf` | base, two-part lid (lid + callsign inlay, filaments 1/2) and USB plug on one plate for Bambu Studio |
+| `make_plate_3mf.py` | builds the two-color Bambu plate from the STLs |
 | `fit_check.py`, `FIT_CHECK.txt` | fit check against the .kicad_pcb (text parse only, no KiCad API) and its last result |
 | `renders/` | assembled, lid off, callsign, and close-ups of the grommet at the split, the GPS SMA hole and the USB plug, plus the plug alone |
 
-Re-make: `openscad -D 'callsign="K1ABC"' -D 'part="plate"' -o plate.3mf wspramp_case.scad`
+Re-make: export the parts with `openscad -D 'callsign="K1ABC"' -D 'part="base"'` (and `lid_print`, `callsign_inlay`, `usb_plug`) to the STL names above, then run `python3 make_plate_3mf.py`.
+(`part="plate"` still exports a one-color plate straight from OpenSCAD.)
 
 ## Design
 * **Size:** outside 107.7 x 69.6 x 31.4 mm (119.7 x 81.6 mm with the four screw ears). Cavity 103.3 x 65.2 mm.
@@ -84,7 +87,21 @@ After the Pico is programmed, press the plug into the left-wall USB-C slot.
 
 ## Printing (Bambu P2S)
 ASA or PETG, 0.2 mm layers (0.12-0.16 mm on the lid for crisp letters), 4-5 walls, 15-20 % infill, no supports. For ASA use the enclosure and a brim.
-Base floor-down; lid with the engraved top on the bed (the files are already oriented).
+Base floor-down; lid with the engraved top on the bed (the files are already oriented). Regenerate the plate with `python3 make_plate_3mf.py` after exporting the STLs.
+
+### Two-color callsign (AMS)
+The lid's callsign is engraved 0.8 mm deep, and `wspramp_case_lid_callsign_inlay.stl` (`part = "callsign_inlay"`) fills it exactly.
+It is built from the same 2D text as the engraving and is in the same frame as `wspramp_case_lid.stl`, so the two fill a solid lid with no gap or overlap.
+In `wspramp_case_plate.3mf` the lid is already **one object with two parts**: lid = filament 1, callsign inlay = filament 2. Base and plug use filament 1.
+1. Load the case color in AMS slot 1 and the callsign color in slot 2. Open the 3MF and, if asked, use the plate's settings.
+2. Check the Objects list: the lid has the parts "lid" (1) and "callsign inlay" (2). If not, select the inlay part and set its filament to 2.
+3. Pick the P2S printer/filament profiles and slice.
+The callsign is printed face-down, so only the first ~4 layers (0.8 mm) need filament swaps, and the purge is small.
+To cut waste further, turn on *Flush into objects' infill* (or *Flush into this object* on the base) and/or use a prime tower and lower the flush volumes.
+
+Fallback (if the 3MF's colors don't come through): import `wspramp_case_lid.stl` and `wspramp_case_lid_callsign_inlay.stl` **together** and answer **Yes** to
+"Load these files as a single object with multiple parts?". Then set the inlay part's filament to 2 and add the base and plug STLs as separate objects.
+Don't move the parts; they share one frame. Single color: set `callsign_inlay = false` or just ignore the inlay STL; the engraving prints as normal.
 
 ## Fit check (`FIT_CHECK.txt`): all checks pass
 These are checked: the board outline vs the cavity, the standoff axes vs H1..H4, the J1 hole on the SMA axis (0.00 mm offset), the USB-C opening,
