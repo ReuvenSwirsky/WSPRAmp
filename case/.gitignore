@@ -12,6 +12,8 @@ __pycache__/
 *.amf
 *.dxf
 *.svg
+# BUILD.pdf is generated from BUILD.md
+BUILD.pdf
 # temporary / preview renders (the release renders live in renders/)
 *.png
 !renders/*.png
