@@ -45,7 +45,7 @@ The board has several alternatives built in. To keep it simple, build exactly th
 | Power amplifier FET | **U6 = IRL510PBF** (TO-220 package, the one with a metal tab) | Leave **U3** (the small black TO-92 footprint) **empty**. Never fit both. |
 | Feedback capacitor **C1** | **1 nF** (the "U6 value") | The rule: **220 pF with U3, 1 nF with U6.** You are using U6, so 1 nF. |
 | Output filter inductors **L2, L3** | **Bourns 8230-10-RC, 0.39 uH** (ready-made, no winding) | Just solder them in. |
-| Filter capacitors | C4 = C6 = **120 pF**, C5 = **180 pF**, C7 = 4.7 nF, C2 = 10 nF | All "C0G" (very stable) types - values are printed in the BOM. |
+| Filter capacitors | C4 = C6 = **120 pF C0G**, C5 = **180 pF C0G**, C7 = **100 nF X7R** (DC block), C2 = 10 nF X7R | Filter capacitors are C0G; C7 and C2 are X7R (same C317 5.08 mm family). Values are in the BOM. |
 | Power | **USB only ("mode a")** | JP1 on pins 2-3, JP2 open, J3 empty. No external supply. |
 | Transformer LP1/LS1 | Wind it from **Robert's winding guide** (coming separately) | One FT37-43 ring; the turn count and wire are in that guide, not here. |
 | Amp supply | 5 V from the USB cable | No heatsink needed on U6 at 5 V (SPICE: about 0.5-0.6 W in the FET). |
@@ -88,7 +88,7 @@ All capacitors on this board are **through-hole** (hand-solderable; C9-C15, whic
 | C3 | 1 | 33 pF C0G, 100 V, radial (schematic says 32 pF; 33 pF is the standard value) | KEMET C317C330J1G5TA | M (seen, ~2,100); DK **stock?** | |
 | C4, C6 | 2 | 120 pF C0G, 100 V, radial | KEMET C317C121J1G5TA | M 80-C317C121J1G5TA (seen, ~240); DK **stock?** | |
 | C5 | 1 | 180 pF C0G, 100 V, radial | KEMET C317C181J1G5TA | DK 399-9761-ND (seen, ~430) | |
-| C7 | 1 | 4.7 nF C0G, 50 V, radial | KEMET C322C472J5G5TA | DK reel version 399-C322C472J5G5TA7301CT-ND (seen); bulk number **stock?** | **DC block:** series capacitor between the transformer (LS1) and the filter. **Always fit it** - without it a dummy load or a DC-shorted antenna would load the supply (see Section 10). |
+| C7 | 1 | 100 nF 50 V X7R, radial, 5.08 mm pitch | KEMET C317C104K5R5TA | DK 399-9759-ND (seen, ~13,000) | **DC block:** series capacitor between the transformer (LS1) and the filter. **Always fit it** - without it a dummy load or a DC-shorted antenna would load the supply (see Section 10). |
 | C12, C14 | 2 | 10 uF 25 V X7R, radial, 5.08 mm pitch | KEMET C322C106K3R5TA | DK 399-13968-ND (seen, ~6,700) | **Through-hole** (rev 1.2 uses no chip caps). |
 | C13, C15 | 2 | 100 nF 50 V X7R, radial, 2.54 mm pitch | KEMET C315C104K5R5TA | DK 399-C315C104K5R5TA-ND (seen, ~1,000); M 80-C315C104K5R5TA showed 0 stock | |
 | R1 | 1 | 100 k, 1/4 W axial resistor | Yageo CFR-25JB-52-100K | DK 100KQBK-ND - **stock?** | |
@@ -182,7 +182,7 @@ Follow the white outlines (silkscreen) on the board.
 - ☐ R4 (2.2 k): stands **upright** (one lead bent along the body).
 
 **Step 2 - Ceramic capacitors (small, no polarity)**
-- ☐ C1 (1 nF), C2 (10 nF), C3 (33 pF), C7 (4.7 nF)
+- ☐ C1 (1 nF), C2 (10 nF), C3 (33 pF), C7 (100 nF)
 - ☐ C4 (120 pF), C5 (180 pF), C6 (120 pF)
 - ☐ C12, C14 (10 uF - the bigger ones) and C13, C15 (100 nF)
 - ☐ Double-check with the BOM: C4 and C6 are the same value; C5 is different.
@@ -310,7 +310,7 @@ The order is: **RF on first**, wait about 1.5 ms for C1 and the gate to settle, 
 ## 10. Safety notes
 
 - **Always transmit into a 50-ohm load or a proper antenna.** An open or shorted output can damage the FET.
-- **Never leave out C7 (the DC block, 4.7 nF C0G).** L2 and L3 are DC shorts to the SMA centre pin, so without C7 the supply sees the dummy load or a DC-shorted antenna through L1, LP1, LS1, L2 and L3. SPICE, 5 V supply, 50 ohm load, bias on: **0.099 A of DC into the load without C7 (0.18 A at 9 V); 0 A with C7.** C7 costs about 0.01 dB of output.
+- **Never leave out C7 (the DC block, 100 nF X7R).** L2 and L3 are DC shorts to the SMA centre pin, so without C7 the supply sees the dummy load or a DC-shorted antenna through L1, LP1, LS1, L2 and L3. SPICE, 5 V supply, 50 ohm load, bias on: **0.099 A of DC into the load without C7 (0.18 A at 9 V); 0 A with C7.** C7 costs about 0.01 dB of output.
 - U6 gets warm at 5 V and **hot at 9 V**: fit a clip-on TO-220 heatsink if you ever run the advanced 9 V option. Its metal tab is the drain - **do not touch the tab or let it touch other metal** while powered.
 - **Never close JP2 with USB plugged in.**
 - Observe the polarity of D1-D3, C8, U5, U6 and J3.
@@ -419,5 +419,5 @@ These are the things still to confirm (as of 2026-12-04). Details are in `docs/G
 - **Through-hole capacitors (C10, C12, C14):** the C322 10 uF body can be up to 4.07 mm thick against a 3.2 mm footprint outline; the gap to the 100 nF neighbour is only about 0.2-0.4 mm. Check the fit on the first board (tilt slightly if needed).
 - The firmware branch `grokbot` (commit `ea6115b`: RF-first then PA_EN, GP6 park-low, hop ON, every-slot 10 m defaults) has been compile-checked only, not tested on hardware, and has not yet been merged into `main`.
 - **Bench test:** measure the output power, the supply current and the harmonics on a real board before going on the air.
-- `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 4.7 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
+- `docs/REV1.2_POWER.md` is a design log: its main parts rows were corrected (R4 2.2 k, F1 MF-R090, C2 10 nF, C7 100 nF), but older history paragraphs still mention earlier values. The values in this guide follow the **schematic**.
 - No ham callsign appears anywhere in this guide on purpose - use your own.

@@ -4,7 +4,7 @@
 "C3","33pF","Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm","KEMET C317C330J1G5TA (33 pF C0G 100 V, 5.08 mm)","1"
 "C4,C6","120pF","Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm","KEMET C317C121J1G5TA (120 pF C0G 100 V, 5.08 mm)","2"
 "C5","180pF","Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm","KEMET C317C181J1G5TA (180 pF C0G 100 V, 5.08 mm)","1"
-"C7","4.7nF","Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm","KEMET C322C472J5G5TA (4.7 nF C0G 50 V, 5.08 mm)","1"
+"C7","100nF","Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm","KEMET C317C104K5R5TA (100 nF X7R 50 V, 5.08 mm)","1"
 "C8","100uF 25V","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","Panasonic EEU-FR1E101 or equivalent, 100 uF 25 V low-ESR radial, 6.3 mm","1"
 "C9,C11,C13,C15","100nF","Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm","KEMET C315C104K5R5TA (X7R 100 nF 50 V, radial, 2.54 mm lead pitch)","4"
 "C10,C12,C14","10uF 25V","Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm","KEMET C322C106K3R5TA (X7R 10 uF 25 V, radial, 5.08 mm lead pitch)","3"

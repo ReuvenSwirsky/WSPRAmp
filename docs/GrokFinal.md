@@ -61,7 +61,7 @@ Pushed to origin `grokbot` as `eef2000..ea6115b` (fast-forward, not `main`, not 
 | C3 | 33 pF | E12 | KEMET C317C330J1G5TA | C0G 100 V | 5.08 |
 | C4, C6 | 120 pF | E12 | KEMET C317C121J1G5TA | C0G 100 V | 5.08 |
 | C5 | 180 pF | E12 | KEMET C317C181J1G5TA | C0G 100 V | 5.08 |
-| C7 | 4.7 nF | E12 | KEMET C322C472J5G5TA | C0G 50 V | 5.08 |
+| C7 | 100 nF | E12 | KEMET C317C104K5R5TA | X7R 50 V | 5.08 |
 | C8 | 100 uF 25 V | E12 | Panasonic EEU-FR1E101 | Al, low ESR | 2.5 |
 | C9, C11, C13, C15 | 100 nF | E12 | KEMET C315C104K5R5TA | X7R 50 V | 2.54 |
 | C10, C12, C14 | 10 uF 25 V | E12 | KEMET C322C106K3R5TA | X7R 25 V | 5.08 |
@@ -90,7 +90,7 @@ schematic and PCB `MPN` fields and in `fab_rev1.2/WSPRAmp-layout-bom.csv`.
 
 | Ref | Footprint | Check against drawing | Status |
 |---|---|---|---|
-| C1-C7 | C_Disc_D10.5mm_W5.0mm_P5.00mm, drill 0.8 | C317/C322: 5.08 +/-0.78 mm, lead 0.51 mm; body 3.81 x 2.54 (C317), 5.08 x 3.18 (C322 4.7 nF) inside the 10.5 x 5 outline | **OK** (C2 OK only with the C317 part) |
+| C1-C7 | C_Disc_D10.5mm_W5.0mm_P5.00mm, drill 0.8 | C317: 5.08 +/-0.78 mm, lead 0.51 mm; body 3.81 x 2.54 inside the 10.5 x 5 outline. C7 is now the C317 100 nF part (same family as C2); the earlier C322 4.7 nF also fitted. | **OK** |
 | C9, C11, C13, C15 | C_Disc_D3.8mm_W2.6mm_P2.50mm, drill 0.8 | C315: 2.54 mm, 3.81 x 2.54 body | **OK** |
 | C10, C12, C14 | C_Disc_D5.1mm_W3.2mm_P5.00mm, drill 0.8 | C322 10 uF: 5.08 mm pitch OK; body up to 4.07 mm thick vs 3.2 mm outline | **OK, tight**: body gap to neighbour C11/C13/C15 about 0.19 / 0.29 / 0.39 mm. Check on prototype. |
 | C8 | CP_Radial_D6.3mm_P2.50mm | EEU-FR 6.3 mm, 2.5 mm | **OK** |
@@ -206,3 +206,19 @@ Named BOM part: **SR Passives RKT6V-10K**. Alternate: Same Sky PTN10-C10HB20. Di
 - **Filter effect of C7 (small-signal, 50/50, 10 nH lead):** insertion loss at 28.1246 MHz 0.151 dB (4.7 nF), 0.143 dB (10 nF), 0.136 dB (C7 shorted). H2 31.0 dB and H3 50.7 dB of attenuation are the same in all three cases. So 4.7 vs 10 nF changes nothing measurable.
 - **Verification (committed files, scratch copy, KiCad 10.0.5):** ERC 15 `lib_symbol_issues` (baseline); DRC with schematic parity 0 errors, 0 unconnected, 0 parity, 10 `lib_footprint_mismatch` warnings (baseline). The nearest other-net copper to the C7 nets on F.Cu is 0.75 mm (netclass clearance 0.2 mm); none on B.Cu within 2 mm (ground pour clearance is checked by DRC).
 - **Not measured on hardware.** Bench check: dummy load on J1, supply current should stay at the idle value with no RF.
+- **Update (t606u):** C7 is now 100 nF X7R, KEMET C317C104K5R5TA. See section 11.
+
+## 11. C7 value change, 4.7 nF C0G -> 100 nF X7R (Robert t606u, 2026-12-04)
+
+Robert approved changing the DC block to 100 nF (his 2026-12-02 rule was 47-100 nF so 160 m and 80 m are not hurt). The footprint and all copper were left alone.
+
+- **Part chosen:** KEMET C317C104K5R5TA, 100 nF +/-10%, 50 V, X7R, GoldMax 300, radial, lead spacing 5.08 mm +/-0.78 mm, lead 0.51 mm. Body L 3.81 mm MAX x T 2.54 mm MAX x H 5.08 mm MAX (KEMET GoldMax X7R datasheet / KEMET-generated sheet). DigiKey 399-9759-ND (seen, about 13,000). This is the same C317 family and 5.08 mm pitch as C2 (C317C103K5R5TA). Do not use the 2.54 mm C315C104K5R5TA (that is C13/C15/C9/C11).
+- **Courtyard fit:** the C7 footprint is still C_Disc_D10.5mm_W5.0mm_P5.00mm. The 3.81 x 2.54 mm body sits well inside the 10.5 x 5.0 mm courtyard; lead spacing matches the 5.00 mm pads the same way the other C317 parts already on the board do. A C0G 100 nF in this C317 size is not a standard GoldMax offering, so the part is X7R, as Robert named.
+- **SPICE (same filter netlist as before, 10 nH lead on C7, 50/50):**
+
+| C7 | Insertion loss 1.8366 MHz (160 m) | 3.5686 MHz (80 m) | 28.1246 MHz (10 m) | DC into 50 ohm at 5 V |
+|---|---|---|---|---|
+| 4.7 nF | 0.200 dB | 0.098 dB | 0.151 dB | 0 A (earlier .op) |
+| 100 nF | **0.012 dB** | **0.020 dB** | **0.136 dB** | **0 A** (5e-19) |
+
+- **Verification vs 7f16df0 (scratch copy, KiCad 10.0.5):** ERC 15 lib_symbol_issues (baseline). DRC with schematic parity: 0 unconnected, 0 parity, 10 lib_footprint_mismatch (baseline). Five copper_edge_clearance errors on J1 (edge SMA, 0.381 mm vs 0.500 mm rule) are **identical on 7f16df0**; no copper was changed, and the J1/RV1 footprints were not edited. Netlist diff vs 7f16df0 (ignoring source path and date) shows only C7 value, MPN, Description and Sim.Params. RV1 and J1 footprint blocks in the .kicad_pcb are byte-identical to 7f16df0.

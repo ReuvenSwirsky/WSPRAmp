@@ -20,7 +20,7 @@ Vb_max = 3.3 V x RV1 / (R4 + RV1) (wiper at the top; 3.3 V = PA_EN high). RV1 wa
 | L2, L3 | **0.39 uH** | Bourns/JW Miller **8230-10-RC** (DigiKey M8164-ND; phenolic core, axial 3.05 x 7.62 mm, +/-10 %, Q >= 30 @ 25 MHz, SRF >= 380 MHz, DCR 0.30 ohm max, 640 mA) | Fits the existing L2/L3 footprint (2 mm pads, 0.8 mm drill, 15.24 mm pitch; 0.51 mm leads; bend leads away from the body). Phenolic is an air-like core so L holds at 28 MHz (the FT37-43 ferrite did not). RF current at 1 W into 50 ohm is 0.14 A rms, well under 640 mA. |
 | C4, C6 | **120 pF** C0G/NP0 (E12) | Kemet C317 series radial C0G 100 V, e.g. C317C121J1G5TA | stock NOT checked |
 | C5 | **180 pF** C0G/NP0 (E12) | Kemet C317C181J1G5TA | stock NOT checked |
-| C7 | 4.7 nF C0G | radial C0G | DC block, 1.2 ohm at 28 MHz |
+| C7 | 100 nF X7R | radial X7R, C317 5.08 mm | DC block (t606u); 0.057 ohm at 28 MHz, 0.87 ohm at 1.84 MHz. KEMET C317C104K5R5TA |
 | C2 | 10 nF | radial C0G or X7R (bypass only) | |
 | C1 | 220 pF (U3) / 1 nF (U6) | C0G or X7R | |
 
@@ -53,7 +53,7 @@ Silk title now reads "RP2350-Zero / Pico 2 Zero 2350 / 10 m WSPR" (no frequency 
 | C4, C6 | 70.26 pF | **120 pF** (C0G/NP0, E24) | |
 | C5 | 227.36 pF | **200 pF** (C0G/NP0, E24) | 220 pF also works (about 1 dB worse H2) |
 | L2, L3 | 0.46 uH on FT37-43 | **0.36 uH on T37-6 (red powdered iron), 11 turns** (AL ~3.0 nH/N^2 -> ~0.363 uH) | Same upright toroid footprint (same 9.5 mm OD). FT37-43 (ferrite 43) is the wrong material at 28 MHz (lossy, falling mu); 0.46 uH on it is also ~1 turn which cannot be trimmed. Wind 11 t, spread to tune. |
-| C7 (DC block) | 100 nF | **4.7 nF C0G** | Xc = 1.2 ohm at 28 MHz; 100 nF is only needed for 160 m. 1 nF-100 nF all gave same Pout within 5% in SPICE. |
+| C7 (DC block) | 100 nF | **100 nF X7R** (was 4.7 nF C0G until t606u, 2026-12-04) | Robert: 47-100 nF so 160 m / 80 m are not hurt. SPICE IL: 0.012 dB @ 1.84 MHz, 0.020 dB @ 3.57 MHz, 0.136 dB @ 28.12 MHz. Part: KEMET C317C104K5R5TA. |
 | C2 | 100 nF | **10 nF** | Rail bypass at the drain choke; ripple 0.24 V p-p vs 1.7 V p-p with 1 nF. 100 nF disc/leaded parts are self-resonant well below 28 MHz. C14/C15 (100 nF) stay as low-frequency bypass. |
 | C1 | 220 pF | unchanged for U3 (1 nF in SPICE for U6) | |
 | LP1/LS1 | | unchanged | ratio not re-optimised (see unverified) |
@@ -137,14 +137,14 @@ v1.1 had RV1 fed from the amp rail: SPICE idle current was 1.0 mA @ 5 V but **28
 | C12, C13 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | +5V / GND | Pico +5V filter; C322C106K3R5TA, C315C104K5R5TA |
 | C14, C15 | 10 uF 25 V X7R radial 5.08 mm, 100 nF 50 V X7R radial 2.54 mm | VAMP / GND | amp rail bypass; C322C106K3R5TA, C315C104K5R5TA |
 | R4 | 2.2 k (was 6.8 k) | 1 PA_EN, 2 BIAS_TOP | 1/4 W axial |
-| C7 | 4.7 nF C0G (final; an earlier row said 100 nF) | LS1 -> filter | DC block, 1.2 ohm at 28 MHz; Kemet C322C472J5G5TA |
+| C7 | 100 nF X7R (t606u; earlier committed value was 4.7 nF C0G) | LS1 -> filter | DC block; KEMET C317C104K5R5TA, 5.08 mm, same family as C2 |
 | C2 | 10 nF (final; an earlier row said 100 nF for 160 m) | amp rail RF bypass | 10 m only: 10 nF gives 0.24 V p-p rail ripple in SPICE; Kemet C315C103K5R5TA |
 | RZ1 | value RP2350-Zero | | silk: "RP2350-Zero / Pico 2 Zero 2350" |
 | U6 | IRL510 (option) | 1 G -> FET_G, 2 D -> FET_D, 3 S -> GND | Vishay IRL510PBF, TO-220AB, DigiKey IRL510PBF-ND ($2.65, 3,679 in stock); alternates IRLZ44N (symbol used), IRLB8721 |
 | L1 | unchanged (Fastron MECC 1 uH, 1.8 A DC rated, DCR 0.13 ohm) | VAMP -> autotransformer | |
 Nets renamed/added: VAMP, VIN, VEXT, VFUSE, 5V_EXT, +5V_REG, PA_EN, BIAS_TOP. +5V is no longer tied to L1.
 
-## C7 DC block (47-100 nF C0G in series with the output)
+## C7 DC block (100 nF X7R as of t606u; earlier text used 4.7 nF C0G)
 Xc of 100 nF: 0.87 ohm @ 1.84 MHz (160 m), 0.45 ohm @ 3.57 MHz, 0.23 ohm @ 7.04 MHz, 0.11 ohm @ 14.1 MHz. Against a 50 ohm load: -0.01 dB at every band (SPICE .ac, `sim/plots/filter_c7.png`);
 10 nF would cost 0.04 dB @ 160 m and 0.4 dB @ 0.6 MHz. 100 nF at 1 W / 50 ohm: ~0.14 A rms, ~0.12 V across the cap - trivial. No measurable effect on the filter.
 
@@ -221,7 +221,7 @@ Status: DONE in firmware (commit a274d88 on branch `wspramp-pa-en`); merged toge
 ## Additional unverified items (rev 1.2b: U6 / 5-9 V)
 - The IRL510-class SPICE model is a generic fit, not the Vishay model; GPIO drive is modelled as 30 ohm (ideal) - real pads are weaker, see the 100 ohm case.
 - The TO-220 footprint's heatsink/mechanical room (vertical, tab up, nothing within ~25 mm above U6) was checked only in the 3D render and DRC courtyards.
-- P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C7 (4.7 nF C0G) bulk-packaging DigiKey number not confirmed.
+- P6KE12A stock/price not looked up; F1 is undersized for U6 at 7-9 V (decision below); C7 is now KEMET C317C104K5R5TA (DK 399-9759-ND, seen).
 - Firmware on `pico-WSPR-tx-enhanced` branch `grokbot` (now at `eef2000`, see GrokFinal.md) drives GP15 as PA_EN and parks GP6 low in `PioDCOStop` (commit `2de68de`). Compile-checked only, not flashed or hardware-tested.
 - The GPS module is a generic NEO-6M-type breakout: its VCC range and onboard regulator were not verified.
 

@@ -7703,7 +7703,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "100nF"
 			(at 184.15 114.55 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7735,7 +7735,7 @@
 				)
 			)
 		)
-		(property "MPN" "KEMET C322C472J5G5TA (4.7 nF C0G 50 V, 5.08 mm)"
+		(property "MPN" "KEMET C317C104K5R5TA (100 nF X7R 50 V, 5.08 mm)"
 			(at 181.61 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7746,7 +7746,7 @@
 				)
 			)
 		)
-		(property "Description" "C0G/NP0"
+		(property "Description" "X7R"
 			(at 184.15 116.08 90)
 			(show_name no)
 			(do_not_autoplace no)

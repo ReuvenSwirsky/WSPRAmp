@@ -2504,7 +2504,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "100nF"
 			(at 2.5 3.75 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2527,7 +2527,7 @@
 				)
 			)
 		)
-		(property "MPN" "KEMET C322C472J5G5TA (4.7 nF C0G 50 V, 5.08 mm)"
+		(property "MPN" "KEMET C317C104K5R5TA (100 nF X7R 50 V, 5.08 mm)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2538,7 +2538,7 @@
 				)
 			)
 		)
-		(property "Description" "C0G/NP0"
+		(property "Description" "X7R"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2574,7 +2574,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=4.7nF"
+		(property "Sim.Params" "C=100nF"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
