@@ -722,7 +722,7 @@
 				)
 			)
 		)
-		(property "Value" "220pf"
+		(property "Value" "1nF (220pF if U3)"
 			(at 2.5 3.75 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -781,7 +781,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=220pf"
+		(property "Sim.Params" "C=1n"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -878,7 +878,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/PiGPIO4in")
+			(net "/RF_DRV")
 			(pintype "passive")
 			(solder_mask_margin 0.05)
 			(uuid "e5e67fe9-66f9-436e-b41e-c4ae0765a346")
@@ -924,7 +924,7 @@
 				)
 			)
 		)
-		(property "Value" "T2N7002AK_G0_00"
+		(property "Value" "BS170"
 			(at 1.27 2.79 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1434,6 +1434,45 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "fe5c3af6-4d36-40a9-aa96-5befeac5e566")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "466eae0e-4d92-42fa-a44c-3497cec4cef4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Type" "POT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91f10dad-ee64-4fa7-86e5-f66ba7a448e7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5884cfe1-64ae-4e08-8acd-9aaf9dbb8c29")
 			(effects
 				(font
 					(size 1 1)
@@ -2126,7 +2165,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2609,6 +2648,45 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e917c8ff-8bee-442b-bc16-4336ec85ab2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Params" "L=0.39uH"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "927fffed-b7c9-451e-86f9-5cc7617ab116")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "KiLib_Generator" "choke_THT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2521049-2b93-4fdc-ab3f-30ae3a2b74d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3417,7 +3495,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/PiGPIO4in")
+			(net "/RF_DRV")
 			(pinfunction "GP6_7")
 			(pintype "bidirectional")
 			(solder_mask_margin 0.05)
@@ -3920,7 +3998,7 @@
 				)
 			)
 		)
-		(property "MPN" "6.8 kohm 1/4 W"
+		(property "MPN" "2.2 kohm 1/4 W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4047,7 +4125,7 @@
 				)
 			)
 		)
-		(property "Value" "32pF"
+		(property "Value" "33pF"
 			(at 2.5 3.75 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4106,7 +4184,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=32pF"
+		(property "Sim.Params" "C=33pF"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5965,6 +6043,45 @@
 				)
 			)
 		)
+		(property "Sim.Device" "L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "200c6559-1e18-4c8f-8ec6-562d42646440")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Params" "L=2.5µH"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d970e2e-aee6-41d1-8bbd-0ad1f92f73ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "KiLib_Generator" "choke_THT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a589cd98-0fee-4c2b-bff8-ea9632f0e964")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/f6733d36-820f-4589-b52d-cbd724551a0a")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6269,6 +6386,45 @@
 				)
 			)
 		)
+		(property "Sim.Device" "L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98e63ce5-55b5-4aca-875e-71b10764125e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Params" "L=2.5µH"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "087d31a3-4849-4ce9-8fea-c3c8883591da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "KiLib_Generator" "choke_THT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60a68f06-4954-49be-afa7-441fe0b3dbb2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/ed08ec18-257d-40db-8c16-6b393f9e0a4e")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6349,7 +6505,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "small coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7062,7 +7218,7 @@
 				)
 			)
 		)
-		(property "MPN" "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)"
+		(property "MPN" "P6KE12A (600 W TVS, 10.2 V standoff, 11.4-12.6 V breakdown, 16.7 V clamp, DO-15)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8504,6 +8660,45 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64035024-0d65-47dc-89a3-01187cd424df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Params" "L=0.39uH"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69b88e04-c982-461a-8128-d0979d8b9af4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "KiLib_Generator" "choke_THT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "691cbdbd-5732-4d73-99d9-5943025cacfe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10428,7 +10623,7 @@
 			)
 		)
 	)
-	(gr_text "RP2350-Zero\nPico 2 Zero 2350\n10 m WSPR"
+	(gr_text "RP2350-Zero\nPico 2 Zero 2350\n10 m WSPR  rev 1.2"
 		(at 116 72 0)
 		(layer "F.SilkS")
 		(uuid "e4539b1a-0bf6-4b63-96e7-789bce958982")
@@ -10439,6 +10634,28 @@
 			)
 			(justify left)
 		)
+	)
+	(gr_circle
+		(center 92.74 46.5)
+		(end 93.08999999999999 46.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3014c626-f6c6-4464-accb-d6547261b90e")
+	)
+	(gr_circle
+		(center 92.74 51.15)
+		(end 93.08999999999999 51.15)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "8e67f769-7f29-44d5-9da5-567cf6295cdf")
 	)
 	(gr_text "U3 TO-92 pads 1-3 = D G S (BS170)\n2N7000 is S-G-D: turn part 180 deg\nU6 TO-220 pins 1-3 = G D S, tab = D"
 		(at 82 35.3 0)
@@ -11216,7 +11433,7 @@
 		(end 58.38 62)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/PiGPIO4in")
+		(net "/RF_DRV")
 		(uuid "2ddd6a2a-0b71-46dd-832e-36467574c13f")
 	)
 	(segment
@@ -11224,7 +11441,7 @@
 		(end 64 58)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/PiGPIO4in")
+		(net "/RF_DRV")
 		(uuid "bca6c317-c201-4da6-825f-387c113fadf5")
 	)
 	(segment
@@ -11232,7 +11449,7 @@
 		(end 62.38 58)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/PiGPIO4in")
+		(net "/RF_DRV")
 		(uuid "cb671239-a231-4081-8bbd-3c47e2500f5e")
 	)
 	(segment

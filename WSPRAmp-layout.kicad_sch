@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "f0cb9e4c-1cad-4668-82e9-b419c247f91d")
 	(paper "A4")
+	(title_block
+		(title "WSPRAmp")
+		(date "2026-12-04")
+		(rev "1.2")
+		(company "")
+		(comment 1 "10 m WSPR transmitter")
+	)
 	(lib_symbols
 		(symbol "2040-Zero:RP2040-Zero"
 			(exclude_from_sim no)
@@ -4176,50 +4183,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text ".model VN66AF NMOS (LEVEL=1\n+ VTO=2.0         ; threshold voltage ~2 V\n+ KP=0.8          ; transconductance parameter (A/V^2), adjust for current\n+ RD=0.2 RS=0.2   ; small series resistances\n+ LAMBDA=0.02     ; channel-length modulation\n+ IS=1e-12 N=1\n+ CGSO=200p CGDO=50p)  ; gate-source/drain caps approx"
-		(exclude_from_sim no)
-		(at 210.82 88 0)
-		(effects
-			(font
-				(size 1.0668 1.0668)
-			)
-			(justify left top)
-		)
-		(uuid "2d3f13cb-cc5d-4b8e-bb08-86c826f3e2b4")
-	)
-	(text ".param RV 500k\n.param ALPHA=0.5"
-		(exclude_from_sim no)
-		(at 185.42 88 0)
-		(effects
-			(font
-				(size 1.0668 1.0668)
-			)
-			(justify left top)
-		)
-		(uuid "90092ab4-c39c-4701-8097-0af9e5ba3c5b")
-	)
-	(text ".tran 0 0.2m 0.1m\n*.step param ALPHA 0.1 0.9 0.1\n.meas tran VMAX MAX V(out)\n.meas tran VMIN MIN V(out)\n.meas tran VPP PARAM VMAX-VMIN"
-		(exclude_from_sim no)
-		(at 243.84 114.4016 0)
-		(effects
-			(font
-				(size 1.0668 1.0668)
-			)
-			(justify left top)
-		)
-		(uuid "9549acf4-e0ce-455d-9ea6-5dbb1a439b7e")
-	)
-	(text "K1 LP LS 0.998"
-		(exclude_from_sim no)
-		(at 177.8 102 0)
-		(effects
-			(font
-				(size 1.0668 1.0668)
-			)
-			(justify left)
-		)
-		(uuid "cd655172-63ef-430d-91d4-0f33cded841a")
-	)
 	(junction
 		(at 199.39 118.11)
 		(diameter 0)
@@ -4506,16 +4469,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 118.11) (xy 220.98 116.84)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "4e2da656-f4e0-4107-b8b1-99c0f6a22749")
-	)
-	(wire
-		(pts
 			(xy 207.01 118.11) (xy 199.39 118.11)
 		)
 		(stroke
@@ -4533,16 +4486,6 @@
 			(type default)
 		)
 		(uuid "5111681e-02d9-4964-9713-d66db7d44977")
-	)
-	(wire
-		(pts
-			(xy 93.98 127) (xy 93.98 125.73)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "59c0169a-e521-48eb-bff7-06d8899652e0")
 	)
 	(wire
 		(pts
@@ -5004,23 +4947,23 @@
 		)
 		(uuid "fa5ca770-d686-42ad-972d-35fe41adb667")
 	)
-	(hierarchical_label "out"
-		(shape output)
+	(label "out"
 		(at 217.17 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
 		(uuid "0c119097-f86b-4a99-8d5c-7b7b14e46f37")
 	)
-	(hierarchical_label "PiGPIO4in"
-		(shape input)
+	(label "RF_DRV"
 		(at 83.82 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
 		(uuid "5c2d1546-3c2a-438f-a01f-d91d1d4d39f7")
 	)
@@ -5508,7 +5451,7 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "potentiometer/SMD"
+		(property "KiLib_Generator" "potentiometer/THT"
 			(at 86.36 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5751,7 +5694,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220pf"
+		(property "Value" "1nF (220pF if U3)"
 			(at 100.965 114.935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5806,7 +5749,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "C=${VALUE}"
+		(property "Sim.Params" "C=1n"
 			(at 99.06 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -5865,7 +5808,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "T2N7002AK_G0_00"
+		(property "Value" "BS170"
 			(at 139.065 135.255 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6625,7 +6568,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32pF"
+		(property "Value" "33pF"
 			(at 142.875 104.775 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8173,7 +8116,7 @@
 				)
 			)
 		)
-		(property "MPN" "P6KE12A (600 W TVS, 10.2 V standoff, 13.3-14.7 V breakdown, 19.9 V clamp, DO-15)"
+		(property "MPN" "P6KE12A (600 W TVS, 10.2 V standoff, 11.4-12.6 V breakdown, 16.7 V clamp, DO-15)"
 			(at 201.93 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -11303,6 +11246,74 @@
 			(justify left top)
 		)
 		(uuid "490f57e0-e2f4-47f0-99cc-e6565ed8fccc")
+	)
+	(no_connect
+		(at 19.05 93.98)
+		(uuid "203e7a17-9082-4dc6-bd4e-29c51d2a35fb")
+	)
+	(no_connect
+		(at 19.05 101.6)
+		(uuid "71bb8bbb-b0bf-4f4f-b90a-5bca43808966")
+	)
+	(no_connect
+		(at 19.05 104.14)
+		(uuid "f5808c4e-95a6-4c08-9753-d04a6344fbd9")
+	)
+	(no_connect
+		(at 19.05 106.68)
+		(uuid "3ec57a9e-c290-43e3-85d1-b2864b92627c")
+	)
+	(no_connect
+		(at 19.05 111.76)
+		(uuid "a2dce228-a715-415d-888b-6902e13218dc")
+	)
+	(no_connect
+		(at 19.05 114.3)
+		(uuid "7d61429c-f5b9-4373-9b69-4de3ee0c1a31")
+	)
+	(no_connect
+		(at 19.05 116.84)
+		(uuid "0d44d139-99a6-4d9e-a4fb-79f17aae0522")
+	)
+	(no_connect
+		(at 48.26 93.98)
+		(uuid "b533dd49-5f0c-4930-bf93-d85be2a69262")
+	)
+	(no_connect
+		(at 48.26 96.52)
+		(uuid "f4165102-25c6-479f-8a41-adefc37fda22")
+	)
+	(no_connect
+		(at 48.26 99.06)
+		(uuid "21e466e2-3626-4d42-ac87-6cefcd59cb90")
+	)
+	(no_connect
+		(at 48.26 101.6)
+		(uuid "d5f67ebf-7e86-4b16-b7a9-41071a6bc0a5")
+	)
+	(no_connect
+		(at 48.26 106.68)
+		(uuid "d3d31ff6-31ce-42a7-a1f0-2bb4e94668a6")
+	)
+	(no_connect
+		(at 48.26 109.22)
+		(uuid "f8715676-a40f-4d79-98d8-b33f24bf2071")
+	)
+	(no_connect
+		(at 48.26 111.76)
+		(uuid "55dcd154-3d5c-4dd0-a365-2685f37a8044")
+	)
+	(no_connect
+		(at 48.26 114.3)
+		(uuid "6a89c147-35e9-472a-8fc7-c80caf750e1a")
+	)
+	(no_connect
+		(at 48.26 116.84)
+		(uuid "052ea1c1-3294-40bc-9900-f127e319e46f")
+	)
+	(no_connect
+		(at 26.67 59.69)
+		(uuid "6050873b-2e1b-4058-9f2e-af34a2226ae5")
 	)
 	(sheet_instances
 		(path "/"
