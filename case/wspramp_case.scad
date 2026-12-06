@@ -68,7 +68,7 @@ m2_pilot_depth = 5.0;
 
 /* [Height budget - measured from the board BOTTOM] */
 max_part_h   = 20.5;   // tallest part: U6 TO-220 (optional IRL510) 20.4 mm; set 18.6 if U6 is not fitted
-top_margin   = 2.5;    // air between the tallest part and the lid underside
+top_margin   = 7.5;    // air between the tallest part and the lid underside (5 mm extra room)
 
 /* [Lid screws: M3 in corner ears] */
 ear_r        = 4.6;

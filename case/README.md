@@ -20,12 +20,12 @@ Re-make: export the parts with `openscad -D 'callsign="K1ABC"' -D 'part="base"'`
 (`part="plate"` still exports a one-color plate straight from OpenSCAD.)
 
 ## Design
-* **Size:** outside 107.7 x 69.6 x 31.4 mm (119.7 x 81.6 mm with the four screw ears). Cavity 103.3 x 65.2 mm.
+* **Size:** outside 107.7 x 69.6 x 36.4 mm (119.7 x 81.6 mm with the four screw ears). Cavity 103.3 x 65.2 mm.
   Board gap 0.6 mm on the left, top and bottom, and 1.7 mm on the right (the J1 SMA flange). Wall 2.2 mm, floor 2.0 mm, lid top 2.4 mm.
 * **Board mount:** standoffs under H1..H4, 4 mm tall (board bottom 6 mm above the case bottom), M2 x 6 self-tapping screws
   (1.7 mm pilot holes), or `use_inserts = true` for M2 heat-set inserts. **Clip leads to 3 mm or less**, especially U6 (TO-220).
-* **Lid:** lap joint (1 mm lip on the base, 0.2 mm clearance) with four M3 x 16 screws in the corner ears. The joint is at z = 23.
-  The lid underside is 2.6 mm above U6, the tallest part. Set `max_part_h = 18.6` if U6 isn't fitted.
+* **Lid:** lap joint (1 mm lip on the base, 0.2 mm clearance) with four M3 x 20 screws in the corner ears. The joint is at z = 23.
+  The lid underside is 7.6 mm above U6, the tallest part. Set `max_part_h = 18.6` if U6 isn't fitted.
 * **Holes are truly round** (`teardrop = false`). `hole_tol = 0.15` mm is added to every datasheet hole for FDM shrinkage.
   No supports are needed: the round holes are small, and the grommet half-holes open toward the top of each printed part.
 * `rv1_access`, `boot_access` and `vents_on` are **off by default**, so the lid has no tubes, pinholes or slots. Turn them back on if needed.
@@ -80,7 +80,7 @@ After the Pico is programmed, press the plug into the left-wall USB-C slot.
   I didn't add a gasket groove; the lap joint already sheds water. Mount the case with the grommet facing down or sideways.
 
 ## Parts
-* 4 x M2 x 6 screws (board), 4 x M3 x 16 screws (lid); heat-set inserts optional
+* 4 x M2 x 6 screws (board), 4 x M3 x 20 screws (lid); heat-set inserts optional
 * 1 x Keystone 739 grommet (9.5 mm hole, 1.57 mm panel, 6.4 mm bore)
 * 1 x female SMA rear-mount bulkhead jack, 6.5 mm D-hole (Amphenol RF 901-10850 or equivalent) / u.FL to SMA-female bulkhead pigtail, 100 mm
   (150 mm for slack). Most GPS antennas end in SMA male, which mates with this female jack.
@@ -105,5 +105,5 @@ Don't move the parts; they share one frame. Single color: set `callsign_inlay = 
 
 ## Fit check (`FIT_CHECK.txt`): all checks pass
 These are checked: the board outline vs the cavity, the standoff axes vs H1..H4, the J1 hole on the SMA axis (0.00 mm offset), the USB-C opening,
-the grommet centred on the joint with the wall at 1.56 mm, the GPS D-hole, no part collisions (36 solids, 0 mm3), the lid 2.6 mm above U6, and the USB plug (body clears the slot, ribs give 0.2 mm interference, no contact with the Pico or the lid).
+the grommet centred on the joint with the wall at 1.56 mm, the GPS D-hole, no part collisions (36 solids, 0 mm3), the lid 7.6 mm above U6, and the USB plug (body clears the slot, ribs give 0.2 mm interference, no contact with the Pico or the lid).
 **Estimated, not modelled:** the toroids (14 mm), F1 (18.5 mm), RV1 (7 mm) and the GPS module height. Confirm against the real board before the final print.

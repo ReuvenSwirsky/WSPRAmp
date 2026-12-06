@@ -12,7 +12,7 @@ colorlinks: true
 | Qty | Part | Notes |
 |--|----------|-------------|
 | 4 | M2 x 6 screw (pan head) | board to standoffs; self-taps the 1.7 mm pilot, or use M2 heat-set inserts with `use_inserts = true` |
-| 4 | M3 x 16 screw (pan/cheese head) | lid to base ears; self-taps the 2.6 mm pilot, or use M3 heat-set inserts with `use_lid_inserts = true` |
+| 4 | M3 x 20 screw (pan/cheese head) | lid to base ears (was M3 x 16 at the shorter lid); self-taps the 2.6 mm pilot, or use M3 heat-set inserts with `use_lid_inserts = true`. M3 x 16 is now too short (~5.6 mm engagement); M3 x 25 would bottom out in the 12 mm pilot. |
 | 1 | Keystone 739 snap-in grommet | 9.5 mm hole, 1.57 mm panel, 6.4 mm bore (power cable) |
 | 1 | Amphenol RF 901-10850 female SMA bulkhead jack, with nut and lock washer | GPS antenna; 6.5 mm D-hole, panel up to 3.8 mm |
 | 1 | u.FL to SMA-female bulkhead pigtail, 100-150 mm | GPS module to bulkhead (or use the 901-10850 with its own pigtail) |
@@ -24,7 +24,7 @@ colorlinks: true
 
 The case is sized from the KiCad 3D models. Check the real parts with calipers (heights from the **bottom** of the PCB):
 
-* **Tallest part** (U6 TO-220 at 20.4 mm, toroid, F1): must be at most `max_part_h` = 20.5 mm. The lid underside sits 2.5 mm above that (`top_margin`). If the toroid or a fuse holder is taller, raise `max_part_h`.
+* **Tallest part** (U6 TO-220 at 20.4 mm, toroid, F1): must be at most `max_part_h` = 20.5 mm. The lid underside sits 7.5 mm above that (`top_margin`, 5 mm extra room). If the toroid or a fuse holder is taller, raise `max_part_h`.
 * **RV1**: about 7 mm. It is not reachable with the lid on (`rv1_access = false`). Set it before closing, or turn the access hole back on.
 * **GPS module + pigtail**: the bulkhead is 7.5 mm above the board top at x = 57 (`gps_sma_pos`). Check that the pigtail bend clears the module.
 * **Leads under the board**: the standoffs are 4 mm (`standoff_h`), so clip U6 and the other through-hole leads to 3 mm or less.
@@ -61,7 +61,7 @@ Edit the parameters at the top of `wspramp_case.scad` (or use the Customizer):
 | `callsign` | `"N2GF"` (example) | text engraved in the lid; `""` for none |
 | `callsign_size`, `callsign_font`, `callsign_pos` | 15 mm, Liberation Sans Bold | size, font, centre (PCB coordinates) |
 | `engrave_depth`, `callsign_inlay` | 0.8 mm, true | engraving depth; export the inlay |
-| `max_part_h`, `top_margin` | 20.5, 2.5 mm | inside height |
+| `max_part_h`, `top_margin` | 20.5, 7.5 mm | inside height (7.5 mm air over the tallest part) |
 | `use_inserts`, `use_lid_inserts` | false | heat-set inserts instead of self-tapping |
 | `hole_tol` | 0.15 mm | added to every hole for FDM shrinkage |
 | `plug_rib_interf` | 0.2 mm | USB plug crush-rib interference |
@@ -94,7 +94,7 @@ python3 fit_check.py ../WSPRAmp-layout.kicad_pcb > FIT_CHECK.txt
 4. **J1**: the SMA thread of J1 comes through the right-wall hole as the board goes in. The outside recess lets the cable nut reach the thread.
 5. **Power cable**: thread the cable through the Keystone 739 grommet, plug it into **J3**, and seat the grommet's groove in the half-hole in the base wall. The lid captures the other half.
 6. **Program the Pico** through the USB-C slot in the left wall, then press in the **USB plug**.
-7. **Close the lid**: check that the grommet sits in the lid half-hole, then fit the four M3 x 16 screws, tightening them in a cross pattern.
+7. **Close the lid**: check that the grommet sits in the lid half-hole, then fit the four M3 x 20 screws, tightening them in a cross pattern.
 8. **Outdoor sealing**: a thin bead of RTV around the base/lid joint and the grommet (or a gasket), RTV under the GPS bulkhead nut, and self-amalgamating tape or a rubber boot over the J1 connection. Mount the case with the cable exits pointing down.
 
 ![Inside, lid off](renders/wspramp_case_lid_off_iso.png){width=65%}

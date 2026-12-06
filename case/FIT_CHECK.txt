@@ -1,5 +1,5 @@
 board outline (PCB): x 40.0..141.0  y 34.0..98.0  = 101.0 x 64.0 mm
-case: board bottom z=6.00 top z=7.60 lid underside z=29.00 top z=31.40 joint z=23.0
+case: board bottom z=6.00 top z=7.60 lid underside z=34.00 top z=36.40 joint z=23.0
 cavity x 39.40..142.70  y(PCB) 33.40..98.60  = 103.30 x 65.20 mm
 board-to-wall gaps: left 0.60  right 1.70  top 0.60  bottom 0.60 mm
 PASS  board outline fits inside the cavity with >= 0.4 mm gap on every side
@@ -31,18 +31,18 @@ PASS  USB plug crush ribs bite 0.20 mm into the slot wall: interference volume 1
 PASS  USB plug inner face at x=39.40, flush with the wall inside (x=39.40); 0.85 mm short of the Pico USB-C face (x=40.25)
 PASS  USB plug touches no board part
 PASS  USB plug does not touch the lid (overlap 0.000 mm3)
-tallest parts (z measured from case bottom; lid underside z=29.0):
-   U6       top z=26.4  clearance to lid 2.6 mm
-   F1       top z=24.5  clearance to lid 4.5 mm
-   U5       top z=24.1  clearance to lid 4.9 mm
-   LP1,LS1  top z=20.0  clearance to lid 9.0 mm
-   L3       top z=20.0  clearance to lid 9.0 mm
-   L2       top z=20.0  clearance to lid 9.0 mm
-PASS  lid underside clears the tallest part (U6) by 2.6 mm (needs >= 2.0)
+tallest parts (z measured from case bottom; lid underside z=34.0):
+   U6       top z=26.4  clearance to lid 7.6 mm
+   F1       top z=24.5  clearance to lid 9.5 mm
+   U5       top z=24.1  clearance to lid 9.9 mm
+   LP1,LS1  top z=20.0  clearance to lid 14.0 mm
+   L3       top z=20.0  clearance to lid 14.0 mm
+   L2       top z=20.0  clearance to lid 14.0 mm
+PASS  lid underside clears the tallest part (U6) by 7.6 mm (needs >= 2.0)
 PASS  under-board clearance 4.0 mm (>= 3 mm; model leads of U6 are longer, clip them to <= 3 mm)
 INFO  RV1 tube disabled (lid is solid there)
 INFO  BOOT/RESET tube 1 disabled (lid is solid there)
 INFO  BOOT/RESET tube 2 disabled (lid is solid there)
-print volume: base 119.7 x 81.6 x 26.0 mm, lid 119.7 x 81.6 x 8.4 mm (Bambu P2S bed 256 x 256)
+print volume: base 119.7 x 81.6 x 26.0 mm, lid 119.7 x 81.6 x 13.4 mm (Bambu P2S bed 256 x 256)
 
 OVERALL: ALL CHECKS PASSED
