@@ -344,7 +344,7 @@ The order is: **RF on first**, wait about 1.5 ms for C1 and the gate to settle, 
 
 | Option | What changes | Watch out for |
 |---|---|---|
-| **U3 instead of U6** (small TO-92 FET: **BS170**, pins D-G-S as printed, or a 2N7000 turned 180 degrees) | Fit U3, leave U6 empty. **C1 = 220 pF** (KEMET C317C221J1G5TA). Set `SLOTSKIP 1` to `4`. | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic about -41 to -43 dBc, which is marginal) and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D): turn it 180 degrees. Trim RV1 per part (about 2.2-2.5 V). |
+| **U3 instead of U6** (small TO-92 FET: **BS170** or **2N7000**; orient it so each lead goes into the pad marked with the same letter, **S**, **G** or **D**, next to it; the TO-92 outline with the flat side was removed from the silkscreen) | Fit U3, leave U6 empty. **C1 = 220 pF** (KEMET C317C221J1G5TA). Set `SLOTSKIP 1` to `4`. | Weaker (about 70-80 mW at 5 V, SPICE; 2nd harmonic about -41 to -43 dBc, which is marginal) and it overheats above 5 V. A **2N7000 has a different pin order** (S-G-D) from a BS170 (D-G-S), so match the S / G / D labels printed beside the U3 pads rather than the shape of the part. Trim RV1 per part (about 2.2-2.5 V). |
 | **External 5-9 V (mode b or c)** | Fit the 4b parts. | **Heatsink on U6** at 9 V (SPICE: 1.0-1.7 W in the FET). Mode c: USB **unplugged**. |
 | **0.33 uH inductors** (Bourns 78FR33K-RC) with 120/220/120 pF | Slightly lower loss, similar harmonics (SPICE). | Check the stock and the fit. |
 | **Other power FETs** (IRLZ44N, IRLB8721) | Same TO-220 footprint. | Different bias; re-trim and re-measure. |
