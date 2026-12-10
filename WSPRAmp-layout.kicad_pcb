@@ -10678,6 +10678,39 @@
 		(layer "Edge.Cuts")
 		(uuid "353224d7-8c14-4222-ac0b-55e88453cb14")
 	)
+	(gr_text "S"
+		(at 67.35 53.0 0)
+		(layer "F.SilkS")
+		(uuid "3ad87e63-f513-5a15-b2fd-d2b338c9e53f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D"
+		(at 74.05 53.0 0)
+		(layer "F.SilkS")
+		(uuid "af4cfcbe-cca2-5e7e-af9b-56a56daf09fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "G"
+		(at 70.73 56.6 0)
+		(layer "F.SilkS")
+		(uuid "7acd7e9a-ff5b-5f54-badf-cabdd9881fb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "U3 (TO-92) or U6 (TO-220): fit ONE\nC1 220p/U3  1n/U6"
 		(at 56.5 36 0)
 		(layer "F.SilkS")
